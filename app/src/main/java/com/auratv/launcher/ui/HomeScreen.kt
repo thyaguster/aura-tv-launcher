@@ -1,0 +1,711 @@
+package com.auratv.launcher.ui
+
+import android.appwidget.AppWidgetHost
+import android.appwidget.AppWidgetManager
+import android.content.Intent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.auratv.launcher.AuraLauncherApp
+import com.auratv.launcher.data.FootballMatch
+import com.auratv.launcher.data.WeatherSnapshot
+import com.auratv.launcher.data.model.AppTileConfig
+import com.auratv.launcher.data.model.RowConfig
+import com.auratv.launcher.data.model.RowStyle
+import com.auratv.launcher.data.model.WidgetSlot
+import com.auratv.launcher.data.model.WidgetType
+import com.auratv.launcher.ui.components.AppTileCard
+import com.auratv.launcher.ui.components.ClockWidget
+import com.auratv.launcher.ui.components.FootballFixturesWidget
+import com.auratv.launcher.ui.components.NativeAndroidWidgetView
+import com.auratv.launcher.ui.components.QuickMenuDialog
+import com.auratv.launcher.ui.components.SystemStatusWidget
+import com.auratv.launcher.ui.components.TileContextDialog
+import com.auratv.launcher.ui.components.WallpaperBackground
+import com.auratv.launcher.ui.components.WeatherWidget
+import com.auratv.launcher.ui.theme.AuraTVTheme
+import com.auratv.launcher.ui.theme.parseColorHex
+import com.auratv.launcher.util.DeviceInfoHelper
+import kotlinx.coroutines.delay
+
+private data class ContextMenuTarget(
+    val rowId: String,
+    val index: Int,
+    val rowSize: Int,
+    val tile: AppTileConfig,
+    val label: String
+)
+
+@Composable
+fun HomeScreen(
+    app: AuraLauncherApp,
+    appWidgetHost: AppWidgetHost,
+    appWidgetManager: AppWidgetManager,
+    onPickAndroidWidget: () -> Unit,
+    showQuickMenuSignal: Int,
+    backPressSignal: Int = 0
+) {
+    val context = LocalContext.current
+    val config by app.configRepository.config.collectAsState()
+    val installedApps by app.configRepository.installedApps.collectAsState()
+    val imageVersion by app.configRepository.imageVersion.collectAsState()
+    val refreshSignal by app.widgetRefreshSignal.collectAsState()
+
+    val appLabelMap = remember(installedApps) {
+        installedApps.associate { it.packageName to it.label }
+    }
+    val accentColor = remember(config.theme.accentColorHex) {
+        parseColorHex(config.theme.accentColorHex, Color(0xFF38BDF8))
+    }
+
+    // Live widget data
+    val footballWidget = remember(config.widgets) {
+        config.widgets.firstOrNull { it.type == WidgetType.FOOTBALL && it.enabled }
+    }
+    val weatherWidget = remember(config.widgets) {
+        config.widgets.firstOrNull { it.type == WidgetType.WEATHER && it.enabled }
+    }
+
+    var matches by remember { mutableStateOf<List<FootballMatch>>(emptyList()) }
+    var matchesLoading by remember { mutableStateOf(false) }
+    var weather by remember { mutableStateOf<WeatherSnapshot?>(null) }
+
+    LaunchedEffect(footballWidget?.football, refreshSignal) {
+        val fw = footballWidget ?: return@LaunchedEffect
+        while (true) {
+            matchesLoading = true
+            matches = app.widgetDataService.fetchFootballMatches(fw.football)
+            matchesLoading = false
+            delay(fw.football.refreshMinutes.coerceAtLeast(1) * 60_000L)
+        }
+    }
+
+    LaunchedEffect(weatherWidget?.weather, refreshSignal) {
+        val ww = weatherWidget ?: return@LaunchedEffect
+        while (true) {
+            weather = app.widgetDataService.fetchWeather(ww.weather)
+            delay(ww.weather.refreshMinutes.coerceAtLeast(5) * 60_000L)
+        }
+    }
+
+    var showQuickMenu by remember { mutableStateOf(false) }
+    var showLocalSettings by remember { mutableStateOf(false) }
+    var settingsInitialTab by remember { mutableStateOf(com.auratv.launcher.ui.components.SettingsTab.CLOCK) }
+    var showWeatherDetail by remember { mutableStateOf(false) }
+    var contextTarget by remember { mutableStateOf<ContextMenuTarget?>(null) }
+
+    // Back-button focus toggle: normally D-pad stays strictly on app cards;
+    // pressing Back unlocks the top widget/menu controls (and pressing Back again returns to apps).
+    var topControlsUnlocked by remember { mutableStateOf(false) }
+    // Remember last focused app tile so returning from an app or pressing Back lands right back on it
+    var lastFocusedTileKey by remember { mutableStateOf<String?>(null) }
+    val tileFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
+    val firstAppFocus = remember { FocusRequester() }
+    val topBarFocus = remember { FocusRequester() }
+    val lockToApps = config.theme.focusLockApps && !topControlsUnlocked
+
+    fun focusLastOrFirstApp() {
+        val target = lastFocusedTileKey?.let { tileFocusRequesters[it] } ?: firstAppFocus
+        runCatching { target.requestFocus() }
+    }
+
+    LaunchedEffect(Unit) {
+        if (config.theme.focusLockApps) {
+            focusLastOrFirstApp()
+        }
+    }
+
+    LaunchedEffect(showQuickMenuSignal) {
+        if (showQuickMenuSignal > 0) showQuickMenu = true
+    }
+
+    LaunchedEffect(backPressSignal) {
+        if (backPressSignal > 0 && config.theme.focusLockApps) {
+            topControlsUnlocked = !topControlsUnlocked
+            if (topControlsUnlocked) runCatching { topBarFocus.requestFocus() }
+            else focusLastOrFirstApp()
+        }
+    }
+
+    val panelIp = remember(refreshSignal) { DeviceInfoHelper.getLocalIpAddress() }
+    val panelUrl = "http://$panelIp:${config.serverPort}"
+
+    fun launchApp(pkg: String) {
+        val intent = app.appDiscovery.getLaunchIntent(pkg) ?: return
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching { context.startActivity(intent) }
+    }
+
+    AuraTVTheme(accentColor = accentColor) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            WallpaperBackground(
+                theme = config.theme,
+                accentColor = accentColor,
+                uploadedWallpaperFile = app.configRepository.customWallpaperFile,
+                imageVersion = imageVersion
+            )
+
+            if (config.useFreeLayout && config.canvasLayout.isNotEmpty()) {
+                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                    val totalW = maxWidth
+                    val totalH = maxHeight
+
+                    // Widgets positioned on the 16:9 drawingboard
+                    config.widgets.filter { it.enabled }.forEach { w ->
+                        val rect = config.canvasLayout["widget:${w.id}"] ?: return@forEach
+                        Box(
+                            modifier = Modifier
+                                .offset(
+                                    x = totalW * (rect.xPct / 100f),
+                                    y = totalH * (rect.yPct / 100f)
+                                )
+                                .width(totalW * (rect.wPct.coerceIn(10f, 100f) / 100f))
+                                .heightIn(max = totalH * (rect.hPct.coerceIn(8f, 100f) / 100f))
+                        ) {
+                            when (w.type) {
+                                WidgetType.CLOCK -> ClockWidget(theme = config.theme)
+                                WidgetType.WEATHER -> WeatherWidget(
+                                    cityName = w.weather.cityName,
+                                    weather = weather,
+                                    glassOpacity = config.theme.widgetOpacity,
+                                    accentColor = accentColor,
+                                    showFrame = config.theme.showWidgetFrame,
+                                    onClick = { showWeatherDetail = true }
+                                )
+                                WidgetType.SYSTEM_STATUS -> SystemStatusWidget(
+                                    serverPort = config.serverPort,
+                                    glassOpacity = config.theme.widgetOpacity,
+                                    accentColor = accentColor,
+                                    showPanelBadge = config.theme.showPanelBadge,
+                                    showFrame = config.theme.showWidgetFrame,
+                                    onClick = {
+                                        settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
+                                        showLocalSettings = true
+                                    }
+                                )
+                                WidgetType.FOOTBALL -> FootballFixturesWidget(
+                                    matches = matches,
+                                    loading = matchesLoading,
+                                    glassOpacity = config.theme.widgetOpacity,
+                                    accentColor = accentColor,
+                                    showFrame = config.theme.showWidgetFrame,
+                                    showRowBg = config.theme.showMatchRowBg,
+                                    showHeader = config.theme.showFixturesHeader
+                                )
+                                WidgetType.ANDROID_WIDGET -> NativeAndroidWidgetView(
+                                    settings = w.androidWidget,
+                                    appWidgetHost = appWidgetHost,
+                                    appWidgetManager = appWidgetManager,
+                                    glassOpacity = config.theme.widgetOpacity
+                                )
+                            }
+                        }
+                    }
+
+                    // App rows positioned on the 16:9 drawingboard
+                    config.rows.forEach { row ->
+                        val visibleItems = row.items.filterNot { it.hidden }
+                        if (visibleItems.isEmpty()) return@forEach
+                        val rect = config.canvasLayout["row:${row.id}"] ?: return@forEach
+                        if (rect.wPct <= 0f) return@forEach
+                        Box(
+                            modifier = Modifier
+                                .offset(
+                                    x = totalW * (rect.xPct / 100f),
+                                    y = totalH * (rect.yPct / 100f)
+                                )
+                                .width(totalW * (rect.wPct.coerceIn(20f, 100f) / 100f))
+                        ) {
+                            AppRowSection(
+                                row = row,
+                                visibleItems = visibleItems,
+                                app = app,
+                                appLabelMap = appLabelMap,
+                                accentColor = accentColor,
+                                theme = config.theme,
+                                imageVersion = imageVersion,
+                                onLaunch = ::launchApp,
+                                tileFocusRequesters = tileFocusRequesters,
+                                onTileFocused = { key ->
+                                    lastFocusedTileKey = key
+                                    if (topControlsUnlocked) topControlsUnlocked = false
+                                },
+                                onLongPress = { idx, tile, label ->
+                                    contextTarget = ContextMenuTarget(
+                                        rowId = row.id,
+                                        index = idx,
+                                        rowSize = visibleItems.size,
+                                        tile = tile,
+                                        label = label
+                                    )
+                                }
+                            )
+                        }
+                    }
+
+                    // Always keep a compact Menu trigger accessible in Drawingboard mode
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(14.dp)
+                    ) {
+                        SettingsIconButton(
+                            accentColor = accentColor,
+                            onClick = { showQuickMenu = true }
+                        )
+                    }
+                }
+            } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 44.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Top Widget Area (bounded height so widgets can never overlap or push app rows off-screen)
+                item(key = "top_widgets") {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 276.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        val leftWidgets = config.widgets
+                            .filter { it.enabled && it.slot == WidgetSlot.LEFT }
+                            .sortedBy { it.order }
+                        val rightWidgets = config.widgets
+                            .filter { it.enabled && it.slot == WidgetSlot.RIGHT }
+                            .sortedBy { it.order }
+
+                        Column(
+                            modifier = Modifier.weight(0.46f),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            leftWidgets.forEach { w ->
+                                when (w.type) {
+                                    WidgetType.CLOCK -> ClockWidget(theme = config.theme)
+                                    WidgetType.WEATHER -> Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                        modifier = Modifier.focusProperties { canFocus = !lockToApps }
+                                    ) {
+                                        WeatherWidget(
+                                            cityName = w.weather.cityName,
+                                            weather = weather,
+                                            glassOpacity = config.theme.widgetOpacity,
+                                            accentColor = accentColor,
+                                            showFrame = config.theme.showWidgetFrame,
+                                            onClick = { showWeatherDetail = true }
+                                        )
+                                        SettingsIconButton(
+                                            accentColor = accentColor,
+                                            onClick = { showQuickMenu = true },
+                                            modifier = Modifier.focusRequester(topBarFocus)
+                                        )
+                                    }
+                                    WidgetType.SYSTEM_STATUS -> SystemStatusWidget(
+                                        serverPort = config.serverPort,
+                                        glassOpacity = config.theme.widgetOpacity,
+                                        accentColor = accentColor,
+                                        showPanelBadge = config.theme.showPanelBadge,
+                                        showFrame = config.theme.showWidgetFrame,
+                                        onClick = {
+                                            settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
+                                            showLocalSettings = true
+                                        },
+                                        modifier = Modifier.focusProperties { canFocus = !lockToApps }
+                                    )
+                                    WidgetType.FOOTBALL -> FootballFixturesWidget(
+                                        matches = matches,
+                                        loading = matchesLoading,
+                                        glassOpacity = config.theme.widgetOpacity,
+                                        accentColor = accentColor,
+                                        showFrame = config.theme.showWidgetFrame,
+                                        showRowBg = config.theme.showMatchRowBg,
+                                        showHeader = config.theme.showFixturesHeader,
+                                        modifier = Modifier.heightIn(max = 272.dp)
+                                    )
+                                    WidgetType.ANDROID_WIDGET -> NativeAndroidWidgetView(
+                                        settings = w.androidWidget,
+                                        appWidgetHost = appWidgetHost,
+                                        appWidgetManager = appWidgetManager,
+                                        glassOpacity = config.theme.widgetOpacity
+                                    )
+                                }
+                            }
+                            if (leftWidgets.none { it.type == WidgetType.WEATHER }) {
+                                SettingsIconButton(
+                                    accentColor = accentColor,
+                                    onClick = { showQuickMenu = true }
+                                )
+                            }
+                        }
+
+                        Spacer(Modifier.width(24.dp))
+
+                        Column(
+                            modifier = Modifier.weight(0.54f),
+                            horizontalAlignment = Alignment.End,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            rightWidgets.forEach { w ->
+                                when (w.type) {
+                                    WidgetType.FOOTBALL -> FootballFixturesWidget(
+                                        matches = matches,
+                                        loading = matchesLoading,
+                                        glassOpacity = config.theme.widgetOpacity,
+                                        accentColor = accentColor,
+                                        showFrame = config.theme.showWidgetFrame,
+                                        showRowBg = config.theme.showMatchRowBg,
+                                        showHeader = config.theme.showFixturesHeader,
+                                        modifier = Modifier.heightIn(max = 272.dp)
+                                    )
+                                    WidgetType.WEATHER -> WeatherWidget(
+                                        cityName = w.weather.cityName,
+                                        weather = weather,
+                                        glassOpacity = config.theme.widgetOpacity,
+                                        accentColor = accentColor,
+                                        showFrame = config.theme.showWidgetFrame,
+                                        onClick = { showWeatherDetail = true },
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    WidgetType.SYSTEM_STATUS -> SystemStatusWidget(
+                                        serverPort = config.serverPort,
+                                        glassOpacity = config.theme.widgetOpacity,
+                                        accentColor = accentColor,
+                                        showPanelBadge = config.theme.showPanelBadge,
+                                        showFrame = config.theme.showWidgetFrame,
+                                        onClick = {
+                                            settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
+                                            showLocalSettings = true
+                                        },
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    WidgetType.CLOCK -> ClockWidget(theme = config.theme)
+                                    WidgetType.ANDROID_WIDGET -> NativeAndroidWidgetView(
+                                        settings = w.androidWidget,
+                                        appWidgetHost = appWidgetHost,
+                                        appWidgetManager = appWidgetManager,
+                                        glassOpacity = config.theme.widgetOpacity
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                item { Spacer(Modifier.height(0.dp)) }
+
+                // App Rows (Hero, Dock, Custom Rows)
+                val firstRowId = config.rows.firstOrNull { r -> r.items.any { !it.hidden } }?.id
+                config.rows.forEach { row ->
+                    val visibleItems = row.items.filterNot { it.hidden }
+                    if (visibleItems.isNotEmpty()) {
+                        item(key = "row_${row.id}") {
+                            AppRowSection(
+                                row = row,
+                                visibleItems = visibleItems,
+                                app = app,
+                                appLabelMap = appLabelMap,
+                                accentColor = accentColor,
+                                theme = config.theme,
+                                imageVersion = imageVersion,
+                                firstTileFocusRequester = if (row.id == firstRowId) firstAppFocus else null,
+                                onLaunch = ::launchApp,
+                                tileFocusRequesters = tileFocusRequesters,
+                                onTileFocused = { key ->
+                                    lastFocusedTileKey = key
+                                    if (topControlsUnlocked) topControlsUnlocked = false
+                                },
+                                onLongPress = { idx, tile, label ->
+                                    contextTarget = ContextMenuTarget(
+                                        rowId = row.id,
+                                        index = idx,
+                                        rowSize = visibleItems.size,
+                                        tile = tile,
+                                        label = label
+                                    )
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+            }
+
+            if (showQuickMenu) {
+                QuickMenuDialog(
+                    panelUrl = panelUrl,
+                    accentColor = accentColor,
+                    installedApps = installedApps,
+                    appDiscovery = app.appDiscovery,
+                    imageVersion = imageVersion,
+                    rows = config.rows,
+                    onDismiss = { showQuickMenu = false },
+                    onLaunchApp = ::launchApp,
+                    onPinToRow = { pkg, rowId ->
+                        app.configRepository.moveTileToRow(pkg, rowId)
+                    },
+                    onPickAndroidWidget = onPickAndroidWidget,
+                    onRefreshWidgets = { app.triggerWidgetRefresh() },
+                    onOpenLocalSettings = {
+                        settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.CLOCK
+                        showLocalSettings = true
+                    }
+                )
+            }
+
+            if (showLocalSettings) {
+                com.auratv.launcher.ui.components.LocalSettingsDialog(
+                    config = config,
+                    panelUrl = panelUrl,
+                    accentColor = accentColor,
+                    initialTab = settingsInitialTab,
+                    onUpdateConfig = { transform -> app.configRepository.updateConfig(transform) },
+                    onPickAndroidWidget = onPickAndroidWidget,
+                    onRefreshWidgets = { app.triggerWidgetRefresh() },
+                    onDismiss = { showLocalSettings = false }
+                )
+            }
+
+            if (showWeatherDetail) {
+                com.auratv.launcher.ui.components.WeatherDetailDialog(
+                    cityName = weatherWidget?.weather?.cityName ?: "Weather",
+                    weather = weather,
+                    accentColor = accentColor,
+                    onRefresh = { app.triggerWidgetRefresh() },
+                    onDismiss = { showWeatherDetail = false }
+                )
+            }
+
+            contextTarget?.let { target ->
+                TileContextDialog(
+                    appLabel = target.label,
+                    packageName = target.tile.packageName,
+                    rowId = target.rowId,
+                    index = target.index,
+                    rowSize = target.rowSize,
+                    rows = config.rows,
+                    accentColor = accentColor,
+                    onDismiss = { contextTarget = null },
+                    onMoveLeft = {
+                        app.configRepository.moveTileInRow(target.rowId, target.index, target.index - 1)
+                    },
+                    onMoveRight = {
+                        app.configRepository.moveTileInRow(target.rowId, target.index, target.index + 1)
+                    },
+                    onMoveToRow = { newRowId ->
+                        app.configRepository.moveTileToRow(target.tile.packageName, newRowId)
+                    },
+                    onHide = {
+                        app.configRepository.setTileHidden(target.tile.packageName, true)
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppRowSection(
+    row: RowConfig,
+    visibleItems: List<AppTileConfig>,
+    app: AuraLauncherApp,
+    appLabelMap: Map<String, String>,
+    accentColor: Color,
+    theme: com.auratv.launcher.data.model.ThemeConfig,
+    imageVersion: Long,
+    firstTileFocusRequester: FocusRequester? = null,
+    tileFocusRequesters: MutableMap<String, FocusRequester>? = null,
+    onLaunch: (String) -> Unit,
+    onTileFocused: ((String) -> Unit)? = null,
+    onLongPress: (Int, AppTileConfig, String) -> Unit
+) {
+    val cardWidth = when (row.style) {
+        RowStyle.HERO -> 200.dp
+        RowStyle.DOCK -> 114.dp
+        RowStyle.GRID -> 150.dp
+    }
+    // Honor custom row cardHeightDp when changed from defaults, while staying true 16:9 by default
+    val cardHeight = when {
+        row.cardHeightDp in 52..200 && row.cardHeightDp != 152 && row.cardHeightDp != 96 -> row.cardHeightDp.dp
+        row.style == RowStyle.HERO -> 112.dp
+        row.style == RowStyle.DOCK -> 64.dp
+        else -> 84.dp
+    }
+    val spacing = theme.rowSpacingDp.coerceIn(6, 26).dp
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (row.showTitle && row.title.isNotBlank()) {
+            Text(
+                text = row.title,
+                color = Color.White.copy(alpha = 0.85f),
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(start = 6.dp)
+            )
+        }
+
+        // When items fit on screen, stretch evenly edge-to-edge so left/right edges align cleanly with the clock & fixtures
+        if (visibleItems.size <= row.visibleSlots) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(spacing)
+            ) {
+                visibleItems.forEachIndexed { index, tile ->
+                    val label = tile.customLabel?.takeIf { it.isNotBlank() }
+                        ?: appLabelMap[tile.packageName]
+                        ?: tile.packageName
+                    val tileKey = "${row.id}:${tile.packageName}"
+                    val tileRequester = if (index == 0 && firstTileFocusRequester != null) {
+                        firstTileFocusRequester
+                    } else {
+                        remember(tileKey) { FocusRequester() }
+                    }
+                    tileFocusRequesters?.put(tileKey, tileRequester)
+                    AppTileCard(
+                        tile = tile,
+                        displayLabel = label,
+                        appDiscovery = app.appDiscovery,
+                        customBannerFile = app.configRepository.getCustomBannerFile(tile.packageName),
+                        imageVersion = imageVersion,
+                        accentColor = accentColor,
+                        cornerRadiusDp = theme.cardCornerRadiusDp,
+                        cardEdgeStyle = theme.cardEdgeStyle,
+                        focusStyle = theme.focusStyle,
+                        focusScale = theme.focusScale,
+                        showCardShadow = theme.showCardShadow,
+                        cardHeight = cardHeight,
+                        labelVisibility = theme.labelVisibility,
+                        onClick = { onLaunch(tile.packageName) },
+                        onLongClick = { onLongPress(index, tile, label) },
+                        onFocused = { onTileFocused?.invoke(tileKey) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .focusRequester(tileRequester)
+                    )
+                }
+            }
+        } else {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing)
+            ) {
+                itemsIndexed(visibleItems, key = { idx, t -> "${row.id}_${t.packageName}_$idx" }) { index, tile ->
+                    val label = tile.customLabel?.takeIf { it.isNotBlank() }
+                        ?: appLabelMap[tile.packageName]
+                        ?: tile.packageName
+                    val tileKey = "${row.id}:${tile.packageName}"
+                    val tileRequester = remember(tileKey) { FocusRequester() }
+                    tileFocusRequesters?.put(tileKey, tileRequester)
+                    AppTileCard(
+                        tile = tile,
+                        displayLabel = label,
+                        appDiscovery = app.appDiscovery,
+                        customBannerFile = app.configRepository.getCustomBannerFile(tile.packageName),
+                        imageVersion = imageVersion,
+                        accentColor = accentColor,
+                        cornerRadiusDp = theme.cardCornerRadiusDp,
+                        cardEdgeStyle = theme.cardEdgeStyle,
+                        focusStyle = theme.focusStyle,
+                        focusScale = theme.focusScale,
+                        showCardShadow = theme.showCardShadow,
+                        cardHeight = cardHeight,
+                        labelVisibility = theme.labelVisibility,
+                        onClick = { onLaunch(tile.packageName) },
+                        onLongClick = { onLongPress(index, tile, label) },
+                        onFocused = { onTileFocused?.invoke(tileKey) },
+                        modifier = Modifier
+                            .width(cardWidth)
+                            .focusRequester(tileRequester)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsIconButton(
+    accentColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val src = remember { MutableInteractionSource() }
+    val focused by src.collectIsFocusedAsState()
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(
+                if (focused) accentColor.copy(alpha = 0.28f)
+                else Color(0xFF0F172A).copy(alpha = 0.50f)
+            )
+            .border(
+                width = if (focused) 2.dp else 1.dp,
+                color = if (focused) accentColor else Color.White.copy(alpha = 0.12f),
+                shape = RoundedCornerShape(16.dp)
+            )
+            .clickable(interactionSource = src, indication = null, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Apps,
+            contentDescription = "Apps & Settings",
+            tint = if (focused) accentColor else Color.White.copy(alpha = 0.78f),
+            modifier = Modifier.size(20.dp)
+        )
+        if (focused) {
+            Text(
+                text = "Menu",
+                color = Color.White,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+    }
+}

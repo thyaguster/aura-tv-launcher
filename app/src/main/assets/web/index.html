@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AuraTV Launcher — Remote Panel</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --surface: rgba(15, 23, 42, 0.78);
+    --surface-2: rgba(30, 41, 59, 0.65);
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --danger: #f87171;
+    --ok: #34d399;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.15), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(18px);
+    background: rgba(7, 10, 16, 0.84);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    display: grid; place-items: center; font-weight: 800; color: #05070b;
+  }
+  .brand h1 { margin: 0; font-size: 17px; letter-spacing: -0.2px; }
+  .brand small { color: var(--muted); font-size: 12px; display: block; }
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-1px); }
+  button.primary {
+    background: var(--accent);
+    color: #061019;
+    border-color: var(--accent);
+  }
+  button.danger { color: var(--danger); border-color: rgba(248,113,113,0.35); }
+  button.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px; }
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); color: var(--muted); font-weight: 600; cursor: pointer;
+  }
+  .tab.active { background: rgba(56,189,248,0.18); color: var(--text); border-color: var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(12px);
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .card-head h2, .card-head h3 { margin: 0; font-size: 16px; }
+  .row-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+    gap: 12px;
+  }
+  .tile {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .tile.hidden { opacity: 0.45; }
+  .tile img {
+    width: 100%; height: 84px; object-fit: cover; border-radius: 8px;
+    background: #0b1120;
+  }
+  .tile .meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .tile .name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .actions { display: flex; gap: 4px; flex-wrap: wrap; }
+  .form-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+  input[type="text"], input[type="number"], input[type="url"], select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(7, 10, 16, 0.78);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  input[type="text"]:focus, input[type="number"]:focus, input[type="url"]:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    background: rgba(11, 17, 32, 0.92);
+  }
+  /* Sleek custom select dropdown replacing default OS box */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 34px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 15px 15px;
+  }
+  select option {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 8px;
+  }
+  /* Sleek custom toggle switch replacing default checkboxes */
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 38px;
+    height: 22px;
+    min-width: 38px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    vertical-align: middle;
+    margin: 0;
+  }
+  input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #f8fafc;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    transition: transform 0.18s cubic-bezier(.4,0,.2,1);
+  }
+  input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  }
+  input[type="checkbox"]:checked::after {
+    transform: translateX(16px);
+    background: #061019;
+  }
+  input[type="checkbox"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+  }
+  /* Sleek custom radio buttons if any */
+  input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.16s ease;
+    margin: 0;
+  }
+  input[type="radio"]:checked {
+    border-color: var(--accent);
+  }
+  input[type="radio"]:checked::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  /* Sleek range slider */
+  input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+    cursor: pointer;
+    margin: 6px 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #061019;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+  input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #061019;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    cursor: pointer;
+  }
+  input[type="file"] {
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  input[type="file"]::file-selector-button {
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 11px;
+    margin-right: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  input[type="file"]::file-selector-button:hover {
+    background: rgba(56, 189, 248, 0.24);
+  }
+  input[type="color"] {
+    width: 44px;
+    height: 36px;
+    padding: 2px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(7, 10, 16, 0.78);
+    cursor: pointer;
+  }
+  .toggle-row {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+  /* Subtle custom scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.24); }
+  /* Subtle glass card highlight */
+  .card {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.35);
+    font-size: 12px;
+  }
+  .chip button { padding: 0 3px; background: transparent; border: none; color: var(--text); font-size: 14px; }
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px;
+  }
+  .stat small { color: var(--muted); display: block; font-size: 11px; }
+  .stat strong { font-size: 15px; margin-top: 3px; display: block; }
+  .donut-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .donut-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .donut-svg { width: 88px; height: 88px; flex: 0 0 auto; }
+  .health-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .health-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 100;
+    background: #0f172a; border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+    opacity: 0; transform: translateY(10px); transition: all 0.2s ease; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .board-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+      radial-gradient(circle at 20% 60%, rgba(56,189,248,0.18), transparent 45%),
+      radial-gradient(circle at 80% 20%, rgba(99,102,241,0.16), transparent 45%),
+      #06090f;
+    background-size: 5% 5%, 5% 5%, 100% 100%, 100% 100%, 100% 100%;
+    touch-action: none;
+    user-select: none;
+  }
+  .board-item {
+    position: absolute;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    cursor: grab;
+    overflow: hidden;
+    font-size: 12px;
+    text-align: center;
+  }
+  .board-item:active { cursor: grabbing; }
+  .board-item.selected {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+    z-index: 20;
+  }
+  .board-item.is-row {
+    border-color: rgba(129, 140, 248, 0.65);
+    background: rgba(30, 41, 59, 0.62);
+  }
+  .board-item strong { font-size: clamp(10px, 1.3vw, 13px); }
+  .board-item small { color: var(--muted); font-size: clamp(8px, 1vw, 10px); }
+  .resize-handle {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 14px;
+    height: 14px;
+    cursor: nwse-resize;
+    border-right: 2.5px solid var(--accent);
+    border-bottom: 2.5px solid var(--accent);
+    border-radius: 0 0 4px 0;
+  }
+  .board-item .remove-btn {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    min-height: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(248,113,113,0.45);
+    background: rgba(15,23,42,0.85);
+    color: var(--danger);
+    font-size: 11px;
+    line-height: 1;
+    display: none;
+    place-items: center;
+    cursor: pointer;
+  }
+  .board-item.selected .remove-btn,
+  .board-item:hover .remove-btn { display: grid; }
+  .board-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 14px;
+    align-items: start;
+  }
+  .board-palette {
+    background: rgba(7, 10, 16, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .board-palette h4 {
+    margin: 4px 0 2px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+  }
+  .palette-chip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px dashed rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.08);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: grab;
+    user-select: none;
+  }
+  .palette-chip.on-board {
+    border-style: solid;
+    border-color: var(--border);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .palette-chip.is-row {
+    border-color: rgba(129, 140, 248, 0.5);
+    background: rgba(129, 140, 248, 0.10);
+  }
+  .palette-chip.is-row.on-board {
+    border-color: var(--border);
+    background: rgba(255,255,255,0.04);
+  }
+  .palette-chip span.badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .palette-chip.on-board span.badge { color: var(--ok); }
+  .board-wrap.drag-over {
+    box-shadow: 0 0 0 2px var(--accent) inset;
+  }
+  @media (max-width: 900px) {
+    .board-workspace { grid-template-columns: 1fr; }
+    .board-palette {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .board-palette h4 { width: 100%; margin: 2px 0; }
+    .palette-chip { flex: 0 0 auto; }
+  }
+  /* Theme workspace with live sticky TV preview */
+  .theme-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 16px;
+    align-items: start;
+  }
+  .preview-sticky {
+    position: sticky;
+    top: 82px;
+  }
+  .tv-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #06090f;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    padding: 4.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tv-preview-dim {
+    position: absolute; inset: 0; background: #000; pointer-events: none; z-index: 1;
+  }
+  .tv-preview > *:not(.tv-preview-dim) { position: relative; z-index: 2; }
+  .pv-top { display: flex; justify-content: space-between; gap: 4%; align-items: flex-start; }
+  .pv-left { width: 45%; display: flex; flex-direction: column; gap: 4px; }
+  .pv-clock { font-weight: 800; line-height: 1; letter-spacing: -1px; }
+  .pv-date { font-size: 9px; opacity: 0.85; }
+  .pv-pill {
+    font-size: 7px; padding: 3px 6px; border-radius: 6px;
+    color: rgba(255,255,255,0.85); width: fit-content;
+  }
+  .pv-right { width: 51%; border-radius: 7px; padding: 5px 6px; display: flex; flex-direction: column; gap: 3px; }
+  .pv-row { font-size: 6.5px; padding: 2px 4px; border-radius: 4px; display: flex; justify-content: space-between; color: #f8fafc; }
+  .pv-cards { display: grid; gap: 4px; }
+  .pv-cards.hero { grid-template-columns: repeat(4, 1fr); }
+  .pv-cards.dock { grid-template-columns: repeat(7, 1fr); }
+  .pv-card {
+    background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.9));
+    display: grid; place-items: center; color: rgba(255,255,255,0.75); font-size: 6px; font-weight: 700;
+  }
+  .wp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .wp-swatch {
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    background: #06090f;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .wp-swatch:hover { transform: translateY(-2px); }
+  .wp-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
+  .wp-swatch .wp-thumb { height: 52px; width: 100%; }
+  .wp-swatch .wp-label {
+    font-size: 11px; font-weight: 600; padding: 5px 6px; text-align: center;
+    background: rgba(15,23,42,0.85); color: var(--text);
+  }
+  @media (max-width: 980px) {
+    .theme-workspace { grid-template-columns: 1fr; }
+    .preview-sticky { position: static; order: -1; }
+  }
+  dialog {
+    background: #0f172a; color: var(--text); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; width: min(460px, 92vw);
+  }
+  dialog::backdrop { background: rgba(0,0,0,0.72); }
+
+  /* Tablet responsiveness */
+  @media (max-width: 900px) {
+    main { padding: 14px; }
+    .tile-grid { grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 10px; }
+    .form-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  }
+
+  /* Phone responsiveness */
+  @media (max-width: 600px) {
+    header { padding: 12px 14px; gap: 10px; }
+    .brand h1 { font-size: 15px; }
+    .brand small { font-size: 11px; max-width: 68vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .header-actions { width: 100%; }
+    .header-actions button { flex: 1; min-height: 40px; }
+    main { padding: 12px; }
+    .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; white-space: nowrap; padding: 9px 14px; font-size: 13px; }
+    .card { padding: 12px; margin-bottom: 12px; }
+    .card-head { flex-direction: column; align-items: stretch; gap: 8px; }
+    .row-controls { width: 100%; }
+    .row-controls input[type="text"] { flex: 1; min-width: 0; width: auto !important; }
+    #appSearch { width: 100% !important; }
+    .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tile { padding: 7px; }
+    .tile img { height: 68px; }
+    .tile .actions button { flex: 1; min-height: 34px; text-align: center; }
+    button, .btn { min-height: 38px; }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    /* Theme workspace with live sticky TV preview */
+  .theme-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 16px;
+    align-items: start;
+  }
+  .preview-sticky {
+    position: sticky;
+    top: 82px;
+  }
+  .tv-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #06090f;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    padding: 4.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tv-preview-dim {
+    position: absolute; inset: 0; background: #000; pointer-events: none; z-index: 1;
+  }
+  .tv-preview > *:not(.tv-preview-dim) { position: relative; z-index: 2; }
+  .pv-top { display: flex; justify-content: space-between; gap: 4%; align-items: flex-start; }
+  .pv-left { width: 45%; display: flex; flex-direction: column; gap: 4px; }
+  .pv-clock { font-weight: 800; line-height: 1; letter-spacing: -1px; }
+  .pv-date { font-size: 9px; opacity: 0.85; }
+  .pv-pill {
+    font-size: 7px; padding: 3px 6px; border-radius: 6px;
+    color: rgba(255,255,255,0.85); width: fit-content;
+  }
+  .pv-right { width: 51%; border-radius: 7px; padding: 5px 6px; display: flex; flex-direction: column; gap: 3px; }
+  .pv-row { font-size: 6.5px; padding: 2px 4px; border-radius: 4px; display: flex; justify-content: space-between; color: #f8fafc; }
+  .pv-cards { display: grid; gap: 4px; }
+  .pv-cards.hero { grid-template-columns: repeat(4, 1fr); }
+  .pv-cards.dock { grid-template-columns: repeat(7, 1fr); }
+  .pv-card {
+    background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.9));
+    display: grid; place-items: center; color: rgba(255,255,255,0.75); font-size: 6px; font-weight: 700;
+  }
+  .wp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .wp-swatch {
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    background: #06090f;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .wp-swatch:hover { transform: translateY(-2px); }
+  .wp-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
+  .wp-swatch .wp-thumb { height: 52px; width: 100%; }
+  .wp-swatch .wp-label {
+    font-size: 11px; font-weight: 600; padding: 5px 6px; text-align: center;
+    background: rgba(15,23,42,0.85); color: var(--text);
+  }
+  @media (max-width: 980px) {
+    .theme-workspace { grid-template-columns: 1fr; }
+    .preview-sticky { position: static; order: -1; }
+  }
+  dialog {
+      width: 100vw;
+      max-width: 100vw;
+      margin: auto 0 0 0;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .toast { left: 12px; right: 12px; bottom: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <h1>AuraTV Launcher</h1>
+      <small id="deviceSubtitle">Connecting to TV...</small>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button onclick="refreshWidgetsOnTv()">↻ Refresh Widgets</button>
+    <button class="primary" onclick="saveConfig()">Save &amp; Apply to TV</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <div class="tab active" data-tab="layout">Home Layout</div>
+    <div class="tab" data-tab="board">Drawingboard</div>
+    <div class="tab" data-tab="widgets">Widgets</div>
+    <div class="tab" data-tab="theme">Theme &amp; Wallpaper</div>
+    <div class="tab" data-tab="backup">Health &amp; Sync</div>
+  </div>
+
+  <!-- TAB 1: LAYOUT -->
+  <section id="tab-layout" class="panel active">
+    <div id="rowsContainer"></div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <strong>Add another app row</strong>
+        <div style="font-size:12px;color:var(--muted);">Create extra Hero, Dock, or Grid rows for streaming, games, or utilities.</div>
+      </div>
+      <button onclick="addRow()">+ Add Row</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Installed Apps</h2>
+        <div class="row-controls">
+          <input type="text" id="appSearch" placeholder="Search apps..." style="width:220px;" oninput="renderAppsCatalog()" />
+          <button class="sm" onclick="reloadApps()">Reload</button>
+        </div>
+      </div>
+      <div class="tile-grid" id="appsCatalog"></div>
+    </div>
+  </section>
+
+  <!-- TAB: DRAWINGBOARD -->
+  <section id="tab-board" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Drawingboard (16:9 TV Canvas)</h2>
+          <small style="color:var(--muted);">Drag blocks anywhere and resize from the bottom-right corner. Uses percentage coordinates so it scales across 720p, 1080p, and 4K TVs.</small>
+        </div>
+        <div class="row-controls">
+          <label class="toggle-row">
+            <input type="checkbox" id="useFreeLayoutToggle" onchange="config.useFreeLayout=this.checked" />
+            Use on TV
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="snapGridToggle" checked />
+            Snap (2%)
+          </label>
+          <button class="sm" onclick="resetCanvasLayout()">Reset Positions</button>
+        </div>
+      </div>
+      <div class="board-workspace">
+        <div class="board-wrap" id="drawingBoard"></div>
+        <aside class="board-palette" id="boardPalette">
+          <h4>Widgets</h4>
+          <div id="paletteWidgets" style="display:contents;"></div>
+          <h4>App Rows</h4>
+          <div id="paletteRows" style="display:contents;"></div>
+          <small style="color:var(--muted);font-size:11px;line-height:1.35;margin-top:4px;">Drag an asset onto the screen or tap it to add/focus. Click <strong>×</strong> on a block to remove it.</small>
+        </aside>
+      </div>
+      <div id="boardReadout" style="margin-top:10px;font-size:12px;color:var(--muted);">Select a block to inspect coordinates. Click <strong>Save &amp; Apply to TV</strong> when done.</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: WIDGETS -->
+  <section id="tab-widgets" class="panel">
+    <div id="widgetsContainer"></div>
+  </section>
+
+  <!-- TAB 3: THEME -->
+  <section id="tab-theme" class="panel">
+    <div class="theme-workspace">
+      <div class="card">
+        <div class="card-head">
+          <h2>Appearance &amp; Wallpaper</h2>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <small style="color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;font-size:11px;">Quick Presets</small>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="sm" onclick="applyPreset('aurora')">Default Aurora</button>
+            <button class="sm" onclick="applyPreset('oled')">OLED Minimal</button>
+            <button class="sm" onclick="applyPreset('floating')">Floating Glass</button>
+            <button class="sm" onclick="applyPreset('nebula')">Cosmic Nebula</button>
+            <button class="sm" onclick="applyPreset('emerald')">Emerald Depths</button>
+            <button class="sm" onclick="applyPreset('ember')">Sunset Ember</button>
+          </div>
+        </div>
+
+        <small style="color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;font-size:11px;">Choose Wallpaper</small>
+        <div class="wp-grid" id="wallpaperGallery"></div>
+
+        <div class="form-grid">
+          <label>Wallpaper Mode
+            <select id="thWallpaperMode" onchange="config.theme.wallpaperMode=this.value;renderWallpaperGallery();renderThemePreview();">
+              <option value="DARK_AURORA">Dark Aurora</option>
+              <option value="OBSIDIAN_MESH">Obsidian Mesh</option>
+              <option value="MIDNIGHT_GRADIENT">Midnight Gradient</option>
+              <option value="COSMIC_NEBULA">Cosmic Nebula</option>
+              <option value="EMERALD_DEPTHS">Emerald Depths</option>
+              <option value="SUNSET_EMBER">Sunset Ember</option>
+              <option value="CYBER_GRID">Cyber Grid</option>
+              <option value="PURE_OLED">Pure OLED Black</option>
+              <option value="CUSTOM_URL">Custom Image URL</option>
+              <option value="CUSTOM_UPLOAD">Uploaded Wallpaper</option>
+            </select>
+          </label>
+          <label>Wallpaper URL
+            <input type="url" id="thWallpaperUrl" placeholder="https://..." oninput="config.theme.wallpaperUrl=this.value;renderThemePreview();" />
+          </label>
+          <label>Upload Custom Wallpaper
+            <input type="file" accept="image/*" onchange="uploadWallpaper(this.files[0])" />
+          </label>
+          <label>Accent Color
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input type="color" id="thAccentPicker" oninput="syncAccent(this.value)" />
+              <input type="text" id="thAccentHex" oninput="syncAccent(this.value)" />
+            </div>
+          </label>
+          <label>Background Dim (<span id="dimVal">35%</span>)
+            <input type="range" id="thDim" min="0" max="0.85" step="0.05" oninput="config.theme.dimOpacity=+this.value;document.getElementById('dimVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
+          </label>
+          <label>Glass Opacity (<span id="glassVal">14%</span>)
+            <input type="range" id="thGlass" min="0" max="0.5" step="0.02" oninput="config.theme.glassOpacity=+this.value;document.getElementById('glassVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
+          </label>
+          <label>Card Corner Radius (<span id="radiusVal">16px</span>)
+            <input type="range" id="thRadius" min="4" max="32" step="2" oninput="config.theme.cardCornerRadiusDp=+this.value;document.getElementById('radiusVal').textContent=this.value+'px';renderThemePreview();" />
+          </label>
+          <label>App Label Visibility
+            <select id="thLabels" onchange="config.theme.labelVisibility=this.value">
+              <option value="FOCUSED_ONLY">Focused Only</option>
+              <option value="ALWAYS">Always Show</option>
+              <option value="NEVER">Never Show</option>
+            </select>
+          </label>
+          <label>Date Pattern
+            <input type="text" id="thDatePattern" placeholder="EEE, d MMMM" oninput="config.theme.datePattern=this.value" />
+          </label>
+          <label>Clock Size (<span id="clockSizeVal">88sp</span>)
+            <input type="range" id="thClockSize" min="48" max="128" step="4" oninput="config.theme.clockSizeSp=+this.value;document.getElementById('clockSizeVal').textContent=this.value+'sp';renderThemePreview();" />
+          </label>
+          <label>Clock Weight
+            <select id="thClockWeight" onchange="config.theme.clockWeight=this.value;renderThemePreview();">
+              <option value="NORMAL">Normal</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="SEMIBOLD">SemiBold</option>
+              <option value="BOLD">Bold</option>
+              <option value="EXTRABOLD">ExtraBold</option>
+            </select>
+          </label>
+          <label>Clock Color
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input type="color" id="thClockColorPicker" oninput="syncClockColor(this.value)" />
+              <input type="text" id="thClockColorHex" oninput="syncClockColor(this.value)" />
+            </div>
+          </label>
+          <label>Date Size (<span id="dateSizeVal">22sp</span>)
+            <input type="range" id="thDateSize" min="14" max="38" step="2" oninput="config.theme.dateSizeSp=+this.value;document.getElementById('dateSizeVal').textContent=this.value+'sp';renderThemePreview();" />
+          </label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;">
+          <label class="toggle-row"><input type="checkbox" id="th24h" onchange="config.theme.use24HourClock=this.checked;renderThemePreview();" /> 24-Hour Clock</label>
+          <label class="toggle-row"><input type="checkbox" id="thSec" onchange="config.theme.showSeconds=this.checked;renderThemePreview();" /> Show Seconds</label>
+          <label class="toggle-row"><input type="checkbox" id="thShowDate" onchange="config.theme.showDate=this.checked;renderThemePreview();" /> Show Date</label>
+          <label class="toggle-row"><input type="checkbox" id="thPanelBadge" onchange="config.theme.showPanelBadge=this.checked;renderThemePreview();" /> Show Panel IP on TV</label>
+          <label class="toggle-row"><input type="checkbox" id="thFocusLockApps" onchange="config.theme.focusLockApps=this.checked" /> Lock D-Pad to Apps (Back unlocks top bar)</label>
+          <label class="toggle-row"><input type="checkbox" id="thAdvancedToggle" onchange="document.getElementById('advancedThemeBox').style.display=this.checked?'block':'none'" /> <strong>Show Advanced Card &amp; Focus Options</strong></label>
+        </div>
+        <div id="advancedThemeBox" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          <div class="form-grid">
+            <label>Card Edge Style
+              <select id="thEdgeStyle" onchange="config.theme.cardEdgeStyle=this.value;renderThemePreview();">
+                <option value="GLASS">Glass (Default)</option>
+                <option value="FLAT">Flat (No Border)</option>
+                <option value="SHARP">Sharp Outline</option>
+                <option value="NEON">Neon Accent</option>
+              </select>
+            </label>
+            <label>Focus Style
+              <select id="thFocusStyle" onchange="config.theme.focusStyle=this.value;renderThemePreview();">
+                <option value="GLOW_BORDER">Glow Border (Default)</option>
+                <option value="BORDER_ONLY">Border Only</option>
+                <option value="LIFT_ONLY">Lift / Shadow Only</option>
+              </select>
+            </label>
+            <label>Focus Zoom (<span id="focusScaleVal">1.08x</span>)
+              <input type="range" id="thFocusScale" min="1.02" max="1.14" step="0.02" oninput="config.theme.focusScale=+this.value;document.getElementById('focusScaleVal').textContent=(+this.value).toFixed(2)+'x'" />
+            </label>
+            <label>Row Spacing (<span id="rowSpaceVal">14dp</span>)
+              <input type="range" id="thRowSpace" min="6" max="26" step="2" oninput="config.theme.rowSpacingDp=+this.value;document.getElementById('rowSpaceVal').textContent=this.value+'dp';renderThemePreview();" />
+            </label>
+            <label>Widget Card Opacity (<span id="widgetOpacityVal">46%</span>)
+              <input type="range" id="thWidgetOpacity" min="0" max="0.9" step="0.05" oninput="config.theme.widgetOpacity=+this.value;document.getElementById('widgetOpacityVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
+            </label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;">
+            <label class="toggle-row"><input type="checkbox" id="thCardShadow" onchange="config.theme.showCardShadow=this.checked;renderThemePreview();" /> Card Drop Shadow</label>
+            <label class="toggle-row"><input type="checkbox" id="thWidgetFrame" onchange="config.theme.showWidgetFrame=this.checked;renderThemePreview();" /> Show Widget Outer Frame</label>
+            <label class="toggle-row"><input type="checkbox" id="thMatchRowBg" onchange="config.theme.showMatchRowBg=this.checked;renderThemePreview();" /> Fixture Row Pill Background</label>
+            <label class="toggle-row"><input type="checkbox" id="thFixturesHeader" onchange="config.theme.showFixturesHeader=this.checked;renderThemePreview();" /> Show Fixtures Header &amp; Icon</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Live TV Preview Sidebar -->
+      <aside class="card preview-sticky">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h3>Live TV Preview</h3>
+          <small style="color:var(--muted);">Unsaved</small>
+        </div>
+        <div class="tv-preview" id="tvPreview">
+          <div class="tv-preview-dim" id="pvDim"></div>
+          <div class="pv-top">
+            <div class="pv-left">
+              <div class="pv-clock" id="pvClock">11:42</div>
+              <div class="pv-date" id="pvDate">Sat, 19 December</div>
+              <div class="pv-pill" id="pvSys">192.168.10.75 • 1.9 GB free</div>
+              <div class="pv-pill" id="pvWeather">16°C • Lisbon</div>
+            </div>
+            <div class="pv-right" id="pvFixtures">
+              <div id="pvFixHead" style="font-size:7px;font-weight:700;display:flex;justify-content:space-between;color:#f8fafc;">
+                <span>⚽ Fixtures</span><span style="opacity:0.5;">4 games</span>
+              </div>
+              <div class="pv-row"><span>Arsenal</span><span>Dec 20</span><span>Man Utd</span></div>
+              <div class="pv-row"><span>Rio Ave</span><span>Dec 21</span><span>Benfica</span></div>
+              <div class="pv-row"><span>Famalicão</span><span>Dec 21</span><span>FC Porto</span></div>
+              <div class="pv-row"><span>Sporting</span><span>Dec 22</span><span>Estoril</span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="pv-cards hero" id="pvHero">
+              <div class="pv-card" style="height:28px;">IPTV</div>
+              <div class="pv-card" style="height:28px;">YT</div>
+              <div class="pv-card" style="height:28px;">Stremio</div>
+              <div class="pv-card" style="height:28px;">Plex</div>
+            </div>
+            <div class="pv-cards dock" id="pvDock">
+              <div class="pv-card" style="height:17px;">R</div>
+              <div class="pv-card" style="height:17px;">D</div>
+              <div class="pv-card" style="height:17px;">P</div>
+              <div class="pv-card" style="height:17px;">A</div>
+              <div class="pv-card" style="height:17px;">S</div>
+              <div class="pv-card" style="height:17px;">M</div>
+              <div class="pv-card" style="height:17px;">T</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="primary" style="flex:1;" onclick="saveConfig()">Save &amp; Apply</button>
+          <button onclick="discardChanges()">Discard</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 4: HEALTH & SYNC -->
+  <section id="tab-backup" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2>Device Health &amp; Storage</h2>
+          <span class="health-pill" id="healthBadge">Checking...</span>
+        </div>
+        <button class="sm" onclick="refreshStatus()">↻ Refresh</button>
+      </div>
+      <div class="donut-grid" id="donutGrid"></div>
+      <div class="stat-grid" id="statusGrid"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Export / Import JSON</h2></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">Export your layout, widgets, and theme to back up or sync across multiple Android TVs.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <a class="btn primary" href="/api/config/export" download="auratv-config.json">Download Config JSON</a>
+        <label class="btn" style="flex-direction:row;align-items:center;margin:0;cursor:pointer;">
+          Import JSON File
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="importJsonFile(this.files[0])" />
+        </label>
+      </div>
+      <label>Or paste JSON directly
+        <textarea id="importJsonText" rows="8" placeholder='{"version":1,...}'></textarea>
+      </label>
+      <div style="margin-top:10px;">
+        <button onclick="importJsonText()">Apply Pasted JSON</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Tile edit dialog -->
+<dialog id="tileDialog">
+  <h3 id="dlgTitle" style="margin-top:0;">Edit App Tile</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <label>Custom Label (blank = default)
+      <input type="text" id="dlgLabel" />
+    </label>
+    <label>Custom Banner URL (optional)
+      <input type="url" id="dlgUrl" placeholder="https://..." />
+    </label>
+    <label>Upload Custom Banner Image
+      <input type="file" id="dlgFile" accept="image/*" />
+    </label>
+    <div style="display:flex;gap:10px;align-items:end;">
+      <label style="flex:1;">Image Fit
+        <select id="dlgFit">
+          <option value="COVER">Cover (Fill Tile)</option>
+          <option value="CONTAIN">Contain (Show Full Logo)</option>
+        </select>
+      </label>
+      <label>Card BG Hex
+        <input type="text" id="dlgBg" placeholder="#111827" style="width:120px;" />
+      </label>
+    </div>
+    <label>Move to Row
+      <select id="dlgRow"></select>
+    </label>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;">
+      <div style="display:flex;gap:6px;">
+        <button class="danger sm" onclick="clearCustomBanner()">Reset Banner</button>
+        <button class="danger sm" onclick="removeEditingTile()">Remove from Row</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="document.getElementById('tileDialog').close()">Cancel</button>
+        <button class="primary" onclick="applyTileEdit()">Apply</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let config = null;
+let apps = [];
+let appMap = {};
+let imgBust = Date.now();
+let editingRef = null;
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'board' && config) renderDrawingBoard();
+  };
+});
+
+function toast(msg, isErr = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.borderColor = isErr ? '#f87171' : '#38bdf8';
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+async function init() {
+  const [cfgRes, appsRes, statusRes] = await Promise.all([
+    fetch('/api/config'), fetch('/api/apps'), fetch('/api/status')
+  ]);
+  config = await cfgRes.json();
+  savedConfigSnapshot = JSON.stringify(config);
+  apps = await appsRes.json();
+  apps.forEach(a => appMap[a.packageName] = a);
+  const st = await statusRes.json();
+  renderStatus(st);
+  renderAll();
+}
+
+function buildDonutCard(title, usedPct, line1, line2, color) {
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  const clamped = Math.max(0, Math.min(100, usedPct));
+  const offset = c * (1 - clamped / 100);
+  return `
+    <div class="donut-card">
+      <svg class="donut-svg" viewBox="0 0 88 88">
+        <circle cx="44" cy="44" r="${r}" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="10"/>
+        <circle cx="44" cy="44" r="${r}" fill="none" stroke="${color}" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+          transform="rotate(-90 44 44)" style="transition:stroke-dashoffset 0.5s ease;"/>
+        <text x="44" y="49" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="800">${Math.round(clamped)}%</text>
+      </svg>
+      <div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:3px;">${title}</div>
+        <div style="font-size:13px;color:var(--text);">${line1}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">${line2}</div>
+      </div>
+    </div>
+  `;
+}
+
+async function refreshStatus() {
+  try {
+    const res = await fetch('/api/status');
+    const st = await res.json();
+    renderStatus(st);
+    toast('Health status refreshed');
+  } catch (e) {
+    toast('Could not refresh status', true);
+  }
+}
+
+function renderStatus(st) {
+  document.getElementById('deviceSubtitle').textContent =
+    `${st.deviceModel} • ${st.androidVersion} • ${st.panelUrl}`;
+
+  const ramPct = st.ramTotalMb > 0 ? (st.ramUsedMb / st.ramTotalMb) * 100 : 0;
+  const usedStorageGb = Math.max(0, st.storageTotalGb - st.storageFreeGb);
+  const storagePct = st.storageTotalGb > 0 ? (usedStorageGb / st.storageTotalGb) * 100 : 0;
+
+  const badge = document.getElementById('healthBadge');
+  let hText = 'Healthy', hColor = '#34d399';
+  if (ramPct > 90 || storagePct > 92) { hText = 'Attention'; hColor = '#f87171'; }
+  else if (ramPct > 78 || storagePct > 85) { hText = 'Moderate Load'; hColor = '#fbbf24'; }
+  if (badge) {
+    badge.style.background = hColor + '22';
+    badge.style.border = `1px solid ${hColor}88`;
+    badge.style.color = hColor;
+    badge.innerHTML = `<span class="health-dot" style="background:${hColor};"></span>${hText}`;
+  }
+
+  const donutGrid = document.getElementById('donutGrid');
+  if (donutGrid) {
+    const ramColor = ramPct > 90 ? '#f87171' : (ramPct > 78 ? '#fbbf24' : (config?.theme?.accentColorHex || '#38bdf8'));
+    const stColor = storagePct > 90 ? '#f87171' : (storagePct > 82 ? '#fbbf24' : '#34d399');
+    donutGrid.innerHTML =
+      buildDonutCard('Memory (RAM)', ramPct, `${st.ramUsedMb} / ${st.ramTotalMb} MB used`, `${Math.max(0, st.ramTotalMb - st.ramUsedMb)} MB free`, ramColor) +
+      buildDonutCard('Internal Storage', storagePct, `${usedStorageGb.toFixed(1)} / ${st.storageTotalGb} GB used`, `${st.storageFreeGb} GB free`, stColor);
+  }
+
+  document.getElementById('statusGrid').innerHTML = [
+    ['Device', st.deviceModel],
+    ['OS', st.androidVersion],
+    ['IP / Panel', st.panelUrl],
+    ['Uptime', st.uptimeFormatted]
+  ].map(([k,v]) => `<div class="stat"><small>${k}</small><strong>${v}</strong></div>`).join('');
+}
+
+function renderAll() {
+  renderRows();
+  renderAppsCatalog();
+  renderWidgets();
+  renderTheme();
+  renderDrawingBoard();
+}
+
+const DEFAULT_BOARD_RECTS = {
+  'widget:clock': { xPct: 4.5, yPct: 4, wPct: 36, hPct: 24 },
+  'widget:system': { xPct: 4.5, yPct: 29, wPct: 39, hPct: 9 },
+  'widget:weather': { xPct: 4.5, yPct: 40, wPct: 25, hPct: 11 },
+  'widget:football': { xPct: 48, yPct: 4, wPct: 47.5, hPct: 47 },
+  'widget:android_widget': { xPct: 48, yPct: 4, wPct: 47.5, hPct: 30 },
+  'row:hero': { xPct: 4.5, yPct: 55, wPct: 91, hPct: 22 },
+  'row:dock': { xPct: 4.5, yPct: 79, wPct: 91, hPct: 15 }
+};
+let selectedBoardKey = null;
+
+function ensureCanvasLayout() {
+  if (!config.canvasLayout) config.canvasLayout = {};
+  config.widgets.forEach(w => {
+    const key = 'widget:' + w.id;
+    if (!config.canvasLayout[key]) {
+      config.canvasLayout[key] = Object.assign({}, DEFAULT_BOARD_RECTS[key] || { xPct: 10, yPct: 10, wPct: 30, hPct: 16 });
+    }
+  });
+  config.rows.forEach((r, i) => {
+    const key = 'row:' + r.id;
+    if (!config.canvasLayout[key]) {
+      config.canvasLayout[key] = Object.assign({}, DEFAULT_BOARD_RECTS[key] || { xPct: 4.5, yPct: Math.min(82, 55 + i * 18), wPct: 91, hPct: 15 });
+    }
+  });
+}
+
+function resetCanvasLayout() {
+  config.canvasLayout = JSON.parse(JSON.stringify(DEFAULT_BOARD_RECTS));
+  ensureCanvasLayout();
+  renderDrawingBoard();
+  toast('Drawingboard reset to default positions');
+}
+
+function renderDrawingBoard() {
+  const board = document.getElementById('drawingBoard');
+  if (!board || !config) return;
+  document.getElementById('useFreeLayoutToggle').checked = !!config.useFreeLayout;
+  ensureCanvasLayout();
+  board.innerHTML = '';
+
+  const activeItems = [];
+  config.widgets.filter(w => w.enabled).forEach(w => {
+    activeItems.push({ key: 'widget:' + w.id, label: w.type.replace('_', ' '), sub: 'Widget', isRow: false, ref: w });
+  });
+  config.rows.forEach(r => {
+    const rect = config.canvasLayout['row:' + r.id];
+    const hiddenFromBoard = rect && rect.wPct <= 0;
+    const count = r.items.filter(t => !t.hidden).length;
+    if (!hiddenFromBoard) {
+      activeItems.push({ key: 'row:' + r.id, label: r.title, sub: `${r.style} (${count} apps)`, isRow: true, ref: r });
+    }
+  });
+
+  activeItems.forEach(item => {
+    const rect = config.canvasLayout[item.key];
+    const el = document.createElement('div');
+    el.className = 'board-item' + (item.isRow ? ' is-row' : '') + (selectedBoardKey === item.key ? ' selected' : '');
+    el.style.left = rect.xPct + '%';
+    el.style.top = rect.yPct + '%';
+    el.style.width = rect.wPct + '%';
+    el.style.height = rect.hPct + '%';
+    el.innerHTML = `<button class="remove-btn" title="Remove from screen">×</button><strong>${escapeHtml(item.label)}</strong><small>${escapeHtml(item.sub)}</small><div class="resize-handle"></div>`;
+
+    el.querySelector('.remove-btn').addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      removeBoardItem(item);
+    });
+    el.addEventListener('pointerdown', e => {
+      if (e.target.classList.contains('remove-btn')) return;
+      startBoardDrag(e, item.key, el, e.target.classList.contains('resize-handle'));
+    });
+    board.appendChild(el);
+  });
+
+  // Render right/bottom assets palette
+  const pWidgets = document.getElementById('paletteWidgets');
+  const pRows = document.getElementById('paletteRows');
+  if (pWidgets && pRows) {
+    pWidgets.innerHTML = '';
+    pRows.innerHTML = '';
+
+    config.widgets.forEach(w => {
+      const key = 'widget:' + w.id;
+      const chip = document.createElement('div');
+      chip.className = 'palette-chip' + (w.enabled ? ' on-board' : '');
+      chip.draggable = true;
+      chip.innerHTML = `<span>${escapeHtml(w.type.replace('_', ' '))}</span><span class="badge">${w.enabled ? 'On' : '+ Add'}</span>`;
+      chip.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', key);
+      });
+      chip.onclick = () => placeAssetOnBoard(key, null, null);
+      pWidgets.appendChild(chip);
+    });
+
+    config.rows.forEach(r => {
+      const key = 'row:' + r.id;
+      const rect = config.canvasLayout[key];
+      const onBoard = !rect || rect.wPct > 0;
+      const chip = document.createElement('div');
+      chip.className = 'palette-chip is-row' + (onBoard ? ' on-board' : '');
+      chip.draggable = true;
+      chip.innerHTML = `<span>${escapeHtml(r.title)}</span><span class="badge">${onBoard ? 'On' : '+ Add'}</span>`;
+      chip.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', key);
+      });
+      chip.onclick = () => placeAssetOnBoard(key, null, null);
+      pRows.appendChild(chip);
+    });
+  }
+
+  // Enable dropping assets from palette directly onto the canvas
+  board.ondragover = e => {
+    e.preventDefault();
+    board.classList.add('drag-over');
+  };
+  board.ondragleave = () => board.classList.remove('drag-over');
+  board.ondrop = e => {
+    e.preventDefault();
+    board.classList.remove('drag-over');
+    const key = e.dataTransfer.getData('text/plain');
+    if (!key) return;
+    const br = board.getBoundingClientRect();
+    const xPct = ((e.clientX - br.left) / br.width) * 100;
+    const yPct = ((e.clientY - br.top) / br.height) * 100;
+    placeAssetOnBoard(key, xPct, yPct);
+  };
+}
+
+function placeAssetOnBoard(key, dropX, dropY) {
+  ensureCanvasLayout();
+  if (key.startsWith('widget:')) {
+    const id = key.slice(7);
+    const w = config.widgets.find(x => x.id === id);
+    if (w) w.enabled = true;
+  } else if (key.startsWith('row:')) {
+    const id = key.slice(4);
+    const def = DEFAULT_BOARD_RECTS[key] || { xPct: 4.5, yPct: 58, wPct: 91, hPct: 16 };
+    if (!config.canvasLayout[key] || config.canvasLayout[key].wPct <= 0) {
+      config.canvasLayout[key] = { ...def };
+    }
+  }
+  const rect = config.canvasLayout[key];
+  if (dropX !== null && dropY !== null) {
+    const snap = document.getElementById('snapGridToggle').checked;
+    const round = v => snap ? Math.round(v / 2) * 2 : Math.round(v * 10) / 10;
+    rect.xPct = Math.max(0, Math.min(100 - rect.wPct, round(dropX - rect.wPct / 2)));
+    rect.yPct = Math.max(0, Math.min(100 - rect.hPct, round(dropY - rect.hPct / 2)));
+  }
+  selectedBoardKey = key;
+  renderDrawingBoard();
+  document.getElementById('boardReadout').innerHTML =
+    `<strong>${escapeHtml(key)}</strong> — X: ${rect.xPct}% · Y: ${rect.yPct}% · W: ${rect.wPct}% · H: ${rect.hPct}%`;
+}
+
+function removeBoardItem(item) {
+  if (item.isRow) {
+    config.canvasLayout[item.key] = { ...config.canvasLayout[item.key], wPct: 0 };
+  } else {
+    item.ref.enabled = false;
+  }
+  if (selectedBoardKey === item.key) selectedBoardKey = null;
+  renderDrawingBoard();
+  renderWidgets();
+  toast(`${item.label} moved back to Assets palette`);
+}
+
+function startBoardDrag(e, key, el, isResize) {
+  e.preventDefault();
+  selectedBoardKey = key;
+  document.querySelectorAll('.board-item').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+
+  const board = document.getElementById('drawingBoard');
+  const br = board.getBoundingClientRect();
+  const rect = config.canvasLayout[key];
+  const startX = e.clientX;
+  const startY = e.clientY;
+  const orig = { ...rect };
+  const snap = () => document.getElementById('snapGridToggle').checked;
+
+  function onMove(ev) {
+    const dxPct = ((ev.clientX - startX) / br.width) * 100;
+    const dyPct = ((ev.clientY - startY) / br.height) * 100;
+    const round = v => snap() ? Math.round(v / 2) * 2 : Math.round(v * 10) / 10;
+
+    if (isResize) {
+      rect.wPct = Math.max(10, Math.min(100 - rect.xPct, round(orig.wPct + dxPct)));
+      rect.hPct = Math.max(8, Math.min(100 - rect.yPct, round(orig.hPct + dyPct)));
+    } else {
+      rect.xPct = Math.max(0, Math.min(100 - rect.wPct, round(orig.xPct + dxPct)));
+      rect.yPct = Math.max(0, Math.min(100 - rect.hPct, round(orig.yPct + dyPct)));
+    }
+    el.style.left = rect.xPct + '%';
+    el.style.top = rect.yPct + '%';
+    el.style.width = rect.wPct + '%';
+    el.style.height = rect.hPct + '%';
+    document.getElementById('boardReadout').innerHTML =
+      `<strong>${escapeHtml(key)}</strong> — X: ${rect.xPct}% · Y: ${rect.yPct}% · W: ${rect.wPct}% · H: ${rect.hPct}%`;
+  }
+
+  function onUp() {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+  }
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+}
+
+function tileImgSrc(tile) {
+  if (tile.customBannerUrl) return tile.customBannerUrl;
+  return `/api/apps/${encodeURIComponent(tile.packageName)}/image?v=${imgBust}`;
+}
+
+function renderRows() {
+  const container = document.getElementById('rowsContainer');
+  container.innerHTML = '';
+  config.rows.forEach((row, rIdx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="row-controls">
+          <input type="text" value="${escapeHtml(row.title)}" style="width:160px;font-weight:700;"
+            onchange="config.rows[${rIdx}].title=this.value" />
+          <select style="width:118px;" onchange="config.rows[${rIdx}].style=this.value">
+            <option value="HERO" ${row.style==='HERO'?'selected':''}>Hero</option>
+            <option value="DOCK" ${row.style==='DOCK'?'selected':''}>Dock</option>
+            <option value="GRID" ${row.style==='GRID'?'selected':''}>Grid</option>
+          </select>
+          <label style="flex-direction:row;align-items:center;gap:5px;">H
+            <input type="number" min="72" max="220" value="${row.cardHeightDp}" style="width:68px;"
+              onchange="config.rows[${rIdx}].cardHeightDp=+this.value" />
+          </label>
+          <label style="flex-direction:row;align-items:center;gap:5px;">Slots
+            <input type="number" min="2" max="12" value="${row.visibleSlots}" style="width:60px;"
+              onchange="config.rows[${rIdx}].visibleSlots=+this.value" />
+          </label>
+          <label class="toggle-row" style="font-size:12px;">
+            <input type="checkbox" ${row.showTitle?'checked':''}
+              onchange="config.rows[${rIdx}].showTitle=this.checked" /> Title
+          </label>
+        </div>
+        <div class="row-controls">
+          ${rIdx > 0 ? `<button class="sm" onclick="moveRow(${rIdx},-1)">↑</button>` : ''}
+          ${rIdx < config.rows.length-1 ? `<button class="sm" onclick="moveRow(${rIdx},1)">↓</button>` : ''}
+          ${config.rows.length > 1 ? `<button class="sm danger" onclick="deleteRow(${rIdx})">Delete</button>` : ''}
+        </div>
+      </div>
+      <div class="tile-grid" id="row-grid-${rIdx}"></div>
+    `;
+    container.appendChild(card);
+
+    const grid = card.querySelector(`#row-grid-${rIdx}`);
+    row.items.forEach((tile, tIdx) => {
+      const appInfo = appMap[tile.packageName];
+      const label = tile.customLabel || (appInfo ? appInfo.label : tile.packageName);
+      const el = document.createElement('div');
+      el.className = 'tile' + (tile.hidden ? ' hidden' : '');
+      el.innerHTML = `
+        <img src="${tileImgSrc(tile)}" alt="" style="object-fit:${tile.fitMode==='CONTAIN'?'contain':'cover'}" />
+        <div class="meta">
+          <span class="name" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
+          <button class="sm" title="Launch on TV" onclick="launchApp('${tile.packageName}')">▶</button>
+        </div>
+        <div class="actions">
+          <button class="sm" ${tIdx===0?'disabled':''} onclick="moveTile(${rIdx},${tIdx},-1)">←</button>
+          <button class="sm" ${tIdx===row.items.length-1?'disabled':''} onclick="moveTile(${rIdx},${tIdx},1)">→</button>
+          <button class="sm" onclick="openTileDialog(${rIdx},${tIdx})">Edit</button>
+          <button class="sm" onclick="toggleHide(${rIdx},${tIdx})">${tile.hidden?'Show':'Hide'}</button>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+  });
+}
+
+function renderAppsCatalog() {
+  const q = document.getElementById('appSearch').value.trim().toLowerCase();
+  const catalog = document.getElementById('appsCatalog');
+  catalog.innerHTML = '';
+  const filtered = apps.filter(a =>
+    !q || a.label.toLowerCase().includes(q) || a.packageName.toLowerCase().includes(q)
+  );
+  filtered.forEach(app => {
+    const el = document.createElement('div');
+    el.className = 'tile';
+    const rowBtns = config.rows.map((r, rIdx) =>
+      `<button class="sm" onclick="addAppToRow('${app.packageName}', ${rIdx})">+ ${escapeHtml(r.title)}</button>`
+    ).join('');
+    el.innerHTML = `
+      <img src="/api/apps/${encodeURIComponent(app.packageName)}/image?v=${imgBust}" loading="lazy" alt="" />
+      <div class="meta">
+        <span class="name" title="${escapeHtml(app.label)}">${escapeHtml(app.label)}</span>
+        <button class="sm" onclick="launchApp('${app.packageName}')">▶</button>
+      </div>
+      <div style="font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(app.packageName)}</div>
+      <div class="actions">${rowBtns}</div>
+    `;
+    catalog.appendChild(el);
+  });
+}
+
+function renderWidgets() {
+  const c = document.getElementById('widgetsContainer');
+  c.innerHTML = '';
+  config.widgets.forEach((w, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    let extra = '';
+    if (w.type === 'FOOTBALL') {
+      const f = w.football;
+      extra = `
+        <div class="form-grid" style="margin-top:10px;">
+          <label>Leagues (comma-separated ESPN codes)
+            <input type="text" value="${escapeHtml(f.leagues.join(', '))}"
+              onchange="config.widgets[${idx}].football.leagues=this.value.split(',').map(s=>s.trim()).filter(Boolean)" />
+          </label>
+          <label>Max Matches
+            <input type="number" min="1" max="8" value="${f.maxMatches}"
+              onchange="config.widgets[${idx}].football.maxMatches=+this.value" />
+          </label>
+          <label>Refresh (minutes)
+            <input type="number" min="1" max="60" value="${f.refreshMinutes}"
+              onchange="config.widgets[${idx}].football.refreshMinutes=+this.value" />
+          </label>
+          <label class="toggle-row" style="align-self:end;">
+            <input type="checkbox" ${f.onlyFavorites?'checked':''}
+              onchange="config.widgets[${idx}].football.onlyFavorites=this.checked" /> Favorites only
+          </label>
+        </div>
+        <div style="margin-top:10px;">
+          <small style="color:var(--muted);">Common codes: eng.1, por.1, uefa.champions, uefa.europa, esp.1, ita.1, ger.1, fra.1</small>
+          <div class="chips" id="favTeams-${idx}">
+            ${f.favoriteTeams.map((t, ti) => `<span class="chip">${escapeHtml(t)} <button onclick="removeTeam(${idx},${ti})">×</button></span>`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;max-width:340px;">
+            <input type="text" id="newTeam-${idx}" placeholder="Add team (e.g. Benfica)" />
+            <button class="sm" onclick="addTeam(${idx})">Add</button>
+          </div>
+        </div>
+      `;
+    } else if (w.type === 'WEATHER') {
+      const ww = w.weather;
+      extra = `
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:end;flex-wrap:wrap;">
+          <label style="flex:1;min-width:190px;">Search City (auto-fills coordinates)
+            <input type="text" id="weatherSearch-${idx}" placeholder="e.g. Porto, London, New York"
+              onkeydown="if(event.key==='Enter'){searchWeatherCity(${idx});}" />
+          </label>
+          <button class="sm" onclick="searchWeatherCity(${idx})">Find City</button>
+        </div>
+        <div id="weatherResults-${idx}" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+        <div class="form-grid" style="margin-top:10px;">
+          <label>City Name
+            <input type="text" id="weatherCity-${idx}" value="${escapeHtml(ww.cityName)}"
+              onchange="config.widgets[${idx}].weather.cityName=this.value" />
+          </label>
+          <label>Latitude
+            <input type="number" id="weatherLat-${idx}" step="0.0001" value="${ww.latitude}"
+              onchange="config.widgets[${idx}].weather.latitude=+this.value" />
+          </label>
+          <label>Longitude
+            <input type="number" id="weatherLon-${idx}" step="0.0001" value="${ww.longitude}"
+              onchange="config.widgets[${idx}].weather.longitude=+this.value" />
+          </label>
+          <label class="toggle-row" style="align-self:end;">
+            <input type="checkbox" ${ww.useFahrenheit?'checked':''}
+              onchange="config.widgets[${idx}].weather.useFahrenheit=this.checked" /> Use Fahrenheit (°F)
+          </label>
+        </div>
+      `;
+    } else if (w.type === 'ANDROID_WIDGET') {
+      extra = `
+        <div class="form-grid" style="margin-top:10px;">
+          <label>Bound Widget Label
+            <input type="text" value="${escapeHtml(w.androidWidget.label || 'Not bound yet — pick on TV Menu')}" disabled />
+          </label>
+          <label>Widget Height (dp)
+            <input type="number" min="100" max="340" value="${w.androidWidget.heightDp}"
+              onchange="config.widgets[${idx}].androidWidget.heightDp=+this.value" />
+          </label>
+        </div>
+      `;
+    }
+    card.innerHTML = `
+      <div class="card-head">
+        <h3>${w.type.replace('_',' ')}</h3>
+        <div class="row-controls">
+          <label class="toggle-row"><input type="checkbox" ${w.enabled?'checked':''}
+            onchange="config.widgets[${idx}].enabled=this.checked" /> Enabled</label>
+          <select style="width:108px;" onchange="config.widgets[${idx}].slot=this.value">
+            <option value="LEFT" ${w.slot==='LEFT'?'selected':''}>Left</option>
+            <option value="RIGHT" ${w.slot==='RIGHT'?'selected':''}>Right</option>
+          </select>
+          <input type="number" value="${w.order}" style="width:58px;" title="Order"
+            onchange="config.widgets[${idx}].order=+this.value" />
+        </div>
+      </div>
+      ${extra}
+    `;
+    c.appendChild(card);
+  });
+}
+
+let savedConfigSnapshot = null;
+const WALLPAPER_OPTIONS = [
+  { id: 'DARK_AURORA', label: 'Dark Aurora', bg: 'radial-gradient(circle at 22% 62%, rgba(56,189,248,0.34), transparent 48%), radial-gradient(circle at 78% 22%, rgba(99,102,241,0.30), transparent 45%), linear-gradient(180deg, #080d18, #0b1221, #05070b)' },
+  { id: 'OBSIDIAN_MESH', label: 'Obsidian', bg: 'radial-gradient(circle at 50% 50%, rgba(56,189,248,0.18), transparent 55%), linear-gradient(135deg, #050608, #0f131a, #07090d)' },
+  { id: 'MIDNIGHT_GRADIENT', label: 'Midnight', bg: 'radial-gradient(circle at 85% 75%, rgba(56,189,248,0.26), transparent 40%), linear-gradient(135deg, #0a1628, #111827, #1e1b4b)' },
+  { id: 'COSMIC_NEBULA', label: 'Nebula', bg: 'radial-gradient(circle at 24% 26%, rgba(168,85,247,0.42), transparent 45%), radial-gradient(circle at 76% 62%, rgba(236,72,153,0.28), transparent 42%), radial-gradient(circle at 68% 18%, rgba(34,211,238,0.25), transparent 36%), linear-gradient(135deg, #090418, #140a2b, #070a16)' },
+  { id: 'EMERALD_DEPTHS', label: 'Emerald', bg: 'radial-gradient(circle at 30% 60%, rgba(16,185,129,0.38), transparent 48%), radial-gradient(circle at 80% 25%, rgba(6,182,212,0.26), transparent 40%), linear-gradient(180deg, #041110, #071d1a, #030808)' },
+  { id: 'SUNSET_EMBER', label: 'Ember', bg: 'radial-gradient(circle at 50% 72%, rgba(249,115,22,0.38), transparent 50%), radial-gradient(circle at 18% 28%, rgba(225,29,72,0.28), transparent 40%), linear-gradient(180deg, #0f090a, #1c0e10, #090607)' },
+  { id: 'CYBER_GRID', label: 'Cyber Grid', bg: 'linear-gradient(rgba(56,189,248,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.14) 1px, transparent 1px), radial-gradient(circle at 50% 58%, rgba(56,189,248,0.32), transparent 48%), linear-gradient(180deg, #050814, #0b1026, #04060d)' },
+  { id: 'PURE_OLED', label: 'Pure OLED', bg: '#000000' }
+];
+
+function getWallpaperCss(t) {
+  if (t.wallpaperMode === 'CUSTOM_URL' && t.wallpaperUrl) {
+    return `url("${t.wallpaperUrl}") center/cover no-repeat`;
+  }
+  if (t.wallpaperMode === 'CUSTOM_UPLOAD') {
+    return `url("/api/wallpaper?v=${imgBust}") center/cover no-repeat`;
+  }
+  const found = WALLPAPER_OPTIONS.find(w => w.id === t.wallpaperMode);
+  return found ? found.bg : WALLPAPER_OPTIONS[0].bg;
+}
+
+function renderWallpaperGallery() {
+  const g = document.getElementById('wallpaperGallery');
+  if (!g || !config) return;
+  g.innerHTML = '';
+  WALLPAPER_OPTIONS.forEach(wp => {
+    const el = document.createElement('div');
+    el.className = 'wp-swatch' + (config.theme.wallpaperMode === wp.id ? ' active' : '');
+    el.innerHTML = `<div class="wp-thumb" style="background:${wp.bg};${wp.id==='CYBER_GRID'?'background-size:14px 14px,14px 14px,100% 100%,100% 100%;':''}"></div><div class="wp-label">${wp.label}</div>`;
+    el.onclick = () => {
+      config.theme.wallpaperMode = wp.id;
+      document.getElementById('thWallpaperMode').value = wp.id;
+      renderWallpaperGallery();
+      renderThemePreview();
+    };
+    g.appendChild(el);
+  });
+}
+
+function renderThemePreview() {
+  const pv = document.getElementById('tvPreview');
+  if (!pv || !config) return;
+  const t = config.theme;
+  pv.style.background = getWallpaperCss(t);
+  if (t.wallpaperMode === 'CYBER_GRID') pv.style.backgroundSize = '18px 18px, 18px 18px, 100% 100%, 100% 100%';
+  else pv.style.backgroundSize = '';
+  document.getElementById('pvDim').style.opacity = t.dimOpacity ?? 0.35;
+
+  const clk = document.getElementById('pvClock');
+  clk.style.fontSize = Math.max(14, Math.round((t.clockSizeSp || 88) * 0.28)) + 'px';
+  clk.style.color = t.clockColorHex || '#FFFFFF';
+  const wMap = { NORMAL: 400, MEDIUM: 500, SEMIBOLD: 600, BOLD: 700, EXTRABOLD: 800 };
+  clk.style.fontWeight = wMap[t.clockWeight] || 800;
+  clk.textContent = (t.use24HourClock ? '21:14' : '9:14') + (t.showSeconds ? ':08' : '');
+
+  const dt = document.getElementById('pvDate');
+  dt.style.display = t.showDate !== false ? 'block' : 'none';
+  dt.style.fontSize = Math.max(6, Math.round((t.dateSizeSp || 22) * 0.38)) + 'px';
+  dt.style.color = t.clockColorHex || '#FFFFFF';
+
+  const frameOn = t.showWidgetFrame !== false;
+  const wOp = t.widgetOpacity ?? 0.46;
+  const panelBg = frameOn ? `rgba(15, 23, 42, ${wOp})` : 'transparent';
+  const panelBorder = frameOn ? '1px solid rgba(255,255,255,0.14)' : 'none';
+  ['pvSys', 'pvWeather', 'pvFixtures'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.background = panelBg;
+    el.style.border = panelBorder;
+  });
+  document.getElementById('pvFixHead').style.display = t.showFixturesHeader !== false ? 'flex' : 'none';
+  document.querySelectorAll('#pvFixtures .pv-row').forEach(r => {
+    r.style.background = t.showMatchRowBg !== false ? 'rgba(255,255,255,0.06)' : 'transparent';
+  });
+
+  const rad = Math.max(2, Math.round((t.cardCornerRadiusDp || 16) * 0.42)) + 'px';
+  const edge = t.cardEdgeStyle || 'GLASS';
+  const accent = t.accentColorHex || '#38BDF8';
+  const gap = Math.max(2, Math.round((t.rowSpacingDp || 14) * 0.35)) + 'px';
+  document.getElementById('pvHero').style.gap = gap;
+  document.getElementById('pvDock').style.gap = gap;
+  document.querySelectorAll('#tvPreview .pv-card').forEach((card, i) => {
+    card.style.borderRadius = rad;
+    card.style.boxShadow = t.showCardShadow !== false ? '0 3px 10px rgba(0,0,0,0.4)' : 'none';
+    if (i === 0) card.style.border = `1.5px solid ${accent}`;
+    else if (edge === 'FLAT') card.style.border = 'none';
+    else if (edge === 'SHARP') card.style.border = '1px solid rgba(255,255,255,0.42)';
+    else if (edge === 'NEON') card.style.border = `1px solid ${accent}88`;
+    else card.style.border = '1px solid rgba(255,255,255,0.14)';
+  });
+}
+
+function applyPreset(name) {
+  const presets = {
+    aurora: { wallpaperMode: 'DARK_AURORA', accentColorHex: '#38BDF8', dimOpacity: 0.35, cardEdgeStyle: 'GLASS', widgetOpacity: 0.46, showWidgetFrame: true, showMatchRowBg: true, showFixturesHeader: true },
+    oled: { wallpaperMode: 'PURE_OLED', accentColorHex: '#38BDF8', dimOpacity: 0, cardEdgeStyle: 'FLAT', widgetOpacity: 0, showWidgetFrame: false, showMatchRowBg: false, showFixturesHeader: false },
+    floating: { wallpaperMode: 'MIDNIGHT_GRADIENT', accentColorHex: '#818CF8', dimOpacity: 0.2, cardEdgeStyle: 'GLASS', widgetOpacity: 0, showWidgetFrame: false, showMatchRowBg: false, showFixturesHeader: false },
+    nebula: { wallpaperMode: 'COSMIC_NEBULA', accentColorHex: '#A78BFA', dimOpacity: 0.25, cardEdgeStyle: 'NEON', widgetOpacity: 0.35, showWidgetFrame: true, showMatchRowBg: true, showFixturesHeader: true },
+    emerald: { wallpaperMode: 'EMERALD_DEPTHS', accentColorHex: '#34D399', dimOpacity: 0.25, cardEdgeStyle: 'GLASS', widgetOpacity: 0.38, showWidgetFrame: true, showMatchRowBg: false, showFixturesHeader: true },
+    ember: { wallpaperMode: 'SUNSET_EMBER', accentColorHex: '#FB923C', dimOpacity: 0.25, cardEdgeStyle: 'SHARP', widgetOpacity: 0.35, showWidgetFrame: true, showMatchRowBg: true, showFixturesHeader: false }
+  };
+  const p = presets[name];
+  if (!p) return;
+  Object.assign(config.theme, p);
+  renderTheme();
+  toast(`Applied "${name}" preset — click Save & Apply to push to TV`);
+}
+
+function discardChanges() {
+  if (!savedConfigSnapshot) return;
+  config = JSON.parse(savedConfigSnapshot);
+  renderAll();
+  toast('Unsaved changes discarded');
+}
+
+function renderTheme() {
+  const t = config.theme;
+  document.getElementById('thWallpaperMode').value = t.wallpaperMode;
+  document.getElementById('thWallpaperUrl').value = t.wallpaperUrl || '';
+  document.getElementById('thAccentPicker').value = t.accentColorHex;
+  document.getElementById('thAccentHex').value = t.accentColorHex;
+  document.getElementById('thDim').value = t.dimOpacity;
+  document.getElementById('dimVal').textContent = Math.round(t.dimOpacity * 100) + '%';
+  document.getElementById('thGlass').value = t.glassOpacity;
+  document.getElementById('glassVal').textContent = Math.round(t.glassOpacity * 100) + '%';
+  document.getElementById('thRadius').value = t.cardCornerRadiusDp;
+  document.getElementById('radiusVal').textContent = t.cardCornerRadiusDp + 'px';
+  document.getElementById('thLabels').value = t.labelVisibility;
+  document.getElementById('thDatePattern').value = t.datePattern;
+  document.getElementById('thClockSize').value = t.clockSizeSp || 88;
+  document.getElementById('clockSizeVal').textContent = (t.clockSizeSp || 88) + 'sp';
+  document.getElementById('thClockWeight').value = t.clockWeight || 'EXTRABOLD';
+  document.getElementById('thClockColorPicker').value = t.clockColorHex || '#FFFFFF';
+  document.getElementById('thClockColorHex').value = t.clockColorHex || '#FFFFFF';
+  document.getElementById('thDateSize').value = t.dateSizeSp || 22;
+  document.getElementById('dateSizeVal').textContent = (t.dateSizeSp || 22) + 'sp';
+  document.getElementById('th24h').checked = t.use24HourClock;
+  document.getElementById('thSec').checked = t.showSeconds;
+  document.getElementById('thShowDate').checked = t.showDate !== false;
+  document.getElementById('thPanelBadge').checked = t.showPanelBadge;
+  document.getElementById('thFocusLockApps').checked = t.focusLockApps !== false;
+  document.getElementById('thEdgeStyle').value = t.cardEdgeStyle || 'GLASS';
+  document.getElementById('thFocusStyle').value = t.focusStyle || 'GLOW_BORDER';
+  document.getElementById('thFocusScale').value = t.focusScale || 1.08;
+  document.getElementById('focusScaleVal').textContent = (t.focusScale || 1.08).toFixed(2) + 'x';
+  document.getElementById('thRowSpace').value = t.rowSpacingDp || 14;
+  document.getElementById('rowSpaceVal').textContent = (t.rowSpacingDp || 14) + 'dp';
+  document.getElementById('thCardShadow').checked = t.showCardShadow !== false;
+  document.getElementById('thWidgetOpacity').value = t.widgetOpacity ?? 0.46;
+  document.getElementById('widgetOpacityVal').textContent = Math.round((t.widgetOpacity ?? 0.46) * 100) + '%';
+  document.getElementById('thWidgetFrame').checked = t.showWidgetFrame !== false;
+  document.getElementById('thMatchRowBg').checked = t.showMatchRowBg !== false;
+  document.getElementById('thFixturesHeader').checked = t.showFixturesHeader !== false;
+  document.documentElement.style.setProperty('--accent', t.accentColorHex || '#38BDF8');
+  renderWallpaperGallery();
+  renderThemePreview();
+}
+
+function syncAccent(val) {
+  if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+    config.theme.accentColorHex = val;
+    document.getElementById('thAccentPicker').value = val;
+    document.getElementById('thAccentHex').value = val;
+    document.documentElement.style.setProperty('--accent', val);
+    renderThemePreview();
+  }
+}
+
+function syncClockColor(val) {
+  if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+    config.theme.clockColorHex = val;
+    document.getElementById('thClockColorPicker').value = val;
+    document.getElementById('thClockColorHex').value = val;
+    renderThemePreview();
+  }
+}
+
+function addTeam(wIdx) {
+  const inp = document.getElementById('newTeam-' + wIdx);
+  const v = inp.value.trim();
+  if (!v) return;
+  config.widgets[wIdx].football.favoriteTeams.push(v);
+  inp.value = '';
+  renderWidgets();
+}
+function removeTeam(wIdx, tIdx) {
+  config.widgets[wIdx].football.favoriteTeams.splice(tIdx, 1);
+  renderWidgets();
+}
+
+async function searchWeatherCity(wIdx) {
+  const q = document.getElementById('weatherSearch-' + wIdx).value.trim();
+  const box = document.getElementById('weatherResults-' + wIdx);
+  if (!q) return;
+  box.innerHTML = '<small style="color:var(--muted);">Searching...</small>';
+  try {
+    const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=6&language=en&format=json');
+    const data = await res.json();
+    const list = data.results || [];
+    if (!list.length) {
+      box.innerHTML = '<small style="color:var(--muted);">No matching cities found.</small>';
+      return;
+    }
+    box.innerHTML = '';
+    list.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'sm';
+      const sub = [item.admin1, item.country].filter(Boolean).join(', ');
+      btn.textContent = `${item.name}${sub ? ' (' + sub + ')' : ''}`;
+      btn.onclick = () => {
+        config.widgets[wIdx].weather.cityName = item.name;
+        config.widgets[wIdx].weather.latitude = +item.latitude.toFixed(4);
+        config.widgets[wIdx].weather.longitude = +item.longitude.toFixed(4);
+        document.getElementById('weatherCity-' + wIdx).value = item.name;
+        document.getElementById('weatherLat-' + wIdx).value = item.latitude.toFixed(4);
+        document.getElementById('weatherLon-' + wIdx).value = item.longitude.toFixed(4);
+        box.innerHTML = '';
+        toast(`Selected ${item.name} — click Save & Apply to TV`);
+      };
+      box.appendChild(btn);
+    });
+  } catch (e) {
+    box.innerHTML = '<small style="color:var(--danger);">Search failed (check internet connection).</small>';
+  }
+}
+
+function addRow() {
+  config.rows.push({
+    id: 'row_' + Date.now(),
+    title: 'New Row',
+    style: 'DOCK',
+    visibleSlots: 6,
+    cardHeightDp: 108,
+    showTitle: true,
+    items: []
+  });
+  renderRows();
+  renderAppsCatalog();
+}
+function moveRow(idx, dir) {
+  const n = idx + dir;
+  if (n < 0 || n >= config.rows.length) return;
+  const [item] = config.rows.splice(idx, 1);
+  config.rows.splice(n, 0, item);
+  renderRows();
+}
+function deleteRow(idx) {
+  if (!confirm('Delete this row?')) return;
+  config.rows.splice(idx, 1);
+  renderRows();
+  renderAppsCatalog();
+}
+function moveTile(rIdx, tIdx, dir) {
+  const items = config.rows[rIdx].items;
+  const n = tIdx + dir;
+  if (n < 0 || n >= items.length) return;
+  const [item] = items.splice(tIdx, 1);
+  items.splice(n, 0, item);
+  renderRows();
+}
+function toggleHide(rIdx, tIdx) {
+  config.rows[rIdx].items[tIdx].hidden = !config.rows[rIdx].items[tIdx].hidden;
+  renderRows();
+}
+function addAppToRow(pkg, rIdx) {
+  config.rows[rIdx].items.push({
+    packageName: pkg,
+    customLabel: null,
+    customBannerUrl: null,
+    hasUploadedBanner: false,
+    fitMode: 'COVER',
+    backgroundColorHex: null,
+    hidden: false
+  });
+  renderRows();
+  toast('Added to ' + config.rows[rIdx].title + ' — click Save to apply');
+}
+
+function openTileDialog(rIdx, tIdx) {
+  editingRef = { rIdx, tIdx };
+  const tile = config.rows[rIdx].items[tIdx];
+  const info = appMap[tile.packageName];
+  document.getElementById('dlgTitle').textContent = info ? info.label : tile.packageName;
+  document.getElementById('dlgLabel').value = tile.customLabel || '';
+  document.getElementById('dlgUrl').value = tile.customBannerUrl || '';
+  document.getElementById('dlgFile').value = '';
+  document.getElementById('dlgFit').value = tile.fitMode || 'COVER';
+  document.getElementById('dlgBg').value = tile.backgroundColorHex || '';
+  document.getElementById('dlgRow').innerHTML = config.rows.map((r, i) =>
+    `<option value="${i}" ${i===rIdx?'selected':''}>${escapeHtml(r.title)}</option>`
+  ).join('');
+  document.getElementById('tileDialog').showModal();
+}
+
+async function applyTileEdit() {
+  const { rIdx, tIdx } = editingRef;
+  const tile = config.rows[rIdx].items[tIdx];
+  tile.customLabel = document.getElementById('dlgLabel').value.trim() || null;
+  tile.customBannerUrl = document.getElementById('dlgUrl').value.trim() || null;
+  tile.fitMode = document.getElementById('dlgFit').value;
+  tile.backgroundColorHex = document.getElementById('dlgBg').value.trim() || null;
+
+  const file = document.getElementById('dlgFile').files[0];
+  if (file) {
+    const fd = new FormData();
+    fd.append('file', file);
+    const res = await fetch('/api/upload/banner?pkg=' + encodeURIComponent(tile.packageName), {
+      method: 'POST', body: fd
+    });
+    if (res.ok) {
+      tile.hasUploadedBanner = true;
+      tile.customBannerUrl = null;
+      imgBust = Date.now();
+    }
+  }
+
+  const targetRow = +document.getElementById('dlgRow').value;
+  if (targetRow !== rIdx) {
+    const [moved] = config.rows[rIdx].items.splice(tIdx, 1);
+    config.rows[targetRow].items.push(moved);
+  }
+  document.getElementById('tileDialog').close();
+  renderRows();
+  toast('Tile updated — click Save to apply');
+}
+
+async function clearCustomBanner() {
+  const { rIdx, tIdx } = editingRef;
+  const tile = config.rows[rIdx].items[tIdx];
+  await fetch('/api/upload/banner?pkg=' + encodeURIComponent(tile.packageName), { method: 'DELETE' });
+  tile.hasUploadedBanner = false;
+  tile.customBannerUrl = null;
+  imgBust = Date.now();
+  document.getElementById('dlgUrl').value = '';
+  renderRows();
+  toast('Banner reset to default');
+}
+
+function removeEditingTile() {
+  const { rIdx, tIdx } = editingRef;
+  config.rows[rIdx].items.splice(tIdx, 1);
+  document.getElementById('tileDialog').close();
+  renderRows();
+}
+
+async function uploadWallpaper(file) {
+  if (!file) return;
+  const fd = new FormData();
+  fd.append('file', file);
+  const res = await fetch('/api/upload/wallpaper', { method: 'POST', body: fd });
+  if (res.ok) {
+    config.theme.wallpaperMode = 'CUSTOM_UPLOAD';
+    document.getElementById('thWallpaperMode').value = 'CUSTOM_UPLOAD';
+    toast('Wallpaper uploaded to TV!');
+  } else {
+    toast('Wallpaper upload failed', true);
+  }
+}
+
+async function saveConfig() {
+  const res = await fetch('/api/config', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(config)
+  });
+  if (res.ok) {
+    config = await res.json();
+    savedConfigSnapshot = JSON.stringify(config);
+    toast('Saved & applied to TV!');
+  } else {
+    toast('Failed to save config', true);
+  }
+}
+
+async function reloadApps() {
+  const res = await fetch('/api/apps');
+  apps = await res.json();
+  appMap = {};
+  apps.forEach(a => appMap[a.packageName] = a);
+  imgBust = Date.now();
+  renderAppsCatalog();
+  renderRows();
+  toast('App list refreshed');
+}
+
+async function launchApp(pkg) {
+  await fetch('/api/action/launch?pkg=' + encodeURIComponent(pkg), { method: 'POST' });
+  toast('Launching app on TV...');
+}
+
+async function refreshWidgetsOnTv() {
+  await fetch('/api/action/refresh-widgets', { method: 'POST' });
+  toast('Refreshing widgets on TV...');
+}
+
+async function importJsonFile(file) {
+  if (!file) return;
+  const txt = await file.text();
+  await postImport(txt);
+}
+async function importJsonText() {
+  const txt = document.getElementById('importJsonText').value.trim();
+  if (!txt) return;
+  await postImport(txt);
+}
+async function postImport(txt) {
+  const res = await fetch('/api/config/import', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: txt
+  });
+  if (res.ok) {
+    config = await res.json();
+    renderAll();
+    toast('Config imported & applied!');
+  } else {
+    toast('Invalid JSON config', true);
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[s]));
+}
+
+init();
+</script>
+</body>
+</html>

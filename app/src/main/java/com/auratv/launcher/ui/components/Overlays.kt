@@ -1,0 +1,352 @@
+package com.auratv.launcher.ui.components
+
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Widgets
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.auratv.launcher.data.AppDiscovery
+import com.auratv.launcher.data.InstalledAppInfo
+import com.auratv.launcher.data.model.AppTileConfig
+import com.auratv.launcher.data.model.LabelVisibility
+import com.auratv.launcher.data.model.RowConfig
+import com.auratv.launcher.util.QrCodeHelper
+
+@Composable
+fun QuickMenuDialog(
+    panelUrl: String,
+    accentColor: Color,
+    installedApps: List<InstalledAppInfo>,
+    appDiscovery: AppDiscovery,
+    imageVersion: Long,
+    onDismiss: () -> Unit,
+    onLaunchApp: (String) -> Unit,
+    onPinToRow: (String, String) -> Unit,
+    onPickAndroidWidget: () -> Unit,
+    onRefreshWidgets: () -> Unit,
+    onOpenLocalSettings: () -> Unit,
+    rows: List<RowConfig>
+) {
+    val context = LocalContext.current
+    val qrBitmap = remember(panelUrl) {
+        if (panelUrl.startsWith("http://") && !panelUrl.contains("Offline")) {
+            QrCodeHelper.generate(panelUrl, 240)?.asImageBitmap()
+        } else null
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.78f))
+                .padding(36.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color(0xFF0C1220).copy(alpha = 0.96f))
+                    .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(24.dp))
+                    .padding(24.dp),
+                horizontalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+                // Left sidebar: Remote Web Panel QR + quick actions
+                Column(
+                    modifier = Modifier
+                        .width(280.dp)
+                        .fillMaxHeight(),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Icon(Icons.Rounded.Apps, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                        Text("Menu & All Apps", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    }
+
+                    // Remote Panel Card with QR code
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(Color.White.copy(alpha = 0.06f))
+                            .border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(16.dp))
+                            .padding(14.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text("Remote Config Panel", color = accentColor, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        if (qrBitmap != null) {
+                            Image(
+                                bitmap = qrBitmap,
+                                contentDescription = "Scan to open remote panel",
+                                modifier = Modifier
+                                    .size(132.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                            )
+                        }
+                        Text(
+                            text = panelUrl,
+                            color = Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "Open on phone or PC to arrange rows, upload banners & configure widgets.",
+                            color = Color.White.copy(alpha = 0.6f),
+                            fontSize = 11.sp
+                        )
+                    }
+
+                    ActionPillButton(
+                        icon = Icons.Rounded.Settings,
+                        label = "Launcher Settings",
+                        accentColor = accentColor,
+                        onClick = {
+                            onDismiss()
+                            onOpenLocalSettings()
+                        }
+                    )
+                    ActionPillButton(
+                        icon = Icons.Rounded.Widgets,
+                        label = "Add Android Widget",
+                        accentColor = accentColor,
+                        onClick = {
+                            onDismiss()
+                            onPickAndroidWidget()
+                        }
+                    )
+                    ActionPillButton(
+                        icon = Icons.Rounded.Refresh,
+                        label = "Refresh Widgets",
+                        accentColor = accentColor,
+                        onClick = {
+                            onRefreshWidgets()
+                            onDismiss()
+                        }
+                    )
+                    ActionPillButton(
+                        icon = Icons.Rounded.Settings,
+                        label = "TV System Settings",
+                        accentColor = accentColor,
+                        onClick = {
+                            onDismiss()
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                )
+                            }
+                        }
+                    )
+                    Spacer(Modifier.weight(1f))
+                    ActionPillButton(
+                        icon = Icons.Rounded.Close,
+                        label = "Close",
+                        accentColor = Color.White,
+                        onClick = onDismiss
+                    )
+                }
+
+                // Right grid: All installed apps
+                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                    Text(
+                        text = "Installed Apps (${installedApps.size})  •  Hold OK to pin",
+                        color = Color.White.copy(alpha = 0.72f),
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(bottom = 10.dp)
+                    )
+                    LazyVerticalGrid(
+                        columns = GridCells.Adaptive(minSize = 148.dp),
+                        contentPadding = PaddingValues(bottom = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        items(installedApps, key = { it.packageName }) { app ->
+                            AppTileCard(
+                                tile = AppTileConfig(packageName = app.packageName),
+                                displayLabel = app.label,
+                                appDiscovery = appDiscovery,
+                                customBannerFile = null,
+                                imageVersion = imageVersion,
+                                accentColor = accentColor,
+                                cornerRadiusDp = 12,
+                                cardHeight = 84.dp,
+                                labelVisibility = LabelVisibility.ALWAYS,
+                                onClick = {
+                                    onDismiss()
+                                    onLaunchApp(app.packageName)
+                                },
+                                onLongClick = {
+                                    val firstRow = rows.firstOrNull()?.id ?: return@AppTileCard
+                                    onPinToRow(app.packageName, firstRow)
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TileContextDialog(
+    appLabel: String,
+    packageName: String,
+    rowId: String,
+    index: Int,
+    rowSize: Int,
+    rows: List<RowConfig>,
+    accentColor: Color,
+    onDismiss: () -> Unit,
+    onMoveLeft: () -> Unit,
+    onMoveRight: () -> Unit,
+    onMoveToRow: (String) -> Unit,
+    onHide: () -> Unit
+) {
+    val context = LocalContext.current
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(360.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(Color(0xFF0F172A))
+                .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(20.dp))
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(appLabel, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(packageName, color = Color.White.copy(alpha = 0.5f), fontSize = 11.sp)
+            Spacer(Modifier.height(6.dp))
+
+            if (index > 0) {
+                SimpleModalItem("Move Left", accentColor) { onMoveLeft(); onDismiss() }
+            }
+            if (index < rowSize - 1) {
+                SimpleModalItem("Move Right", accentColor) { onMoveRight(); onDismiss() }
+            }
+            rows.filter { it.id != rowId }.forEach { target ->
+                SimpleModalItem("Move to ${target.title}", accentColor) {
+                    onMoveToRow(target.id)
+                    onDismiss()
+                }
+            }
+            SimpleModalItem("Hide from Home", Color(0xFFF59E0B)) { onHide(); onDismiss() }
+            SimpleModalItem("App Info", accentColor) {
+                onDismiss()
+                runCatching {
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                        data = Uri.fromParts("package", packageName, null)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    context.startActivity(intent)
+                }
+            }
+            SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f), onDismiss)
+        }
+    }
+}
+
+@Composable
+private fun ActionPillButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    accentColor: Color,
+    onClick: () -> Unit
+) {
+    val src = remember { MutableInteractionSource() }
+    val focused by src.collectIsFocusedAsState()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (focused) accentColor.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.06f))
+            .border(
+                width = if (focused) 2.dp else 1.dp,
+                color = if (focused) accentColor else Color.White.copy(alpha = 0.1f),
+                shape = RoundedCornerShape(12.dp)
+            )
+            .clickable(interactionSource = src, indication = null, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Icon(icon, null, tint = if (focused) accentColor else Color.White.copy(0.8f), modifier = Modifier.size(18.dp))
+        Text(
+            text = label,
+            color = Color.White,
+            fontSize = 13.sp,
+            fontWeight = if (focused) FontWeight.SemiBold else FontWeight.Medium
+        )
+    }
+}
+
+@Composable
+private fun SimpleModalItem(
+    text: String,
+    accentColor: Color,
+    onClick: () -> Unit
+) {
+    val src = remember { MutableInteractionSource() }
+    val focused by src.collectIsFocusedAsState()
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (focused) accentColor.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.05f))
+            .border(
+                width = if (focused) 1.5.dp else 0.dp,
+                color = if (focused) accentColor else Color.Transparent,
+                shape = RoundedCornerShape(10.dp)
+            )
+            .clickable(interactionSource = src, indication = null, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+    ) {
+        Text(text, color = Color.White, fontSize = 14.sp, fontWeight = if (focused) FontWeight.SemiBold else FontWeight.Normal)
+    }
+}
