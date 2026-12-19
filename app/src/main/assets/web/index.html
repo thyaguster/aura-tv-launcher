@@ -879,6 +879,7 @@
           <label class="toggle-row"><input type="checkbox" id="thShowDate" onchange="config.theme.showDate=this.checked;renderThemePreview();" /> Show Date</label>
           <label class="toggle-row"><input type="checkbox" id="thPanelBadge" onchange="config.theme.showPanelBadge=this.checked;renderThemePreview();" /> Show Panel IP on TV</label>
           <label class="toggle-row"><input type="checkbox" id="thFocusLockApps" onchange="config.theme.focusLockApps=this.checked" /> Lock D-Pad to Apps (Back unlocks top bar)</label>
+          <label class="toggle-row"><input type="checkbox" id="thAllAppsBelow" onchange="config.theme.showAllAppsBelowDock=this.checked" /> Show All Apps Below Dock</label>
           <label class="toggle-row"><input type="checkbox" id="thAdvancedToggle" onchange="document.getElementById('advancedThemeBox').style.display=this.checked?'block':'none'" /> <strong>Show Advanced Card &amp; Focus Options</strong></label>
         </div>
         <div id="advancedThemeBox" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
@@ -1707,6 +1708,7 @@ function renderTheme() {
   document.getElementById('thShowDate').checked = t.showDate !== false;
   document.getElementById('thPanelBadge').checked = t.showPanelBadge;
   document.getElementById('thFocusLockApps').checked = t.focusLockApps !== false;
+  document.getElementById('thAllAppsBelow').checked = t.showAllAppsBelowDock !== false;
   document.getElementById('thEdgeStyle').value = t.cardEdgeStyle || 'GLASS';
   document.getElementById('thFocusStyle').value = t.focusStyle || 'GLOW_BORDER';
   document.getElementById('thFocusScale').value = t.focusScale || 1.08;

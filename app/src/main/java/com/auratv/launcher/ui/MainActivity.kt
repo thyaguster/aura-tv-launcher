@@ -8,11 +8,13 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
+import android.speech.RecognizerIntent
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import com.auratv.launcher.AuraLauncherApp
 import com.auratv.launcher.data.model.AndroidWidgetSettings
 import com.auratv.launcher.data.model.WidgetConfig
@@ -27,7 +29,20 @@ class MainActivity : ComponentActivity() {
 
     private val quickMenuSignal = mutableIntStateOf(0)
     private val backPressSignal = mutableIntStateOf(0)
+    private val voiceQueryResult = mutableStateOf<String?>(null)
     private var pendingWidgetId = -1
+
+    private val voiceSearchLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val matches = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            val spoken = matches?.firstOrNull()?.trim()
+            if (!spoken.isNullOrEmpty()) {
+                voiceQueryResult.value = spoken
+            }
+        }
+    }
 
     private val pickWidgetLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -89,6 +104,9 @@ class MainActivity : ComponentActivity() {
                 appWidgetHost = appWidgetHost,
                 appWidgetManager = appWidgetManager,
                 onPickAndroidWidget = ::launchWidgetPicker,
+                onStartVoiceSearch = ::launchVoiceSearch,
+                voiceSearchResult = voiceQueryResult.value,
+                onVoiceResultConsumed = { voiceQueryResult.value = null },
                 showQuickMenuSignal = quickMenuSignal.intValue,
                 backPressSignal = backPressSignal.intValue
             )
@@ -122,6 +140,14 @@ class MainActivity : ComponentActivity() {
     @Deprecated("Launcher toggles focus zone on back button instead of exiting")
     override fun onBackPressed() {
         backPressSignal.intValue++
+    }
+
+    private fun launchVoiceSearch() {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_PROMPT, "Say an app name to search...")
+        }
+        runCatching { voiceSearchLauncher.launch(intent) }
     }
 
     private fun launchWidgetPicker() {

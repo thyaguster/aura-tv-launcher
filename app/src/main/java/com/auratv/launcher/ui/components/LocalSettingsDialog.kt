@@ -617,6 +617,16 @@ fun LocalSettingsDialog(
                                 )
                             }
                             item {
+                                ToggleSettingRow(
+                                    title = "Show All Apps Below Dock (scroll Down)",
+                                    checked = config.theme.showAllAppsBelowDock,
+                                    accentColor = accentColor,
+                                    onToggle = {
+                                        onUpdateConfig { c -> c.copy(theme = c.theme.copy(showAllAppsBelowDock = !c.theme.showAllAppsBelowDock)) }
+                                    }
+                                )
+                            }
+                            item {
                                 Text(
                                     text = "Tip: Hold OK on any app on the home screen to move left/right, switch rows, or hide it.",
                                     color = Color.White.copy(alpha = 0.6f),

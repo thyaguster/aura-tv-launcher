@@ -93,7 +93,8 @@ data class ThemeConfig(
     val dateSizeSp: Int = 22,
     val labelVisibility: LabelVisibility = LabelVisibility.FOCUSED_ONLY,
     val showPanelBadge: Boolean = true,
-    val focusLockApps: Boolean = true
+    val focusLockApps: Boolean = true,
+    val showAllAppsBelowDock: Boolean = true
 )
 
 @Serializable

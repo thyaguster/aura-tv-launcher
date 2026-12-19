@@ -85,6 +85,9 @@ fun HomeScreen(
     appWidgetHost: AppWidgetHost,
     appWidgetManager: AppWidgetManager,
     onPickAndroidWidget: () -> Unit,
+    onStartVoiceSearch: () -> Unit = {},
+    voiceSearchResult: String? = null,
+    onVoiceResultConsumed: () -> Unit = {},
     showQuickMenuSignal: Int,
     backPressSignal: Int = 0
 ) {
@@ -136,6 +139,35 @@ fun HomeScreen(
     var settingsInitialTab by remember { mutableStateOf(com.auratv.launcher.ui.components.SettingsTab.CLOCK) }
     var showWeatherDetail by remember { mutableStateOf(false) }
     var contextTarget by remember { mutableStateOf<ContextMenuTarget?>(null) }
+
+    // All Apps drawer below the dock state
+    var drawerQuery by remember { mutableStateOf("") }
+    var drawerFilter by remember { mutableStateOf(com.auratv.launcher.ui.components.AppDrawerFilter.ALL) }
+    val pinnedPackages = remember(config.rows) {
+        config.rows.flatMap { r -> r.items.filterNot { it.hidden }.map { it.packageName } }.toSet()
+    }
+    val filteredDrawerApps = remember(installedApps, drawerQuery, drawerFilter, pinnedPackages) {
+        val q = drawerQuery.trim().lowercase()
+        installedApps.filter { info ->
+            val matchFilter = when (drawerFilter) {
+                com.auratv.launcher.ui.components.AppDrawerFilter.ALL -> true
+                com.auratv.launcher.ui.components.AppDrawerFilter.TV -> info.isLeanback
+                com.auratv.launcher.ui.components.AppDrawerFilter.SIDELOADED -> !info.isLeanback
+                com.auratv.launcher.ui.components.AppDrawerFilter.UNPINNED -> info.packageName !in pinnedPackages
+            }
+            val matchQuery = q.isEmpty() ||
+                info.label.lowercase().contains(q) ||
+                info.packageName.lowercase().contains(q)
+            matchFilter && matchQuery
+        }
+    }
+
+    LaunchedEffect(voiceSearchResult) {
+        if (!voiceSearchResult.isNullOrBlank()) {
+            drawerQuery = voiceSearchResult
+            onVoiceResultConsumed()
+        }
+    }
 
     // Back-button focus toggle: normally D-pad stays strictly on app cards;
     // pressing Back unlocks the top widget/menu controls (and pressing Back again returns to apps).
@@ -468,6 +500,51 @@ fun HomeScreen(
                                         tile = tile,
                                         label = label
                                     )
+                                }
+                            )
+                        }
+                    }
+                }
+
+                // All Apps section tucked cleanly below the fold (press Down past Quick Dock to reveal)
+                if (config.theme.showAllAppsBelowDock) {
+                    item(key = "all_apps_spacer") {
+                        Spacer(Modifier.height(48.dp))
+                    }
+                    item(key = "all_apps_header") {
+                        com.auratv.launcher.ui.components.AllAppsHeader(
+                            totalCount = filteredDrawerApps.size,
+                            query = drawerQuery,
+                            activeFilter = drawerFilter,
+                            accentColor = accentColor,
+                            onQueryChange = { drawerQuery = it },
+                            onFilterChange = { drawerFilter = it },
+                            onVoiceSearch = onStartVoiceSearch
+                        )
+                    }
+                    val chunks = filteredDrawerApps.chunked(6)
+                    if (chunks.isEmpty()) {
+                        item(key = "all_apps_empty") {
+                            Text(
+                                text = "No apps match your search/filter.",
+                                color = Color.White.copy(alpha = 0.55f),
+                                fontSize = 14.sp,
+                                modifier = Modifier.padding(vertical = 24.dp)
+                            )
+                        }
+                    } else {
+                        itemsIndexed(chunks, key = { idx, _ -> "drawer_row_$idx" }) { _, chunk ->
+                            com.auratv.launcher.ui.components.AllAppsGridRow(
+                                appsChunk = chunk,
+                                columns = 6,
+                                app = app,
+                                theme = config.theme,
+                                accentColor = accentColor,
+                                imageVersion = imageVersion,
+                                onLaunch = ::launchApp,
+                                onPinToFirstRow = { pkg ->
+                                    val firstRow = config.rows.firstOrNull()?.id ?: return@AllAppsGridRow
+                                    app.configRepository.moveTileToRow(pkg, firstRow)
                                 }
                             )
                         }
