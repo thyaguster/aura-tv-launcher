@@ -908,6 +908,12 @@
             <label>Widget Card Opacity (<span id="widgetOpacityVal">46%</span>)
               <input type="range" id="thWidgetOpacity" min="0" max="0.9" step="0.05" oninput="config.theme.widgetOpacity=+this.value;document.getElementById('widgetOpacityVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
             </label>
+            <label>Global UI Scale (<span id="uiScaleVal">100%</span>)
+              <input type="range" id="thUiScale" min="0.85" max="1.15" step="0.05" oninput="config.theme.uiScale=+this.value;document.getElementById('uiScaleVal').textContent=Math.round(this.value*100)+'%'" />
+            </label>
+            <label>Screen Safe Margin (<span id="safeMarginVal">0dp</span>)
+              <input type="range" id="thSafeMargin" min="0" max="48" step="4" oninput="config.theme.safeMarginDp=+this.value;document.getElementById('safeMarginVal').textContent=this.value+'dp'" />
+            </label>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;">
             <label class="toggle-row"><input type="checkbox" id="thCardShadow" onchange="config.theme.showCardShadow=this.checked;renderThemePreview();" /> Card Drop Shadow</label>
@@ -1709,6 +1715,10 @@ function renderTheme() {
   document.getElementById('thPanelBadge').checked = t.showPanelBadge;
   document.getElementById('thFocusLockApps').checked = t.focusLockApps !== false;
   document.getElementById('thAllAppsBelow').checked = t.showAllAppsBelowDock !== false;
+  document.getElementById('thUiScale').value = t.uiScale ?? 1.0;
+  document.getElementById('uiScaleVal').textContent = Math.round((t.uiScale ?? 1.0) * 100) + '%';
+  document.getElementById('thSafeMargin').value = t.safeMarginDp ?? 0;
+  document.getElementById('safeMarginVal').textContent = (t.safeMarginDp ?? 0) + 'dp';
   document.getElementById('thEdgeStyle').value = t.cardEdgeStyle || 'GLASS';
   document.getElementById('thFocusStyle').value = t.focusStyle || 'GLOW_BORDER';
   document.getElementById('thFocusScale').value = t.focusScale || 1.08;

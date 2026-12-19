@@ -94,7 +94,9 @@ data class ThemeConfig(
     val labelVisibility: LabelVisibility = LabelVisibility.FOCUSED_ONLY,
     val showPanelBadge: Boolean = true,
     val focusLockApps: Boolean = true,
-    val showAllAppsBelowDock: Boolean = true
+    val showAllAppsBelowDock: Boolean = true,
+    val uiScale: Float = 1.0f,
+    val safeMarginDp: Int = 0
 )
 
 @Serializable

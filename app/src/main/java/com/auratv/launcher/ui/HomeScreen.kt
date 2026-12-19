@@ -3,6 +3,9 @@ package com.auratv.launcher.ui
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetManager
 import android.content.Intent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,6 +35,7 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -45,8 +49,15 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.auratv.launcher.AuraLauncherApp
@@ -140,7 +151,8 @@ fun HomeScreen(
     var showWeatherDetail by remember { mutableStateOf(false) }
     var contextTarget by remember { mutableStateOf<ContextMenuTarget?>(null) }
 
-    // All Apps drawer below the dock state
+    // All Apps slide-up drawer state (kept separate from the fixed Home screen so nothing ever shifts or scrolls!)
+    var showAllAppsSheet by remember { mutableStateOf(false) }
     var drawerQuery by remember { mutableStateOf("") }
     var drawerFilter by remember { mutableStateOf(com.auratv.launcher.ui.components.AppDrawerFilter.ALL) }
     val pinnedPackages = remember(config.rows) {
@@ -165,6 +177,7 @@ fun HomeScreen(
     LaunchedEffect(voiceSearchResult) {
         if (!voiceSearchResult.isNullOrBlank()) {
             drawerQuery = voiceSearchResult
+            showAllAppsSheet = true
             onVoiceResultConsumed()
         }
     }
@@ -195,10 +208,18 @@ fun HomeScreen(
     }
 
     LaunchedEffect(backPressSignal) {
-        if (backPressSignal > 0 && config.theme.focusLockApps) {
-            topControlsUnlocked = !topControlsUnlocked
-            if (topControlsUnlocked) runCatching { topBarFocus.requestFocus() }
-            else focusLastOrFirstApp()
+        if (backPressSignal > 0) {
+            when {
+                showAllAppsSheet -> {
+                    showAllAppsSheet = false
+                    focusLastOrFirstApp()
+                }
+                config.theme.focusLockApps -> {
+                    topControlsUnlocked = !topControlsUnlocked
+                    if (topControlsUnlocked) runCatching { topBarFocus.requestFocus() }
+                    else focusLastOrFirstApp()
+                }
+            }
         }
     }
 
@@ -211,7 +232,18 @@ fun HomeScreen(
         runCatching { context.startActivity(intent) }
     }
 
+    val baseDensity = LocalDensity.current
+    val scaledDensity = remember(baseDensity, config.theme.uiScale) {
+        val factor = config.theme.uiScale.coerceIn(0.85f, 1.15f)
+        Density(
+            density = baseDensity.density * factor,
+            fontScale = baseDensity.fontScale * factor
+        )
+    }
+    val safeMargin = config.theme.safeMarginDp.coerceIn(0, 48).dp
+
     AuraTVTheme(accentColor = accentColor) {
+        CompositionLocalProvider(LocalDensity provides scaledDensity) {
         Box(modifier = Modifier.fillMaxSize()) {
             WallpaperBackground(
                 theme = config.theme,
@@ -221,7 +253,7 @@ fun HomeScreen(
             )
 
             if (config.useFreeLayout && config.canvasLayout.isNotEmpty()) {
-                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                BoxWithConstraints(modifier = Modifier.fillMaxSize().padding(safeMargin)) {
                     val totalW = maxWidth
                     val totalH = maxHeight
 
@@ -333,7 +365,11 @@ fun HomeScreen(
             } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 44.dp, vertical = 14.dp),
+                userScrollEnabled = false,
+                contentPadding = PaddingValues(
+                    horizontal = 44.dp + safeMargin,
+                    vertical = 14.dp + safeMargin
+                ),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 // Top Widget Area (bounded height so widgets can never overlap or push app rows off-screen)
@@ -471,12 +507,28 @@ fun HomeScreen(
 
                 item { Spacer(Modifier.height(0.dp)) }
 
-                // App Rows (Hero, Dock, Custom Rows)
-                val firstRowId = config.rows.firstOrNull { r -> r.items.any { !it.hidden } }?.id
-                config.rows.forEach { row ->
+                // App Rows (Hero, Dock, Custom Rows) — fixed on screen so nothing shifts or centers unexpectedly
+                val visibleRows = config.rows.filter { r -> r.items.any { !it.hidden } }
+                val firstRowId = visibleRows.firstOrNull()?.id
+                val lastRowId = visibleRows.lastOrNull()?.id
+                visibleRows.forEach { row ->
                     val visibleItems = row.items.filterNot { it.hidden }
-                    if (visibleItems.isNotEmpty()) {
-                        item(key = "row_${row.id}") {
+                    item(key = "row_${row.id}") {
+                        Box(
+                            modifier = Modifier.onPreviewKeyEvent { ev ->
+                                if (config.theme.showAllAppsBelowDock &&
+                                    !showAllAppsSheet &&
+                                    row.id == lastRowId &&
+                                    ev.type == KeyEventType.KeyDown &&
+                                    ev.key == Key.DirectionDown
+                                ) {
+                                    showAllAppsSheet = true
+                                    true
+                                } else {
+                                    false
+                                }
+                            }
+                        ) {
                             AppRowSection(
                                 row = row,
                                 visibleItems = visibleItems,
@@ -505,52 +557,72 @@ fun HomeScreen(
                         }
                     }
                 }
+            }
+            }
 
-                // All Apps section tucked cleanly below the fold (press Down past Quick Dock to reveal)
-                if (config.theme.showAllAppsBelowDock) {
-                    item(key = "all_apps_spacer") {
-                        Spacer(Modifier.height(48.dp))
-                    }
-                    item(key = "all_apps_header") {
-                        com.auratv.launcher.ui.components.AllAppsHeader(
-                            totalCount = filteredDrawerApps.size,
-                            query = drawerQuery,
-                            activeFilter = drawerFilter,
-                            accentColor = accentColor,
-                            onQueryChange = { drawerQuery = it },
-                            onFilterChange = { drawerFilter = it },
-                            onVoiceSearch = onStartVoiceSearch
+            // Full-screen slide-up All Apps drawer (only visible when pressing Down past Quick Dock!)
+            AnimatedVisibility(
+                visible = showAllAppsSheet,
+                enter = slideInVertically(initialOffsetY = { it }),
+                exit = slideOutVertically(targetOffsetY = { it })
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color(0xFF06090F).copy(alpha = 0.96f))
+                        .padding(
+                            horizontal = (44.dp + safeMargin),
+                            vertical = (20.dp + safeMargin)
                         )
-                    }
-                    val chunks = filteredDrawerApps.chunked(6)
-                    if (chunks.isEmpty()) {
-                        item(key = "all_apps_empty") {
-                            Text(
-                                text = "No apps match your search/filter.",
-                                color = Color.White.copy(alpha = 0.55f),
-                                fontSize = 14.sp,
-                                modifier = Modifier.padding(vertical = 24.dp)
+                ) {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        item(key = "sheet_header") {
+                            com.auratv.launcher.ui.components.AllAppsHeader(
+                                totalCount = filteredDrawerApps.size,
+                                query = drawerQuery,
+                                activeFilter = drawerFilter,
+                                accentColor = accentColor,
+                                onQueryChange = { drawerQuery = it },
+                                onFilterChange = { drawerFilter = it },
+                                onVoiceSearch = onStartVoiceSearch
                             )
                         }
-                    } else {
-                        itemsIndexed(chunks, key = { idx, _ -> "drawer_row_$idx" }) { _, chunk ->
-                            com.auratv.launcher.ui.components.AllAppsGridRow(
-                                appsChunk = chunk,
-                                columns = 6,
-                                app = app,
-                                theme = config.theme,
-                                accentColor = accentColor,
-                                imageVersion = imageVersion,
-                                onLaunch = ::launchApp,
-                                onPinToFirstRow = { pkg ->
-                                    val firstRow = config.rows.firstOrNull()?.id ?: return@AllAppsGridRow
-                                    app.configRepository.moveTileToRow(pkg, firstRow)
-                                }
-                            )
+                        val chunks = filteredDrawerApps.chunked(6)
+                        if (chunks.isEmpty()) {
+                            item(key = "sheet_empty") {
+                                Text(
+                                    text = "No apps match your search/filter.",
+                                    color = Color.White.copy(alpha = 0.55f),
+                                    fontSize = 14.sp,
+                                    modifier = Modifier.padding(vertical = 24.dp)
+                                )
+                            }
+                        } else {
+                            itemsIndexed(chunks, key = { idx, _ -> "sheet_row_$idx" }) { _, chunk ->
+                                com.auratv.launcher.ui.components.AllAppsGridRow(
+                                    appsChunk = chunk,
+                                    columns = 6,
+                                    app = app,
+                                    theme = config.theme,
+                                    accentColor = accentColor,
+                                    imageVersion = imageVersion,
+                                    onLaunch = { pkg ->
+                                        showAllAppsSheet = false
+                                        launchApp(pkg)
+                                    },
+                                    onPinToFirstRow = { pkg ->
+                                        val firstRow = config.rows.firstOrNull()?.id ?: return@AllAppsGridRow
+                                        app.configRepository.moveTileToRow(pkg, firstRow)
+                                    }
+                                )
+                            }
                         }
                     }
                 }
-            }
             }
 
             if (showQuickMenu) {
@@ -622,6 +694,7 @@ fun HomeScreen(
                     }
                 )
             }
+        }
         }
     }
 }

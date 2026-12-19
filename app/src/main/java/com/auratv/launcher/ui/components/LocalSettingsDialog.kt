@@ -481,6 +481,40 @@ fun LocalSettingsDialog(
                                         }
                                     )
                                 }
+                                item {
+                                    StepperSettingRow(
+                                        title = "Global UI Scale",
+                                        valueText = "${(t.uiScale * 100).toInt()}%",
+                                        accentColor = accentColor,
+                                        onDecrease = {
+                                            onUpdateConfig { c ->
+                                                c.copy(theme = c.theme.copy(uiScale = (c.theme.uiScale - 0.05f).coerceIn(0.85f, 1.15f)))
+                                            }
+                                        },
+                                        onIncrease = {
+                                            onUpdateConfig { c ->
+                                                c.copy(theme = c.theme.copy(uiScale = (c.theme.uiScale + 0.05f).coerceIn(0.85f, 1.15f)))
+                                            }
+                                        }
+                                    )
+                                }
+                                item {
+                                    StepperSettingRow(
+                                        title = "Screen Safe Margin (Overscan)",
+                                        valueText = "${t.safeMarginDp}dp",
+                                        accentColor = accentColor,
+                                        onDecrease = {
+                                            onUpdateConfig { c ->
+                                                c.copy(theme = c.theme.copy(safeMarginDp = (c.theme.safeMarginDp - 4).coerceIn(0, 48)))
+                                            }
+                                        },
+                                        onIncrease = {
+                                            onUpdateConfig { c ->
+                                                c.copy(theme = c.theme.copy(safeMarginDp = (c.theme.safeMarginDp + 4).coerceIn(0, 48)))
+                                            }
+                                        }
+                                    )
+                                }
                             }
                         }
 
