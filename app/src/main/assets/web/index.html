@@ -584,6 +584,27 @@
     .theme-workspace { grid-template-columns: 1fr; }
     .preview-sticky { position: static; order: -1; }
   }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 8px;
+    max-height: 185px;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+  .preset-item {
+    border-radius: 9px;
+    border: 2px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    background: #06090f;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .preset-item:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.35); }
+  .preset-item.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
+  .preset-item.match { border-color: rgba(52, 211, 153, 0.55); }
+  .preset-item img { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
+  .preset-item span { display: block; font-size: 10px; padding: 3px 5px; text-align: center; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   dialog {
     background: #0f172a; color: var(--text); border: 1px solid var(--border);
     border-radius: 16px; padding: 18px; width: min(460px, 92vw);
@@ -697,6 +718,27 @@
     .theme-workspace { grid-template-columns: 1fr; }
     .preview-sticky { position: static; order: -1; }
   }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 8px;
+    max-height: 185px;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+  .preset-item {
+    border-radius: 9px;
+    border: 2px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    background: #06090f;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .preset-item:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.35); }
+  .preset-item.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
+  .preset-item.match { border-color: rgba(52, 211, 153, 0.55); }
+  .preset-item img { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
+  .preset-item span { display: block; font-size: 10px; padding: 3px 5px; text-align: center; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   dialog {
       width: 100vw;
       max-width: 100vw;
@@ -1029,6 +1071,9 @@
     <label>Custom Label (blank = default)
       <input type="text" id="dlgLabel" />
     </label>
+    <label>Preloaded Banners (matched to this app first)
+      <div class="preset-grid" id="dlgPresets"></div>
+    </label>
     <label>Custom Banner URL (optional)
       <input type="url" id="dlgUrl" placeholder="https://..." />
     </label>
@@ -1068,6 +1113,7 @@
 let config = null;
 let apps = [];
 let appMap = {};
+let presetBanners = [];
 let imgBust = Date.now();
 let editingRef = null;
 
@@ -1090,13 +1136,14 @@ function toast(msg, isErr = false) {
 }
 
 async function init() {
-  const [cfgRes, appsRes, statusRes] = await Promise.all([
-    fetch('/api/config'), fetch('/api/apps'), fetch('/api/status')
+  const [cfgRes, appsRes, statusRes, presetsRes] = await Promise.all([
+    fetch('/api/config'), fetch('/api/apps'), fetch('/api/status'), fetch('/api/presets')
   ]);
   config = await cfgRes.json();
   savedConfigSnapshot = JSON.stringify(config);
   apps = await appsRes.json();
   apps.forEach(a => appMap[a.packageName] = a);
+  if (presetsRes.ok) presetBanners = await presetsRes.json();
   const st = await statusRes.json();
   renderStatus(st);
   renderAll();
@@ -1960,11 +2007,36 @@ function addAppToRow(pkg, rIdx) {
   toast('Added to ' + config.rows[rIdx].title + ' — click Save to apply');
 }
 
+function renderDialogPresets(tile, appLabel) {
+  const box = document.getElementById('dlgPresets');
+  if (!box) return;
+  box.innerHTML = '';
+  const hay = (tile.packageName + ' ' + appLabel).toLowerCase();
+  const scored = presetBanners.map(p => ({
+    ...p,
+    matched: (p.keywords || []).some(kw => hay.includes(kw.toLowerCase()))
+  })).sort((a, b) => (b.matched ? 1 : 0) - (a.matched ? 1 : 0));
+
+  scored.forEach(p => {
+    const el = document.createElement('div');
+    const isSel = document.getElementById('dlgUrl').value.trim() === p.url;
+    el.className = 'preset-item' + (isSel ? ' active' : '') + (p.matched ? ' match' : '');
+    el.innerHTML = `<img src="${p.url}" alt="" /><span>${escapeHtml(p.name)}${p.matched ? ' ★' : ''}</span>`;
+    el.onclick = () => {
+      document.getElementById('dlgUrl').value = p.url;
+      document.getElementById('dlgFile').value = '';
+      renderDialogPresets(tile, appLabel);
+    };
+    box.appendChild(el);
+  });
+}
+
 function openTileDialog(rIdx, tIdx) {
   editingRef = { rIdx, tIdx };
   const tile = config.rows[rIdx].items[tIdx];
   const info = appMap[tile.packageName];
-  document.getElementById('dlgTitle').textContent = info ? info.label : tile.packageName;
+  const appLabel = info ? info.label : tile.packageName;
+  document.getElementById('dlgTitle').textContent = appLabel;
   document.getElementById('dlgLabel').value = tile.customLabel || '';
   document.getElementById('dlgUrl').value = tile.customBannerUrl || '';
   document.getElementById('dlgFile').value = '';
@@ -1973,6 +2045,7 @@ function openTileDialog(rIdx, tIdx) {
   document.getElementById('dlgRow').innerHTML = config.rows.map((r, i) =>
     `<option value="${i}" ${i===rIdx?'selected':''}>${escapeHtml(r.title)}</option>`
   ).join('');
+  renderDialogPresets(tile, appLabel);
   document.getElementById('tileDialog').showModal();
 }
 

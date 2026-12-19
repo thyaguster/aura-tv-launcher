@@ -1,0 +1,163 @@
+[
+  {
+    "id": "iptv_neon",
+    "name": "IPTV Neon",
+    "url": "/api/presets/iptv_neon.svg",
+    "keywords": [
+      "iptv",
+      "tivimate",
+      "smarters",
+      "ott",
+      "tv"
+    ]
+  },
+  {
+    "id": "tivimate_dark",
+    "name": "TiviMate Dark",
+    "url": "/api/presets/tivimate_dark.svg",
+    "keywords": [
+      "tivimate",
+      "iptv"
+    ]
+  },
+  {
+    "id": "smarttube_dark",
+    "name": "SmartTube Dark",
+    "url": "/api/presets/smarttube_dark.svg",
+    "keywords": [
+      "smarttube",
+      "youtube",
+      "yt"
+    ]
+  },
+  {
+    "id": "youtube_dark",
+    "name": "YouTube Dark",
+    "url": "/api/presets/youtube_dark.svg",
+    "keywords": [
+      "youtube",
+      "smarttube",
+      "yt"
+    ]
+  },
+  {
+    "id": "stremio_dark",
+    "name": "Stremio",
+    "url": "/api/presets/stremio_dark.svg",
+    "keywords": [
+      "stremio"
+    ]
+  },
+  {
+    "id": "magellan_dark",
+    "name": "MagellanTV",
+    "url": "/api/presets/magellan_dark.svg",
+    "keywords": [
+      "magellan"
+    ]
+  },
+  {
+    "id": "plex_dark",
+    "name": "Plex",
+    "url": "/api/presets/plex_dark.svg",
+    "keywords": [
+      "plex"
+    ]
+  },
+  {
+    "id": "spotify_dark",
+    "name": "Spotify",
+    "url": "/api/presets/spotify_dark.svg",
+    "keywords": [
+      "spotify",
+      "music"
+    ]
+  },
+  {
+    "id": "prime_dark",
+    "name": "Prime Video",
+    "url": "/api/presets/prime_dark.svg",
+    "keywords": [
+      "prime",
+      "amazon"
+    ]
+  },
+  {
+    "id": "twitch_dark",
+    "name": "Twitch",
+    "url": "/api/presets/twitch_dark.svg",
+    "keywords": [
+      "twitch"
+    ]
+  },
+  {
+    "id": "dazn_dark",
+    "name": "DAZN",
+    "url": "/api/presets/dazn_dark.svg",
+    "keywords": [
+      "dazn",
+      "sport"
+    ]
+  },
+  {
+    "id": "rtpplay_dark",
+    "name": "RTP Play",
+    "url": "/api/presets/rtpplay_dark.svg",
+    "keywords": [
+      "rtp"
+    ]
+  },
+  {
+    "id": "rumble_dark",
+    "name": "Rumble",
+    "url": "/api/presets/rumble_dark.svg",
+    "keywords": [
+      "rumble"
+    ]
+  },
+  {
+    "id": "netflix_dark",
+    "name": "Netflix",
+    "url": "/api/presets/netflix_dark.svg",
+    "keywords": [
+      "netflix"
+    ]
+  },
+  {
+    "id": "disney_dark",
+    "name": "Disney+",
+    "url": "/api/presets/disney_dark.svg",
+    "keywords": [
+      "disney"
+    ]
+  },
+  {
+    "id": "jellyfin_dark",
+    "name": "Jellyfin",
+    "url": "/api/presets/jellyfin_dark.svg",
+    "keywords": [
+      "jellyfin",
+      "kodi",
+      "emby"
+    ]
+  },
+  {
+    "id": "kodi_dark",
+    "name": "Kodi",
+    "url": "/api/presets/kodi_dark.svg",
+    "keywords": [
+      "kodi"
+    ]
+  },
+  {
+    "id": "browser_dark",
+    "name": "Web Browser",
+    "url": "/api/presets/browser_dark.svg",
+    "keywords": [
+      "browser",
+      "chrome",
+      "firefox",
+      "tvbro"
+    ]
+  }
+]

@@ -55,6 +55,11 @@ class RemoteConfigServer(
                 method == Method.DELETE && uri == "/api/upload/banner" -> serveDeleteBanner(session)
                 method == Method.POST && uri == "/api/upload/wallpaper" -> serveUploadWallpaper(session)
                 method == Method.GET && uri == "/api/wallpaper" -> serveWallpaper()
+                method == Method.GET && uri == "/api/presets" -> servePresetsManifest()
+                method == Method.GET && uri.startsWith("/api/presets/") && uri.endsWith(".svg") -> {
+                    val fileName = uri.removePrefix("/api/presets/").replace(Regex("[^a-zA-Z0-9._-]"), "")
+                    servePresetBanner(fileName)
+                }
                 method == Method.GET && uri == "/api/status" -> serveStatus()
                 method == Method.POST && uri == "/api/action/launch" -> serveLaunchApp(session)
                 method == Method.POST && uri == "/api/action/refresh-widgets" -> {
@@ -187,6 +192,21 @@ class RemoteConfigServer(
             guessImageMime(headerBytes),
             FileInputStream(file)
         ).apply { addHeader("Cache-Control", "no-store") }
+    }
+
+    private fun servePresetsManifest(): Response {
+        val text = context.assets.open("banners/manifest.json").bufferedReader().use { it.readText() }
+        return jsonOk(text)
+    }
+
+    private fun servePresetBanner(fileName: String): Response {
+        return runCatching {
+            val svg = context.assets.open("banners/$fileName").bufferedReader().use { it.readText() }
+            newFixedLengthResponse(Response.Status.OK, "image/svg+xml; charset=utf-8", svg)
+                .apply { addHeader("Cache-Control", "max-age=3600") }
+        }.getOrElse {
+            newFixedLengthResponse(Response.Status.NOT_FOUND, "text/plain", "Preset not found")
+        }
     }
 
     private fun serveStatus(): Response {

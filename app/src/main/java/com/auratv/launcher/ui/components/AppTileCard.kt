@@ -239,8 +239,13 @@ fun AppTileCard(
                     )
                 }
                 !tile.customBannerUrl.isNullOrBlank() -> {
+                    val resolvedModel = if (tile.customBannerUrl.startsWith("/api/presets/")) {
+                        "file:///android_asset/banners/${tile.customBannerUrl.removePrefix("/api/presets/")}"
+                    } else {
+                        tile.customBannerUrl
+                    }
                     AsyncImage(
-                        model = tile.customBannerUrl,
+                        model = resolvedModel,
                         contentDescription = displayLabel,
                         contentScale = contentScale,
                         modifier = Modifier.fillMaxSize()

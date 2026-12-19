@@ -1,6 +1,9 @@
 package com.auratv.launcher
 
 import android.app.Application
+import coil.ImageLoader
+import coil.ImageLoaderFactory
+import coil.decode.SvgDecoder
 import com.auratv.launcher.data.AppDiscovery
 import com.auratv.launcher.data.ConfigRepository
 import com.auratv.launcher.data.WidgetDataService
@@ -9,7 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class AuraLauncherApp : Application() {
+class AuraLauncherApp : Application(), ImageLoaderFactory {
     lateinit var appDiscovery: AppDiscovery
         private set
     lateinit var configRepository: ConfigRepository
@@ -46,6 +49,15 @@ class AuraLauncherApp : Application() {
                 onRefreshWidgets = { triggerWidgetRefresh() }
             ).also { it.start() }
         }
+    }
+
+    override fun newImageLoader(): ImageLoader {
+        return ImageLoader.Builder(this)
+            .components {
+                add(SvgDecoder.Factory())
+            }
+            .crossfade(true)
+            .build()
     }
 
     override fun onTerminate() {
