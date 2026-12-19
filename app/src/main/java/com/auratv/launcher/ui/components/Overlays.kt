@@ -362,6 +362,7 @@ fun TileContextDialog(
     onMoveLeft: () -> Unit,
     onMoveRight: () -> Unit,
     onMoveToRow: (String) -> Unit,
+    onRemove: () -> Unit,
     onHide: () -> Unit
 ) {
     val context = LocalContext.current
@@ -421,6 +422,7 @@ fun TileContextDialog(
                     onDismiss()
                 }
             }
+            SimpleModalItem("Remove from Row", Color(0xFFF87171)) { onRemove(); onDismiss() }
             SimpleModalItem("Hide from Home", Color(0xFFF59E0B)) { onHide(); onDismiss() }
             SimpleModalItem("App Info", accentColor) {
                 onDismiss()

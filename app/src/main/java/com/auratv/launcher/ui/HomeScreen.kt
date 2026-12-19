@@ -689,6 +689,9 @@ fun HomeScreen(
                     onMoveToRow = { newRowId ->
                         app.configRepository.moveTileToRow(target.tile.packageName, newRowId)
                     },
+                    onRemove = {
+                        app.configRepository.removeTileFromRow(target.rowId, target.tile.packageName)
+                    },
                     onHide = {
                         app.configRepository.setTileHidden(target.tile.packageName, true)
                     }

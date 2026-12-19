@@ -121,6 +121,17 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
         updateTile(packageName) { it.copy(hidden = hidden) }
     }
 
+    fun removeTileFromRow(rowId: String, packageName: String) {
+        updateConfig { cfg ->
+            cfg.copy(
+                rows = cfg.rows.map { row ->
+                    if (row.id != rowId) return@map row
+                    row.copy(items = row.items.filterNot { it.packageName == packageName })
+                }
+            )
+        }
+    }
+
     private fun updateTile(packageName: String, transform: (AppTileConfig) -> AppTileConfig) {
         updateConfig { cfg ->
             cfg.copy(
