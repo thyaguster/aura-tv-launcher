@@ -2,7 +2,6 @@ package com.auratv.launcher.ui.components
 
 import android.content.Intent
 import android.net.Uri
-import android.os.SystemClock
 import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -46,6 +45,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -361,18 +365,43 @@ fun TileContextDialog(
     onHide: () -> Unit
 ) {
     val context = LocalContext.current
-    val openedAt = remember { SystemClock.elapsedRealtime() }
-    fun guardClick(action: () -> Unit) {
-        if (SystemClock.elapsedRealtime() - openedAt < 450L) return
-        action()
-    }
-    Dialog(onDismissRequest = { guardClick(onDismiss) }) {
+    // Ignore leftover repeated KeyDown / final KeyUp from the long-press OK that opened this dialog.
+    // Only allow clicks once a brand-new OK press (repeatCount == 0) happens inside the dialog.
+    var hasSeenFreshOkDown by remember { mutableStateOf(false) }
+
+    Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
                 .width(360.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .background(Color(0xFF0F172A))
                 .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(20.dp))
+                .onPreviewKeyEvent { ev ->
+                    val isOkKey = ev.key == Key.DirectionCenter ||
+                        ev.key == Key.Enter ||
+                        ev.key == Key.NumPadEnter
+                    if (!isOkKey) return@onPreviewKeyEvent false
+
+                    when (ev.type) {
+                        KeyEventType.KeyDown -> {
+                            if (ev.nativeKeyEvent.repeatCount == 0) {
+                                hasSeenFreshOkDown = true
+                                false
+                            } else {
+                                // Still holding the long-press OK from outside the dialog
+                                !hasSeenFreshOkDown
+                            }
+                        }
+                        KeyEventType.KeyUp -> {
+                            if (!hasSeenFreshOkDown) {
+                                true // Consume the release of the long-press OK
+                            } else {
+                                false
+                            }
+                        }
+                        else -> false
+                    }
+                }
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -381,33 +410,29 @@ fun TileContextDialog(
             Spacer(Modifier.height(6.dp))
 
             if (index > 0) {
-                SimpleModalItem("Move Left", accentColor) { guardClick { onMoveLeft(); onDismiss() } }
+                SimpleModalItem("Move Left", accentColor) { onMoveLeft(); onDismiss() }
             }
             if (index < rowSize - 1) {
-                SimpleModalItem("Move Right", accentColor) { guardClick { onMoveRight(); onDismiss() } }
+                SimpleModalItem("Move Right", accentColor) { onMoveRight(); onDismiss() }
             }
             rows.filter { it.id != rowId }.forEach { target ->
                 SimpleModalItem("Move to ${target.title}", accentColor) {
-                    guardClick {
-                        onMoveToRow(target.id)
-                        onDismiss()
-                    }
-                }
-            }
-            SimpleModalItem("Hide from Home", Color(0xFFF59E0B)) { guardClick { onHide(); onDismiss() } }
-            SimpleModalItem("App Info", accentColor) {
-                guardClick {
+                    onMoveToRow(target.id)
                     onDismiss()
-                    runCatching {
-                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                            data = Uri.fromParts("package", packageName, null)
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                        context.startActivity(intent)
-                    }
                 }
             }
-            SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f)) { guardClick(onDismiss) }
+            SimpleModalItem("Hide from Home", Color(0xFFF59E0B)) { onHide(); onDismiss() }
+            SimpleModalItem("App Info", accentColor) {
+                onDismiss()
+                runCatching {
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                        data = Uri.fromParts("package", packageName, null)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    context.startActivity(intent)
+                }
+            }
+            SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f), onDismiss)
         }
     }
 }
