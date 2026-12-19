@@ -2,6 +2,7 @@ package com.auratv.launcher.ui.components
 
 import android.content.Intent
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -360,7 +361,12 @@ fun TileContextDialog(
     onHide: () -> Unit
 ) {
     val context = LocalContext.current
-    Dialog(onDismissRequest = onDismiss) {
+    val openedAt = remember { SystemClock.elapsedRealtime() }
+    fun guardClick(action: () -> Unit) {
+        if (SystemClock.elapsedRealtime() - openedAt < 450L) return
+        action()
+    }
+    Dialog(onDismissRequest = { guardClick(onDismiss) }) {
         Column(
             modifier = Modifier
                 .width(360.dp)
@@ -375,29 +381,33 @@ fun TileContextDialog(
             Spacer(Modifier.height(6.dp))
 
             if (index > 0) {
-                SimpleModalItem("Move Left", accentColor) { onMoveLeft(); onDismiss() }
+                SimpleModalItem("Move Left", accentColor) { guardClick { onMoveLeft(); onDismiss() } }
             }
             if (index < rowSize - 1) {
-                SimpleModalItem("Move Right", accentColor) { onMoveRight(); onDismiss() }
+                SimpleModalItem("Move Right", accentColor) { guardClick { onMoveRight(); onDismiss() } }
             }
             rows.filter { it.id != rowId }.forEach { target ->
                 SimpleModalItem("Move to ${target.title}", accentColor) {
-                    onMoveToRow(target.id)
-                    onDismiss()
-                }
-            }
-            SimpleModalItem("Hide from Home", Color(0xFFF59E0B)) { onHide(); onDismiss() }
-            SimpleModalItem("App Info", accentColor) {
-                onDismiss()
-                runCatching {
-                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                        data = Uri.fromParts("package", packageName, null)
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    guardClick {
+                        onMoveToRow(target.id)
+                        onDismiss()
                     }
-                    context.startActivity(intent)
                 }
             }
-            SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f), onDismiss)
+            SimpleModalItem("Hide from Home", Color(0xFFF59E0B)) { guardClick { onHide(); onDismiss() } }
+            SimpleModalItem("App Info", accentColor) {
+                guardClick {
+                    onDismiss()
+                    runCatching {
+                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                            data = Uri.fromParts("package", packageName, null)
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        context.startActivity(intent)
+                    }
+                }
+            }
+            SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f)) { guardClick(onDismiss) }
         }
     }
 }
