@@ -86,6 +86,7 @@ fun LocalSettingsDialog(
 ) {
     var activeTab by remember(initialTab) { mutableStateOf(initialTab) }
     var advancedMode by remember { mutableStateOf(false) }
+    var showDefaultHomeGuide by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
     Dialog(
@@ -781,8 +782,13 @@ fun LocalSettingsDialog(
                                 }
                             }
                             item {
-                                SmallChipButton("Reset Widgets to Default", false, Color(0xFFF59E0B)) {
-                                    onUpdateConfig { c -> c.copy(widgets = defaultWidgets()) }
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    SmallChipButton("Set as Default Home", true, accentColor) {
+                                        showDefaultHomeGuide = true
+                                    }
+                                    SmallChipButton("Reset Widgets to Default", false, Color(0xFFF59E0B)) {
+                                        onUpdateConfig { c -> c.copy(widgets = defaultWidgets()) }
+                                    }
                                 }
                             }
                         }
@@ -790,6 +796,13 @@ fun LocalSettingsDialog(
                 }
             }
         }
+    }
+
+    if (showDefaultHomeGuide) {
+        DefaultHomeGuideDialog(
+            accentColor = accentColor,
+            onDismiss = { showDefaultHomeGuide = false }
+        )
     }
 }
 

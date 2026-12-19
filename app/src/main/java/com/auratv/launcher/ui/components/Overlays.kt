@@ -29,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Widgets
@@ -36,7 +37,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -71,6 +74,7 @@ fun QuickMenuDialog(
     rows: List<RowConfig>
 ) {
     val context = LocalContext.current
+    var showDefaultHomeGuide by remember { mutableStateOf(false) }
     val qrBitmap = remember(panelUrl) {
         if (panelUrl.startsWith("http://") && !panelUrl.contains("Offline")) {
             QrCodeHelper.generate(panelUrl, 240)?.asImageBitmap()
@@ -170,6 +174,12 @@ fun QuickMenuDialog(
                         }
                     )
                     ActionPillButton(
+                        icon = Icons.Rounded.Home,
+                        label = "Set as Default Home",
+                        accentColor = accentColor,
+                        onClick = { showDefaultHomeGuide = true }
+                    )
+                    ActionPillButton(
                         icon = Icons.Rounded.Settings,
                         label = "TV System Settings",
                         accentColor = accentColor,
@@ -230,6 +240,106 @@ fun QuickMenuDialog(
                     }
                 }
             }
+        }
+    }
+
+    if (showDefaultHomeGuide) {
+        DefaultHomeGuideDialog(
+            accentColor = accentColor,
+            onDismiss = { showDefaultHomeGuide = false }
+        )
+    }
+}
+
+@Composable
+fun DefaultHomeGuideDialog(
+    accentColor: Color,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(500.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .background(Color(0xFF0C1220).copy(alpha = 0.98f))
+                .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(22.dp))
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Icon(Icons.Rounded.Home, null, tint = accentColor, modifier = Modifier.size(26.dp))
+                Text(
+                    text = "Set AuraTV as Default Home",
+                    color = Color.White,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Color.White.copy(alpha = 0.05f))
+                    .padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("How to switch your TV's Home app:", color = accentColor, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("1. Click \"Open Home App Settings\" below.", color = Color.White.copy(0.88f), fontSize = 13.sp)
+                Text("2. Select \"Home app\" (or \"Default home app\").", color = Color.White.copy(0.88f), fontSize = 13.sp)
+                Text("3. Choose \"AuraTV Launcher\".", color = Color.White.copy(0.88f), fontSize = 13.sp)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = "Nvidia Shield note: If Home app isn't listed on your firmware, open TV Settings → Apps → Special app access → Home app, or press your Home button and choose \"Always\" when prompted.",
+                    color = Color.White.copy(0.60f),
+                    fontSize = 11.sp,
+                    lineHeight = 15.sp
+                )
+            }
+
+            ActionPillButton(
+                icon = Icons.Rounded.Home,
+                label = "Open Home App Settings",
+                accentColor = accentColor,
+                onClick = {
+                    val opened = runCatching {
+                        context.startActivity(
+                            Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }.isSuccess
+                    if (!opened) {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Settings.ACTION_APPLICATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            )
+                        }
+                    }
+                    onDismiss()
+                }
+            )
+            ActionPillButton(
+                icon = Icons.Rounded.Settings,
+                label = "Open TV Settings",
+                accentColor = accentColor,
+                onClick = {
+                    runCatching {
+                        context.startActivity(
+                            Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                    onDismiss()
+                }
+            )
+            ActionPillButton(
+                icon = Icons.Rounded.Close,
+                label = "Close",
+                accentColor = Color.White,
+                onClick = onDismiss
+            )
         }
     }
 }
