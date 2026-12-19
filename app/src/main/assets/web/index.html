@@ -107,6 +107,20 @@
     border-radius: 12px;
     padding: 8px;
     display: flex; flex-direction: column; gap: 7px;
+    transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+  }
+  .tile[draggable="true"] { cursor: grab; }
+  .tile[draggable="true"]:active { cursor: grabbing; }
+  .tile.dragging { opacity: 0.35; transform: scale(0.96); }
+  .tile.drop-target {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+    transform: translateY(-2px);
+  }
+  .tile-grid.drag-over {
+    outline: 2px dashed rgba(56, 189, 248, 0.55);
+    outline-offset: 6px;
+    border-radius: 12px;
   }
   .tile.hidden { opacity: 0.45; }
   .tile img {
@@ -1380,6 +1394,49 @@ function tileImgSrc(tile) {
   return `/api/apps/${encodeURIComponent(tile.packageName)}/image?v=${imgBust}`;
 }
 
+let dragPayload = null;
+
+function handleTileDrop(targetRowIdx, targetTileIdx) {
+  if (!dragPayload) return;
+  if (dragPayload.type === 'row-tile') {
+    const { rIdx: srcRow, tIdx: srcIdx } = dragPayload;
+    const srcItems = config.rows[srcRow]?.items;
+    if (!srcItems || !srcItems[srcIdx]) return;
+    const [moved] = srcItems.splice(srcIdx, 1);
+    const dstItems = config.rows[targetRowIdx].items;
+    if (targetTileIdx === null || targetTileIdx === undefined) {
+      dstItems.push(moved);
+    } else {
+      let insertAt = targetTileIdx;
+      if (srcRow === targetRowIdx && srcIdx < targetTileIdx) insertAt = Math.max(0, targetTileIdx - 1);
+      dstItems.splice(insertAt, 0, moved);
+    }
+    toast('App moved — click Save & Apply to TV');
+  } else if (dragPayload.type === 'catalog-app') {
+    const newTile = {
+      packageName: dragPayload.pkg,
+      customLabel: null,
+      customBannerUrl: null,
+      hasUploadedBanner: false,
+      fitMode: 'COVER',
+      backgroundColorHex: null,
+      hidden: false
+    };
+    const dstItems = config.rows[targetRowIdx].items;
+    if (targetTileIdx === null || targetTileIdx === undefined) dstItems.push(newTile);
+    else dstItems.splice(targetTileIdx, 0, newTile);
+    toast('Added to ' + config.rows[targetRowIdx].title + ' — click Save & Apply to TV');
+  }
+  dragPayload = null;
+  renderRows();
+}
+
+function removeTileAt(rIdx, tIdx) {
+  config.rows[rIdx].items.splice(tIdx, 1);
+  renderRows();
+  toast('Removed from row — click Save & Apply to TV');
+}
+
 function renderRows() {
   const container = document.getElementById('rowsContainer');
   container.innerHTML = '';
@@ -1420,13 +1477,27 @@ function renderRows() {
     container.appendChild(card);
 
     const grid = card.querySelector(`#row-grid-${rIdx}`);
+    grid.addEventListener('dragover', e => {
+      e.preventDefault();
+      grid.classList.add('drag-over');
+    });
+    grid.addEventListener('dragleave', e => {
+      if (!grid.contains(e.relatedTarget)) grid.classList.remove('drag-over');
+    });
+    grid.addEventListener('drop', e => {
+      e.preventDefault();
+      grid.classList.remove('drag-over');
+      if (e.target === grid) handleTileDrop(rIdx, null);
+    });
+
     row.items.forEach((tile, tIdx) => {
       const appInfo = appMap[tile.packageName];
       const label = tile.customLabel || (appInfo ? appInfo.label : tile.packageName);
       const el = document.createElement('div');
       el.className = 'tile' + (tile.hidden ? ' hidden' : '');
+      el.draggable = true;
       el.innerHTML = `
-        <img src="${tileImgSrc(tile)}" alt="" style="object-fit:${tile.fitMode==='CONTAIN'?'contain':'cover'}" />
+        <img src="${tileImgSrc(tile)}" alt="" draggable="false" style="object-fit:${tile.fitMode==='CONTAIN'?'contain':'cover'}" />
         <div class="meta">
           <span class="name" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
           <button class="sm" title="Launch on TV" onclick="launchApp('${tile.packageName}')">▶</button>
@@ -1436,8 +1507,31 @@ function renderRows() {
           <button class="sm" ${tIdx===row.items.length-1?'disabled':''} onclick="moveTile(${rIdx},${tIdx},1)">→</button>
           <button class="sm" onclick="openTileDialog(${rIdx},${tIdx})">Edit</button>
           <button class="sm" onclick="toggleHide(${rIdx},${tIdx})">${tile.hidden?'Show':'Hide'}</button>
+          <button class="sm danger" title="Remove from row" onclick="removeTileAt(${rIdx},${tIdx})">×</button>
         </div>
       `;
+      el.addEventListener('dragstart', e => {
+        dragPayload = { type: 'row-tile', rIdx, tIdx };
+        el.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      el.addEventListener('dragend', () => {
+        el.classList.remove('dragging');
+        document.querySelectorAll('.drop-target,.drag-over').forEach(n => n.classList.remove('drop-target', 'drag-over'));
+      });
+      el.addEventListener('dragover', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.classList.add('drop-target');
+      });
+      el.addEventListener('dragleave', () => el.classList.remove('drop-target'));
+      el.addEventListener('drop', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.classList.remove('drop-target');
+        grid.classList.remove('drag-over');
+        handleTileDrop(rIdx, tIdx);
+      });
       grid.appendChild(el);
     });
   });
@@ -1453,11 +1547,12 @@ function renderAppsCatalog() {
   filtered.forEach(app => {
     const el = document.createElement('div');
     el.className = 'tile';
+    el.draggable = true;
     const rowBtns = config.rows.map((r, rIdx) =>
       `<button class="sm" onclick="addAppToRow('${app.packageName}', ${rIdx})">+ ${escapeHtml(r.title)}</button>`
     ).join('');
     el.innerHTML = `
-      <img src="/api/apps/${encodeURIComponent(app.packageName)}/image?v=${imgBust}" loading="lazy" alt="" />
+      <img src="/api/apps/${encodeURIComponent(app.packageName)}/image?v=${imgBust}" loading="lazy" draggable="false" alt="" />
       <div class="meta">
         <span class="name" title="${escapeHtml(app.label)}">${escapeHtml(app.label)}</span>
         <button class="sm" onclick="launchApp('${app.packageName}')">▶</button>
@@ -1465,6 +1560,15 @@ function renderAppsCatalog() {
       <div style="font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(app.packageName)}</div>
       <div class="actions">${rowBtns}</div>
     `;
+    el.addEventListener('dragstart', e => {
+      dragPayload = { type: 'catalog-app', pkg: app.packageName };
+      el.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'copy';
+    });
+    el.addEventListener('dragend', () => {
+      el.classList.remove('dragging');
+      document.querySelectorAll('.drop-target,.drag-over').forEach(n => n.classList.remove('drop-target', 'drag-over'));
+    });
     catalog.appendChild(el);
   });
 }
