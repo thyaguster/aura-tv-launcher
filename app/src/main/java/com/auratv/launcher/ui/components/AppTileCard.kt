@@ -24,7 +24,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,6 +36,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,6 +58,9 @@ import com.auratv.launcher.data.model.CardEdgeStyle
 import com.auratv.launcher.data.model.FocusStyle
 import com.auratv.launcher.data.model.LabelVisibility
 import com.auratv.launcher.ui.theme.parseColorHex
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.io.File
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -75,9 +86,18 @@ fun AppTileCard(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
+    val scope = rememberCoroutineScope()
+    var longPressJob by remember { mutableStateOf<Job?>(null) }
+    var longPressHandled by remember { mutableStateOf(false) }
 
     LaunchedEffect(isFocused) {
-        if (isFocused) onFocused?.invoke()
+        if (isFocused) {
+            onFocused?.invoke()
+        } else {
+            longPressJob?.cancel()
+            longPressJob = null
+            longPressHandled = false
+        }
     }
 
     val effectiveFocusScale = when (focusStyle) {
@@ -163,6 +183,44 @@ fun AppTileCard(
                     brush = borderBrush,
                     shape = shape
                 )
+                .onPreviewKeyEvent { ev ->
+                    val isOkKey = ev.key == Key.DirectionCenter ||
+                        ev.key == Key.Enter ||
+                        ev.key == Key.NumPadEnter
+                    if (!isOkKey) return@onPreviewKeyEvent false
+
+                    when (ev.type) {
+                        KeyEventType.KeyDown -> {
+                            if (ev.nativeKeyEvent.repeatCount == 0 && longPressJob == null) {
+                                longPressHandled = false
+                                longPressJob = scope.launch {
+                                    delay(500L)
+                                    longPressHandled = true
+                                    onLongClick()
+                                }
+                            }
+                            if (ev.nativeKeyEvent.isLongPress && !longPressHandled) {
+                                longPressJob?.cancel()
+                                longPressJob = null
+                                longPressHandled = true
+                                onLongClick()
+                                return@onPreviewKeyEvent true
+                            }
+                            false
+                        }
+                        KeyEventType.KeyUp -> {
+                            longPressJob?.cancel()
+                            longPressJob = null
+                            if (longPressHandled) {
+                                longPressHandled = false
+                                true // Consume release so app doesn't launch after long-press menu opens
+                            } else {
+                                false
+                            }
+                        }
+                        else -> false
+                    }
+                }
                 .combinedClickable(
                     interactionSource = interactionSource,
                     indication = null,
