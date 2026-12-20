@@ -134,6 +134,8 @@
     display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
   }
   label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+  .lbl-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; }
+  .lbl-row strong { color: var(--text); font-weight: 600; font-size: 12px; }
   input[type="text"], input[type="number"], input[type="url"], select, textarea {
     width: 100%;
     padding: 9px 12px;
@@ -898,13 +900,13 @@
               <input type="text" id="thAccentHex" oninput="syncAccent(this.value)" />
             </div>
           </label>
-          <label>Background Dim (<span id="dimVal">35%</span>)
+          <label><span class="lbl-row"><span>Background Dim</span><strong id="dimVal">35%</strong></span>
             <input type="range" id="thDim" min="0" max="0.85" step="0.05" oninput="config.theme.dimOpacity=+this.value;document.getElementById('dimVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
           </label>
-          <label>Glass Opacity (<span id="glassVal">14%</span>)
+          <label><span class="lbl-row"><span>Glass Opacity</span><strong id="glassVal">14%</strong></span>
             <input type="range" id="thGlass" min="0" max="0.5" step="0.02" oninput="config.theme.glassOpacity=+this.value;document.getElementById('glassVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
           </label>
-          <label>Card Corner Radius (<span id="radiusVal">16px</span>)
+          <label><span class="lbl-row"><span>Card Corner Radius</span><strong id="radiusVal">16px</strong></span>
             <input type="range" id="thRadius" min="4" max="32" step="2" oninput="config.theme.cardCornerRadiusDp=+this.value;document.getElementById('radiusVal').textContent=this.value+'px';renderThemePreview();" />
           </label>
           <label>App Label Visibility
@@ -917,7 +919,7 @@
           <label>Date Pattern
             <input type="text" id="thDatePattern" placeholder="EEE, d MMMM" oninput="config.theme.datePattern=this.value" />
           </label>
-          <label>Clock Size (<span id="clockSizeVal">88sp</span>)
+          <label><span class="lbl-row"><span>Clock Size</span><strong id="clockSizeVal">88sp</strong></span>
             <input type="range" id="thClockSize" min="48" max="128" step="4" oninput="config.theme.clockSizeSp=+this.value;document.getElementById('clockSizeVal').textContent=this.value+'sp';renderThemePreview();" />
           </label>
           <label>Clock Weight
@@ -935,7 +937,7 @@
               <input type="text" id="thClockColorHex" oninput="syncClockColor(this.value)" />
             </div>
           </label>
-          <label>Date Size (<span id="dateSizeVal">22sp</span>)
+          <label><span class="lbl-row"><span>Date Size</span><strong id="dateSizeVal">22sp</strong></span>
             <input type="range" id="thDateSize" min="14" max="38" step="2" oninput="config.theme.dateSizeSp=+this.value;document.getElementById('dateSizeVal').textContent=this.value+'sp';renderThemePreview();" />
           </label>
         </div>
@@ -965,19 +967,19 @@
                 <option value="LIFT_ONLY">Lift / Shadow Only</option>
               </select>
             </label>
-            <label>Focus Zoom (<span id="focusScaleVal">1.08x</span>)
+            <label><span class="lbl-row"><span>Focus Zoom</span><strong id="focusScaleVal">1.08x</strong></span>
               <input type="range" id="thFocusScale" min="1.02" max="1.14" step="0.02" oninput="config.theme.focusScale=+this.value;document.getElementById('focusScaleVal').textContent=(+this.value).toFixed(2)+'x'" />
             </label>
-            <label>Row Spacing (<span id="rowSpaceVal">14dp</span>)
+            <label><span class="lbl-row"><span>Row Spacing</span><strong id="rowSpaceVal">14dp</strong></span>
               <input type="range" id="thRowSpace" min="6" max="26" step="2" oninput="config.theme.rowSpacingDp=+this.value;document.getElementById('rowSpaceVal').textContent=this.value+'dp';renderThemePreview();" />
             </label>
-            <label>Widget Card Opacity (<span id="widgetOpacityVal">46%</span>)
+            <label><span class="lbl-row"><span>Widget Card Opacity</span><strong id="widgetOpacityVal">46%</strong></span>
               <input type="range" id="thWidgetOpacity" min="0" max="0.9" step="0.05" oninput="config.theme.widgetOpacity=+this.value;document.getElementById('widgetOpacityVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
             </label>
-            <label>Global UI Scale (<span id="uiScaleVal">100%</span>)
+            <label><span class="lbl-row"><span>Global UI Scale</span><strong id="uiScaleVal">100%</strong></span>
               <input type="range" id="thUiScale" min="0.85" max="1.15" step="0.05" oninput="config.theme.uiScale=+this.value;document.getElementById('uiScaleVal').textContent=Math.round(this.value*100)+'%'" />
             </label>
-            <label>Screen Safe Margin (<span id="safeMarginVal">0dp</span>)
+            <label><span class="lbl-row"><span>Screen Safe Margin</span><strong id="safeMarginVal">0dp</strong></span>
               <input type="range" id="thSafeMargin" min="0" max="48" step="4" oninput="config.theme.safeMarginDp=+this.value;document.getElementById('safeMarginVal').textContent=this.value+'dp'" />
             </label>
           </div>
@@ -1142,14 +1144,14 @@
         <input type="text" id="dlgBg" placeholder="#111827" style="width:120px;" oninput="updateTileDialogPreview()" />
       </label>
     </div>
-    <div class="form-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px;">
-      <label>Zoom (<span id="dlgZoomVal">1.00x</span>)
+    <div class="form-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px;">
+      <label><span class="lbl-row"><span>Zoom</span><strong id="dlgZoomVal">1.00x</strong></span>
         <input type="range" id="dlgZoom" min="0.5" max="2.5" step="0.05" value="1" oninput="updateTileDialogPreview()" />
       </label>
-      <label>Pan X (<span id="dlgPanXVal">0%</span>)
+      <label><span class="lbl-row"><span>Pan X</span><strong id="dlgPanXVal">0%</strong></span>
         <input type="range" id="dlgPanX" min="-0.5" max="0.5" step="0.02" value="0" oninput="updateTileDialogPreview()" />
       </label>
-      <label>Pan Y (<span id="dlgPanYVal">0%</span>)
+      <label><span class="lbl-row"><span>Pan Y</span><strong id="dlgPanYVal">0%</strong></span>
         <input type="range" id="dlgPanY" min="-0.5" max="0.5" step="0.02" value="0" oninput="updateTileDialogPreview()" />
       </label>
     </div>
