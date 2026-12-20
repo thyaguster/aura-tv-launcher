@@ -63,6 +63,7 @@ enum class WallpaperMode {
     SOLAR_ECLIPSE,
     SYNTHWAVE_DUSK,
     PORTUGAL_LOWPOLY,
+    FIGUEIRA_RELOGIO,
     CUSTOM_URL,
     CUSTOM_UPLOAD
 }
