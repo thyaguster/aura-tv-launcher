@@ -87,7 +87,14 @@ fun LocalSettingsDialog(
     var activeTab by remember(initialTab) { mutableStateOf(initialTab) }
     var advancedMode by remember { mutableStateOf(false) }
     var showDefaultHomeGuide by remember { mutableStateOf(false) }
+    var healthTick by remember { mutableStateOf(0) }
     val context = LocalContext.current
+    val healthSnap = remember(healthTick, activeTab) { DeviceInfoHelper.getSystemStatus(context) }
+    val qrBitmap = remember(panelUrl) {
+        if (panelUrl.startsWith("http://") && !panelUrl.contains("Offline")) {
+            QrCodeHelper.generate(panelUrl, 220)?.asImageBitmap()
+        } else null
+    }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -780,8 +787,9 @@ fun LocalSettingsDialog(
                         }
 
                         SettingsTab.REMOTE -> {
-                            val snap = DeviceInfoHelper.getSystemStatus(context)
+                            val snap = healthSnap
                             val ramPct = if (snap.ramTotalMb > 0) (snap.ramUsedMb.toFloat() / snap.ramTotalMb).coerceIn(0f, 1f) else 0f
+                            val ramFreeMb = (snap.ramTotalMb - snap.ramUsedMb).coerceAtLeast(0L)
                             val storageUsedGb = (snap.storageTotalGb - snap.storageFreeGb).coerceAtLeast(0.0)
                             val storagePct = if (snap.storageTotalGb > 0) (storageUsedGb / snap.storageTotalGb).toFloat().coerceIn(0f, 1f) else 0f
                             val healthLabel = when {
@@ -794,24 +802,28 @@ fun LocalSettingsDialog(
                                 "Moderate Load" -> Color(0xFFFBBF24)
                                 else -> Color(0xFFF87171)
                             }
-                            val qrBitmap = if (panelUrl.startsWith("http://") && !panelUrl.contains("Offline")) {
-                                QrCodeHelper.generate(panelUrl, 220)?.asImageBitmap()
-                            } else null
                             item {
                                 Row(
+                                    modifier = Modifier.fillMaxWidth(),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    SectionHeader("Health, Storage & Remote Panel")
-                                    Box(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(999.dp))
-                                            .background(healthColor.copy(alpha = 0.18f))
-                                            .border(1.dp, healthColor.copy(alpha = 0.55f), RoundedCornerShape(999.dp))
-                                            .padding(horizontal = 10.dp, vertical = 3.dp)
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
-                                        Text(healthLabel, color = healthColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                        SectionHeader("Device Health & Storage")
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(999.dp))
+                                                .background(healthColor.copy(alpha = 0.18f))
+                                                .border(1.dp, healthColor.copy(alpha = 0.55f), RoundedCornerShape(999.dp))
+                                                .padding(horizontal = 10.dp, vertical = 3.dp)
+                                        ) {
+                                            Text(healthLabel, color = healthColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                        }
                                     }
+                                    SmallChipButton("↻ Refresh", false, accentColor) { healthTick++ }
                                 }
                             }
                             item {
@@ -822,17 +834,35 @@ fun LocalSettingsDialog(
                                     DonutStatCard(
                                         title = "Memory (RAM)",
                                         percent = ramPct,
-                                        subtitle = "${snap.ramUsedMb} / ${snap.ramTotalMb} MB",
-                                        ringColor = accentColor,
+                                        subtitle = "${snap.ramUsedMb} / ${snap.ramTotalMb} MB used\n$ramFreeMb MB free",
+                                        ringColor = if (ramPct > 0.90f) Color(0xFFF87171) else if (ramPct > 0.78f) Color(0xFFFBBF24) else accentColor,
                                         modifier = Modifier.weight(1f)
                                     )
                                     DonutStatCard(
                                         title = "Internal Storage",
                                         percent = storagePct,
-                                        subtitle = "${String.format("%.1f", storageUsedGb)} / ${snap.storageTotalGb} GB used",
-                                        ringColor = if (storagePct > 0.88f) Color(0xFFF87171) else Color(0xFF34D399),
+                                        subtitle = "${String.format("%.1f", storageUsedGb)} / ${snap.storageTotalGb} GB used\n${snap.storageFreeGb} GB free",
+                                        ringColor = if (storagePct > 0.90f) Color(0xFFF87171) else if (storagePct > 0.82f) Color(0xFFFBBF24) else Color(0xFF34D399),
                                         modifier = Modifier.weight(1f)
                                     )
+                                }
+                            }
+                            item {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    InfoMiniCard("Device", snap.deviceModel, Modifier.weight(1f))
+                                    InfoMiniCard("OS", "${snap.androidVersion} (API ${android.os.Build.VERSION.SDK_INT})", Modifier.weight(1f))
+                                }
+                            }
+                            item {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    InfoMiniCard("Local IP / Panel", panelUrl, Modifier.weight(1f))
+                                    InfoMiniCard("Uptime", snap.uptimeFormatted, Modifier.weight(1f))
                                 }
                             }
                             item {
@@ -850,14 +880,13 @@ fun LocalSettingsDialog(
                                         Image(
                                             bitmap = qrBitmap,
                                             contentDescription = "QR Code",
-                                            modifier = Modifier.size(104.dp).clip(RoundedCornerShape(10.dp))
+                                            modifier = Modifier.size(96.dp).clip(RoundedCornerShape(10.dp))
                                         )
                                     }
                                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text(panelUrl, color = accentColor, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                                        Text("Open on phone, tablet, or PC for Drawingboard, custom banners, weather search & JSON backup.", color = Color.White.copy(0.75f), fontSize = 12.sp)
-                                        Spacer(Modifier.height(4.dp))
-                                        Text("${snap.deviceModel} • ${snap.androidVersion} • Uptime: ${snap.uptimeFormatted}", color = Color.White.copy(0.6f), fontSize = 11.sp)
+                                        Text("Remote Web Control Panel", color = accentColor, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                        Text(panelUrl, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                        Text("Scan or open on phone/PC for Drawingboard, banner library, ZIP backups & Multi-TV Push.", color = Color.White.copy(0.68f), fontSize = 11.sp)
                                     }
                                 }
                             }
@@ -883,6 +912,25 @@ fun LocalSettingsDialog(
             accentColor = accentColor,
             onDismiss = { showDefaultHomeGuide = false }
         )
+    }
+}
+
+@Composable
+private fun InfoMiniCard(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(Color.White.copy(alpha = 0.05f))
+            .border(1.dp, Color.White.copy(alpha = 0.09f), RoundedCornerShape(14.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        Text(label, color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp)
+        Text(value, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }
 
