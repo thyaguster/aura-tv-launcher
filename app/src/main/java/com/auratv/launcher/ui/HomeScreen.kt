@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -891,10 +892,13 @@ private fun AppRowSection(
 
             BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
                 val exactCardWidth = ((maxWidth - spacing * (slots - 1)) / slots).coerceAtLeast(64.dp)
+                // Extend clip bounds into the screen margin by focusGutter (< spacing) so focused edge tiles
+                // can scale & glow without border clipping while off-screen tiles stay 100% hidden
+                val focusGutter = (spacing - 2.dp).coerceIn(4.dp, 10.dp)
                 LazyRow(
                     state = listState,
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(0.dp),
+                    modifier = Modifier.requiredWidth(maxWidth + focusGutter * 2),
+                    contentPadding = PaddingValues(horizontal = focusGutter),
                     horizontalArrangement = Arrangement.spacedBy(spacing)
                 ) {
                     itemsIndexed(visibleItems, key = { idx, t -> "${row.id}_${t.packageName}_$idx" }) { index, tile ->
