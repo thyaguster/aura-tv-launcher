@@ -1252,7 +1252,9 @@ async function refreshStatus() {
   }
 }
 
+let lastStatusSnap = null;
 function renderStatus(st) {
+  lastStatusSnap = st;
   document.getElementById('deviceSubtitle').textContent =
     `${st.deviceModel} • ${st.androidVersion} • ${st.panelUrl}`;
 
@@ -1332,12 +1334,73 @@ function resetCanvasLayout() {
   toast('Drawingboard reset to default positions');
 }
 
+function renderBoardBlockContent(item) {
+  const t = config.theme || {};
+  if (item.isRow) {
+    const visible = (item.ref.items || []).filter(x => !x.hidden);
+    const cols = Math.max(1, Math.min(visible.length || 1, item.ref.visibleSlots || 7));
+    const rad = Math.max(3, Math.round((t.cardCornerRadiusDp || 16) * 0.45));
+    const imgs = visible.slice(0, cols).map(tile => {
+      const src = tileImgSrc(tile);
+      const fit = tile.fitMode === 'CONTAIN' ? 'contain' : 'cover';
+      const zoom = tile.bannerScale ?? 1;
+      const px = (tile.bannerOffsetX ?? 0) * 100;
+      const py = (tile.bannerOffsetY ?? 0) * 100;
+      return `<div style="flex:1;height:100%;border-radius:${rad}px;overflow:hidden;background:${tile.backgroundColorHex||'#0f172a'};border:1px solid rgba(255,255,255,0.14);"><img src="${src}" draggable="false" style="width:100%;height:100%;object-fit:${fit};transform:translate(${px}%,${py}%) scale(${zoom});display:block;" /></div>`;
+    }).join('');
+    return `<div style="width:100%;height:100%;display:flex;gap:6px;padding:4px;align-items:center;">${imgs || '<small>Empty Row</small>'}</div>`;
+  }
+
+  const w = item.ref;
+  if (w.type === 'CLOCK') {
+    const now = new Date();
+    const hh = t.use24HourClock ? String(now.getHours()).padStart(2, '0') : String((now.getHours() % 12) || 12);
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const dateStr = now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long' });
+    return `
+      <div style="text-align:left;width:100%;padding:4px 8px;">
+        <div style="font-size:clamp(18px,3.2vw,34px);font-weight:900;line-height:1;color:${t.clockColorHex||'#fff'};letter-spacing:-1px;">${hh}:${mm}</div>
+        ${t.showDate !== false ? `<div style="font-size:clamp(8px,1.1vw,12px);opacity:0.82;color:${t.clockColorHex||'#fff'};margin-top:3px;">${dateStr}</div>` : ''}
+      </div>`;
+  }
+  if (w.type === 'SYSTEM_STATUS') {
+    const ip = lastStatusSnap ? `${lastStatusSnap.ipAddress}:${lastStatusSnap.port}` : '192.168.x.x:8080';
+    const ram = lastStatusSnap ? `${lastStatusSnap.ramUsedMb}/${lastStatusSnap.ramTotalMb} MB` : 'RAM';
+    const free = lastStatusSnap ? `${lastStatusSnap.storageFreeGb} GB free` : 'Storage';
+    return `<div style="font-size:clamp(7px,0.95vw,10px);color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;">📶 ${ip} &nbsp;•&nbsp; ${ram} &nbsp;•&nbsp; ${free}</div>`;
+  }
+  if (w.type === 'WEATHER') {
+    const city = w.weather?.cityName || 'Weather';
+    return `<div style="text-align:left;width:100%;padding:4px 10px;"><strong style="font-size:clamp(9px,1.1vw,12px);">☁️ ${escapeHtml(city)}</strong><small style="display:block;">Live Open-Meteo</small></div>`;
+  }
+  if (w.type === 'FOOTBALL') {
+    const max = w.football?.maxMatches || 4;
+    const teams = (w.football?.favoriteTeams || []).slice(0, 3).join(', ');
+    return `<div style="width:100%;height:100%;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:left;">
+      <div style="font-size:clamp(8px,1vw,11px);font-weight:700;color:var(--accent);">⚽ Fixtures (up to ${max})</div>
+      <div style="font-size:clamp(7px,0.85vw,9.5px);color:var(--muted);">${escapeHtml(teams || 'All teams')}</div>
+      <div style="height:10px;border-radius:4px;background:rgba(255,255,255,0.06);"></div>
+      <div style="height:10px;border-radius:4px;background:rgba(255,255,255,0.06);"></div>
+      <div style="height:10px;border-radius:4px;background:rgba(255,255,255,0.06);"></div>
+    </div>`;
+  }
+  return `<strong>${escapeHtml(item.label)}</strong><small>${escapeHtml(item.sub)}</small>`;
+}
+
 function renderDrawingBoard() {
   const board = document.getElementById('drawingBoard');
   if (!board || !config) return;
   document.getElementById('useFreeLayoutToggle').checked = !!config.useFreeLayout;
   ensureCanvasLayout();
   board.innerHTML = '';
+
+  // Render live TV wallpaper underneath the Drawingboard blocks
+  board.style.background = getWallpaperCss(config.theme || {});
+  if (config.theme?.wallpaperMode === 'CYBER_GRID') {
+    board.style.backgroundSize = '24px 24px, 24px 24px, 100% 100%, 100% 100%';
+  } else {
+    board.style.backgroundSize = '';
+  }
 
   const activeItems = [];
   config.widgets.filter(w => w.enabled).forEach(w => {
@@ -1360,7 +1423,10 @@ function renderDrawingBoard() {
     el.style.top = rect.yPct + '%';
     el.style.width = rect.wPct + '%';
     el.style.height = rect.hPct + '%';
-    el.innerHTML = `<button class="remove-btn" title="Remove from screen">×</button><strong>${escapeHtml(item.label)}</strong><small>${escapeHtml(item.sub)}</small><div class="resize-handle"></div>`;
+    if (item.isRow) {
+      el.style.background = 'rgba(15, 23, 42, 0.28)';
+    }
+    el.innerHTML = `<button class="remove-btn" title="Remove from screen">×</button>${renderBoardBlockContent(item)}<div class="resize-handle"></div>`;
 
     el.querySelector('.remove-btn').addEventListener('pointerdown', e => {
       e.stopPropagation();
