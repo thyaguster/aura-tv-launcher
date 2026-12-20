@@ -29,6 +29,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
@@ -820,11 +823,6 @@ private fun AppRowSection(
     onTileFocused: ((String) -> Unit)? = null,
     onLongPress: (Int, AppTileConfig, String) -> Unit
 ) {
-    val cardWidth = when (row.style) {
-        RowStyle.HERO -> 200.dp
-        RowStyle.DOCK -> 114.dp
-        RowStyle.GRID -> 150.dp
-    }
     // Honor custom row cardHeightDp when changed from defaults, while staying true 16:9 by default
     val cardHeight = when {
         row.cardHeightDp in 52..200 && row.cardHeightDp != 152 && row.cardHeightDp != 96 -> row.cardHeightDp.dp
@@ -885,37 +883,64 @@ private fun AppRowSection(
                 }
             }
         } else {
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(spacing)
-            ) {
-                itemsIndexed(visibleItems, key = { idx, t -> "${row.id}_${t.packageName}_$idx" }) { index, tile ->
-                    val label = tile.customLabel?.takeIf { it.isNotBlank() }
-                        ?: appLabelMap[tile.packageName]
-                        ?: tile.packageName
-                    val tileKey = "${row.id}:${tile.packageName}"
-                    val tileRequester = remember(tileKey) { FocusRequester() }
-                    tileFocusRequesters?.put(tileKey, tileRequester)
-                    AppTileCard(
-                        tile = tile,
-                        displayLabel = label,
-                        appDiscovery = app.appDiscovery,
-                        customBannerFile = app.configRepository.getCustomBannerFile(tile.packageName),
-                        imageVersion = imageVersion,
-                        accentColor = accentColor,
-                        cornerRadiusDp = theme.cardCornerRadiusDp,
-                        cardEdgeStyle = theme.cardEdgeStyle,
-                        focusStyle = theme.focusStyle,
-                        focusScale = theme.focusScale,
-                        showCardShadow = theme.showCardShadow,
-                        cardHeight = cardHeight,
-                        labelVisibility = theme.labelVisibility,
-                        onClick = { onLaunch(tile.packageName) },
-                        onLongClick = { onLongPress(index, tile, label) },
-                        onFocused = { onTileFocused?.invoke(tileKey) },
-                        tileFocusRequester = tileRequester,
-                        modifier = Modifier.width(cardWidth)
-                    )
+            // Fit an exact integer number of whole tiles across the full row width so no tile is ever clipped/cut off at the edge
+            val slots = row.visibleSlots.coerceAtLeast(1)
+            val listState = rememberLazyListState()
+            val scope = rememberCoroutineScope()
+            var windowStart by remember(row.id, visibleItems.size, slots) { mutableStateOf(0) }
+
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                val exactCardWidth = ((maxWidth - spacing * (slots - 1)) / slots).coerceAtLeast(64.dp)
+                LazyRow(
+                    state = listState,
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(0.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing)
+                ) {
+                    itemsIndexed(visibleItems, key = { idx, t -> "${row.id}_${t.packageName}_$idx" }) { index, tile ->
+                        val label = tile.customLabel?.takeIf { it.isNotBlank() }
+                            ?: appLabelMap[tile.packageName]
+                            ?: tile.packageName
+                        val tileKey = "${row.id}:${tile.packageName}"
+                        val tileRequester = if (index == 0 && firstTileFocusRequester != null) {
+                            firstTileFocusRequester
+                        } else {
+                            remember(tileKey) { FocusRequester() }
+                        }
+                        tileFocusRequesters?.put(tileKey, tileRequester)
+                        AppTileCard(
+                            tile = tile,
+                            displayLabel = label,
+                            appDiscovery = app.appDiscovery,
+                            customBannerFile = app.configRepository.getCustomBannerFile(tile.packageName),
+                            imageVersion = imageVersion,
+                            accentColor = accentColor,
+                            cornerRadiusDp = theme.cardCornerRadiusDp,
+                            cardEdgeStyle = theme.cardEdgeStyle,
+                            focusStyle = theme.focusStyle,
+                            focusScale = theme.focusScale,
+                            showCardShadow = theme.showCardShadow,
+                            cardHeight = cardHeight,
+                            labelVisibility = theme.labelVisibility,
+                            onClick = { onLaunch(tile.packageName) },
+                            onLongClick = { onLongPress(index, tile, label) },
+                            onFocused = {
+                                val maxStart = (visibleItems.size - slots).coerceAtLeast(0)
+                                val newStart = when {
+                                    index < windowStart -> index
+                                    index >= windowStart + slots -> (index - slots + 1).coerceAtMost(maxStart)
+                                    else -> windowStart
+                                }
+                                if (newStart != windowStart) {
+                                    windowStart = newStart
+                                    scope.launch { listState.animateScrollToItem(newStart) }
+                                }
+                                onTileFocused?.invoke(tileKey)
+                            },
+                            tileFocusRequester = tileRequester,
+                            modifier = Modifier.width(exactCardWidth)
+                        )
+                    }
                 }
             }
         }
