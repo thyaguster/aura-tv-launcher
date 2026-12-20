@@ -74,6 +74,12 @@ fun WallpaperBackground(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
+            WallpaperMode.FIGUEIRA_RELOGIO_SOL -> AsyncImage(
+                model = "file:///android_asset/wallpapers/figueira_relogio_sol.jpg",
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
             WallpaperMode.DARK_AURORA -> DarkAuroraCanvas(accentColor)
         }
 
