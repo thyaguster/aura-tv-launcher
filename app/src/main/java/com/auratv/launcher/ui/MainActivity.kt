@@ -29,6 +29,8 @@ class MainActivity : ComponentActivity() {
 
     private val quickMenuSignal = mutableIntStateOf(0)
     private val backPressSignal = mutableIntStateOf(0)
+    private val homeIntentSignal = mutableIntStateOf(0)
+    private val windowFocusSignal = mutableIntStateOf(0)
     private val voiceQueryResult = mutableStateOf<String?>(null)
     private var pendingWidgetId = -1
 
@@ -108,8 +110,28 @@ class MainActivity : ComponentActivity() {
                 voiceSearchResult = voiceQueryResult.value,
                 onVoiceResultConsumed = { voiceQueryResult.value = null },
                 showQuickMenuSignal = quickMenuSignal.intValue,
-                backPressSignal = backPressSignal.intValue
+                backPressSignal = backPressSignal.intValue,
+                homeIntentSignal = homeIntentSignal.intValue,
+                windowFocusSignal = windowFocusSignal.intValue
             )
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        homeIntentSignal.intValue++
+    }
+
+    override fun onResume() {
+        super.onResume()
+        windowFocusSignal.intValue++
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            windowFocusSignal.intValue++
         }
     }
 

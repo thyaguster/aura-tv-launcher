@@ -100,7 +100,9 @@ fun HomeScreen(
     voiceSearchResult: String? = null,
     onVoiceResultConsumed: () -> Unit = {},
     showQuickMenuSignal: Int,
-    backPressSignal: Int = 0
+    backPressSignal: Int = 0,
+    homeIntentSignal: Int = 0,
+    windowFocusSignal: Int = 0
 ) {
     val context = LocalContext.current
     val config by app.configRepository.config.collectAsState()
@@ -207,6 +209,33 @@ fun HomeScreen(
 
     LaunchedEffect(Unit) {
         if (config.theme.focusLockApps) {
+            focusLastOrFirstApp()
+        }
+    }
+
+    LaunchedEffect(homeIntentSignal) {
+        if (homeIntentSignal > 0) {
+            showAllAppsSheet = false
+            showQuickMenu = false
+            showLocalSettings = false
+            showWeatherDetail = false
+            contextTarget = null
+            topControlsUnlocked = false
+            delay(80L)
+            focusLastOrFirstApp()
+        }
+    }
+
+    LaunchedEffect(windowFocusSignal) {
+        if (windowFocusSignal > 0 &&
+            !showAllAppsSheet &&
+            !showQuickMenu &&
+            !showLocalSettings &&
+            !showWeatherDetail &&
+            contextTarget == null &&
+            !topControlsUnlocked
+        ) {
+            delay(80L)
             focusLastOrFirstApp()
         }
     }
