@@ -5,7 +5,12 @@
     "style": "badge",
     "accent": "#EF4444",
     "url": "/api/presets/badge_fastnews.svg",
-    "keywords": ["fastnews", "fast news", "news", "exrcore"]
+    "keywords": [
+      "fastnews",
+      "fast news",
+      "news",
+      "exrcore"
+    ]
   },
   {
     "id": "min_fastnews",
@@ -13,7 +18,12 @@
     "style": "minimal",
     "accent": "#EF4444",
     "url": "/api/presets/min_fastnews.svg",
-    "keywords": ["fastnews", "fast news", "news", "exrcore"]
+    "keywords": [
+      "fastnews",
+      "fast news",
+      "news",
+      "exrcore"
+    ]
   },
   {
     "id": "badge_iptv",
@@ -413,6 +423,420 @@
       "chrome",
       "firefox",
       "tvbro"
+    ]
+  },
+  {
+    "id": "badge_nostv",
+    "name": "NOS TV",
+    "style": "badge",
+    "accent": "#F97316",
+    "url": "/api/presets/badge_nostv.svg",
+    "keywords": [
+      "nostv",
+      "nos tv",
+      "pt.nostv"
+    ]
+  },
+  {
+    "id": "min_nostv",
+    "name": "NOS TV",
+    "style": "minimal",
+    "accent": "#F97316",
+    "url": "/api/presets/min_nostv.svg",
+    "keywords": [
+      "nostv",
+      "nos tv",
+      "pt.nostv"
+    ]
+  },
+  {
+    "id": "badge_opto",
+    "name": "Opto SIC",
+    "style": "badge",
+    "accent": "#E11D48",
+    "url": "/api/presets/badge_opto.svg",
+    "keywords": [
+      "opto",
+      "opta",
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "min_opto",
+    "name": "Opto SIC",
+    "style": "minimal",
+    "accent": "#E11D48",
+    "url": "/api/presets/min_opto.svg",
+    "keywords": [
+      "opto",
+      "opta",
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "badge_vlc",
+    "name": "VLC",
+    "style": "badge",
+    "accent": "#F97316",
+    "url": "/api/presets/badge_vlc.svg",
+    "keywords": [
+      "vlc",
+      "videolan"
+    ]
+  },
+  {
+    "id": "min_vlc",
+    "name": "VLC",
+    "style": "minimal",
+    "accent": "#F97316",
+    "url": "/api/presets/min_vlc.svg",
+    "keywords": [
+      "vlc",
+      "videolan"
+    ]
+  },
+  {
+    "id": "badge_fotmob",
+    "name": "FotMob",
+    "style": "badge",
+    "accent": "#10B981",
+    "url": "/api/presets/badge_fotmob.svg",
+    "keywords": [
+      "fotmob",
+      "mobilefootie"
+    ]
+  },
+  {
+    "id": "min_fotmob",
+    "name": "FotMob",
+    "style": "minimal",
+    "accent": "#10B981",
+    "url": "/api/presets/min_fotmob.svg",
+    "keywords": [
+      "fotmob",
+      "mobilefootie"
+    ]
+  },
+  {
+    "id": "badge_livechannels",
+    "name": "Live Channels",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_livechannels.svg",
+    "keywords": [
+      "live channels",
+      "google.android.tv"
+    ]
+  },
+  {
+    "id": "min_livechannels",
+    "name": "Live Channels",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_livechannels.svg",
+    "keywords": [
+      "live channels",
+      "google.android.tv"
+    ]
+  },
+  {
+    "id": "badge_geforcenow",
+    "name": "GeForce NOW",
+    "style": "badge",
+    "accent": "#76B900",
+    "url": "/api/presets/badge_geforcenow.svg",
+    "keywords": [
+      "geforce",
+      "tegrazone",
+      "nvidia"
+    ]
+  },
+  {
+    "id": "min_geforcenow",
+    "name": "GeForce NOW",
+    "style": "minimal",
+    "accent": "#76B900",
+    "url": "/api/presets/min_geforcenow.svg",
+    "keywords": [
+      "geforce",
+      "tegrazone",
+      "nvidia"
+    ]
+  },
+  {
+    "id": "badge_nordvpn",
+    "name": "NordVPN",
+    "style": "badge",
+    "accent": "#3B82F6",
+    "url": "/api/presets/badge_nordvpn.svg",
+    "keywords": [
+      "nordvpn",
+      "vpn"
+    ]
+  },
+  {
+    "id": "min_nordvpn",
+    "name": "NordVPN",
+    "style": "minimal",
+    "accent": "#3B82F6",
+    "url": "/api/presets/min_nordvpn.svg",
+    "keywords": [
+      "nordvpn",
+      "vpn"
+    ]
+  },
+  {
+    "id": "badge_downloader",
+    "name": "Downloader",
+    "style": "badge",
+    "accent": "#F97316",
+    "url": "/api/presets/badge_downloader.svg",
+    "keywords": [
+      "downloader",
+      "esaba"
+    ]
+  },
+  {
+    "id": "min_downloader",
+    "name": "Downloader",
+    "style": "minimal",
+    "accent": "#F97316",
+    "url": "/api/presets/min_downloader.svg",
+    "keywords": [
+      "downloader",
+      "esaba"
+    ]
+  },
+  {
+    "id": "badge_xplore",
+    "name": "X-plore",
+    "style": "badge",
+    "accent": "#F59E0B",
+    "url": "/api/presets/badge_xplore.svg",
+    "keywords": [
+      "xplore",
+      "x-plore",
+      "files",
+      "documentsui"
+    ]
+  },
+  {
+    "id": "min_xplore",
+    "name": "X-plore",
+    "style": "minimal",
+    "accent": "#F59E0B",
+    "url": "/api/presets/min_xplore.svg",
+    "keywords": [
+      "xplore",
+      "x-plore",
+      "files",
+      "documentsui"
+    ]
+  },
+  {
+    "id": "badge_playstore",
+    "name": "Play Store",
+    "style": "badge",
+    "accent": "#22C55E",
+    "url": "/api/presets/badge_playstore.svg",
+    "keywords": [
+      "play store",
+      "vending"
+    ]
+  },
+  {
+    "id": "min_playstore",
+    "name": "Play Store",
+    "style": "minimal",
+    "accent": "#22C55E",
+    "url": "/api/presets/min_playstore.svg",
+    "keywords": [
+      "play store",
+      "vending"
+    ]
+  },
+  {
+    "id": "badge_settings",
+    "name": "Settings",
+    "style": "badge",
+    "accent": "#94A3B8",
+    "url": "/api/presets/badge_settings.svg",
+    "keywords": [
+      "settings"
+    ]
+  },
+  {
+    "id": "min_settings",
+    "name": "Settings",
+    "style": "minimal",
+    "accent": "#94A3B8",
+    "url": "/api/presets/min_settings.svg",
+    "keywords": [
+      "settings"
+    ]
+  },
+  {
+    "id": "badge_aptoide",
+    "name": "Aptoide",
+    "style": "badge",
+    "accent": "#F97316",
+    "url": "/api/presets/badge_aptoide.svg",
+    "keywords": [
+      "aptoide"
+    ]
+  },
+  {
+    "id": "min_aptoide",
+    "name": "Aptoide",
+    "style": "minimal",
+    "accent": "#F97316",
+    "url": "/api/presets/min_aptoide.svg",
+    "keywords": [
+      "aptoide"
+    ]
+  },
+  {
+    "id": "badge_buttonmapper",
+    "name": "Button Mapper",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_buttonmapper.svg",
+    "keywords": [
+      "button mapper",
+      "homebutton"
+    ]
+  },
+  {
+    "id": "min_buttonmapper",
+    "name": "Button Mapper",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_buttonmapper.svg",
+    "keywords": [
+      "button mapper",
+      "homebutton"
+    ]
+  },
+  {
+    "id": "badge_dolphin",
+    "name": "Dolphin",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_dolphin.svg",
+    "keywords": [
+      "dolphin"
+    ]
+  },
+  {
+    "id": "min_dolphin",
+    "name": "Dolphin",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_dolphin.svg",
+    "keywords": [
+      "dolphin"
+    ]
+  },
+  {
+    "id": "badge_ppsspp",
+    "name": "PPSSPP",
+    "style": "badge",
+    "accent": "#0EA5E9",
+    "url": "/api/presets/badge_ppsspp.svg",
+    "keywords": [
+      "ppsspp"
+    ]
+  },
+  {
+    "id": "min_ppsspp",
+    "name": "PPSSPP",
+    "style": "minimal",
+    "accent": "#0EA5E9",
+    "url": "/api/presets/min_ppsspp.svg",
+    "keywords": [
+      "ppsspp"
+    ]
+  },
+  {
+    "id": "badge_aethersx2",
+    "name": "AetherSX2",
+    "style": "badge",
+    "accent": "#6366F1",
+    "url": "/api/presets/badge_aethersx2.svg",
+    "keywords": [
+      "aethersx2"
+    ]
+  },
+  {
+    "id": "min_aethersx2",
+    "name": "AetherSX2",
+    "style": "minimal",
+    "accent": "#6366F1",
+    "url": "/api/presets/min_aethersx2.svg",
+    "keywords": [
+      "aethersx2"
+    ]
+  },
+  {
+    "id": "badge_duckstation",
+    "name": "DuckStation",
+    "style": "badge",
+    "accent": "#F59E0B",
+    "url": "/api/presets/badge_duckstation.svg",
+    "keywords": [
+      "duckstation"
+    ]
+  },
+  {
+    "id": "min_duckstation",
+    "name": "DuckStation",
+    "style": "minimal",
+    "accent": "#F59E0B",
+    "url": "/api/presets/min_duckstation.svg",
+    "keywords": [
+      "duckstation"
+    ]
+  },
+  {
+    "id": "badge_lemuroid",
+    "name": "Lemuroid",
+    "style": "badge",
+    "accent": "#22C55E",
+    "url": "/api/presets/badge_lemuroid.svg",
+    "keywords": [
+      "lemuroid"
+    ]
+  },
+  {
+    "id": "min_lemuroid",
+    "name": "Lemuroid",
+    "style": "minimal",
+    "accent": "#22C55E",
+    "url": "/api/presets/min_lemuroid.svg",
+    "keywords": [
+      "lemuroid"
+    ]
+  },
+  {
+    "id": "badge_citra",
+    "name": "Citra",
+    "style": "badge",
+    "accent": "#FB923C",
+    "url": "/api/presets/badge_citra.svg",
+    "keywords": [
+      "citra"
+    ]
+  },
+  {
+    "id": "min_citra",
+    "name": "Citra",
+    "style": "minimal",
+    "accent": "#FB923C",
+    "url": "/api/presets/min_citra.svg",
+    "keywords": [
+      "citra"
     ]
   }
 ]

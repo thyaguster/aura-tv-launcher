@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D1606"/>
+      <stop offset="100%" stop-color="#07090F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="32%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#glow)"/>
+  <rect x="30" y="62" width="72" height="54" rx="14" fill="#F59E0B"/>
+  <rect x="46" y="77" width="40" height="24" rx="10" fill="none" stroke="#FFFFFF" stroke-width="3"/><line x1="56" y1="89" x2="64" y2="89" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/><line x1="60" y1="85" x2="60" y2="93" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/><circle cx="74" cy="86" r="2.2" fill="#FFFFFF"/><circle cx="78" cy="91" r="2.2" fill="#FFFFFF"/>
+  <text x="114" y="92" font-family="sans-serif" font-size="28" font-weight="800" letter-spacing="-0.6" fill="#F8FAFC">DuckStation</text>
+  <rect x="115" y="102" width="52" height="20" rx="6" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="141" y="116" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.8" fill="#F8FAFC">PS1</text>
+</svg>
