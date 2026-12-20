@@ -190,7 +190,15 @@ fun HomeScreen(
     val tileFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     val firstAppFocus = remember { FocusRequester() }
     val topBarFocus = remember { FocusRequester() }
+    val allAppsFirstFocus = remember { FocusRequester() }
     val lockToApps = config.theme.focusLockApps && !topControlsUnlocked
+
+    LaunchedEffect(showAllAppsSheet) {
+        if (showAllAppsSheet) {
+            delay(120L)
+            runCatching { allAppsFirstFocus.requestFocus() }
+        }
+    }
 
     fun focusLastOrFirstApp() {
         val target = lastFocusedTileKey?.let { tileFocusRequesters[it] } ?: firstAppFocus
@@ -364,7 +372,9 @@ fun HomeScreen(
                 }
             } else {
             LazyColumn(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .focusProperties { canFocus = !showAllAppsSheet },
                 userScrollEnabled = false,
                 contentPadding = PaddingValues(
                     horizontal = 44.dp + safeMargin,
@@ -602,7 +612,7 @@ fun HomeScreen(
                                 )
                             }
                         } else {
-                            itemsIndexed(chunks, key = { idx, _ -> "sheet_row_$idx" }) { _, chunk ->
+                            itemsIndexed(chunks, key = { idx, _ -> "sheet_row_$idx" }) { rowIdx, chunk ->
                                 com.auratv.launcher.ui.components.AllAppsGridRow(
                                     appsChunk = chunk,
                                     columns = 6,
@@ -610,6 +620,7 @@ fun HomeScreen(
                                     theme = config.theme,
                                     accentColor = accentColor,
                                     imageVersion = imageVersion,
+                                    firstTileFocusRequester = if (rowIdx == 0) allAppsFirstFocus else null,
                                     onLaunch = { pkg ->
                                         showAllAppsSheet = false
                                         launchApp(pkg)

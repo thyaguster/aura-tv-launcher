@@ -28,6 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
@@ -170,6 +172,7 @@ fun AllAppsGridRow(
     theme: ThemeConfig,
     accentColor: Color,
     imageVersion: Long,
+    firstTileFocusRequester: FocusRequester? = null,
     onLaunch: (String) -> Unit,
     onPinToFirstRow: (String) -> Unit
 ) {
@@ -177,7 +180,7 @@ fun AllAppsGridRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(theme.rowSpacingDp.coerceIn(6, 26).dp)
     ) {
-        appsChunk.forEach { info ->
+        appsChunk.forEachIndexed { idx, info ->
             AppTileCard(
                 tile = AppTileConfig(packageName = info.packageName),
                 displayLabel = info.label,
@@ -194,7 +197,13 @@ fun AllAppsGridRow(
                 labelVisibility = LabelVisibility.ALWAYS,
                 onClick = { onLaunch(info.packageName) },
                 onLongClick = { onPinToFirstRow(info.packageName) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .then(
+                        if (idx == 0 && firstTileFocusRequester != null) {
+                            Modifier.focusRequester(firstTileFocusRequester)
+                        } else Modifier
+                    )
             )
         }
         repeat((columns - appsChunk.size).coerceAtLeast(0)) {
