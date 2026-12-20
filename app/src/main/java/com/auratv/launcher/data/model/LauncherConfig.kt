@@ -18,12 +18,20 @@ data class SavedThemePreset(
 )
 
 @Serializable
+data class TargetTvConfig(
+    val id: String,
+    val name: String,
+    val url: String
+)
+
+@Serializable
 data class LauncherConfig(
     val version: Int = 1,
     val theme: ThemeConfig = ThemeConfig(),
     val rows: List<RowConfig> = emptyList(),
     val widgets: List<WidgetConfig> = defaultWidgets(),
     val savedPresets: List<SavedThemePreset> = emptyList(),
+    val targetTvs: List<TargetTvConfig> = emptyList(),
     val useFreeLayout: Boolean = false,
     val canvasLayout: Map<String, CanvasRect> = defaultCanvasLayout(),
     val serverPort: Int = 8080
@@ -138,6 +146,9 @@ data class AppTileConfig(
     val customBannerUrl: String? = null,
     val hasUploadedBanner: Boolean = false,
     val fitMode: BannerFitMode = BannerFitMode.COVER,
+    val bannerScale: Float = 1.0f,
+    val bannerOffsetX: Float = 0f,
+    val bannerOffsetY: Float = 0f,
     val backgroundColorHex: String? = null,
     val hidden: Boolean = false
 )

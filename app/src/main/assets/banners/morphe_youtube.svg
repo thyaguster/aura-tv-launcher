@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140B24"/>
+      <stop offset="55%" stop-color="#1B0B1B"/>
+      <stop offset="100%" stop-color="#09070F"/>
+    </linearGradient>
+    <linearGradient id="mGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#F43F5E" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#glow)"/>
+  <!-- Morphe prism play mark -->
+  <rect x="34" y="60" width="66" height="58" rx="16" fill="url(#mGrad)"/>
+  <polygon points="58,75 58,103 82,89" fill="#FFFFFF"/>
+  <!-- Text -->
+  <text x="116" y="92" font-family="sans-serif" font-size="36" font-weight="900" letter-spacing="-0.5" fill="#F8FAFC">Morphe</text>
+  <text x="118" y="116" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="3.5" fill="#F472B6">YOUTUBE</text>
+</svg>

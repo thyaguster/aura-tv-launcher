@@ -173,6 +173,17 @@ fun AppTileCard(
         LabelVisibility.NEVER -> false
     }
 
+    val imgScale = tile.bannerScale.coerceIn(0.5f, 2.5f)
+    val imgModifier = Modifier
+        .fillMaxSize()
+        .graphicsLayer {
+            scaleX = imgScale
+            scaleY = imgScale
+            translationX = size.width * (tile.bannerOffsetX.coerceIn(-0.5f, 0.5f))
+            translationY = size.height * (tile.bannerOffsetY.coerceIn(-0.5f, 0.5f))
+        }
+    val localCtx = androidx.compose.ui.platform.LocalContext.current
+
     Column(
         modifier = modifier
             .zIndex(if (isFocused) 10f else 0f),
@@ -256,20 +267,24 @@ fun AppTileCard(
                         model = "${customBannerFile.absolutePath}?v=$imageVersion",
                         contentDescription = displayLabel,
                         contentScale = contentScale,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = imgModifier
                     )
                 }
                 !tile.customBannerUrl.isNullOrBlank() && !isStockMode -> {
-                    val resolvedModel = if (tile.customBannerUrl.startsWith("/api/presets/")) {
-                        "file:///android_asset/banners/${tile.customBannerUrl.removePrefix("/api/presets/")}"
-                    } else {
-                        tile.customBannerUrl
+                    val resolvedModel = when {
+                        tile.customBannerUrl.startsWith("/api/presets/") ->
+                            "file:///android_asset/banners/${tile.customBannerUrl.removePrefix("/api/presets/")}"
+                        tile.customBannerUrl.startsWith("/api/library/") -> {
+                            val name = java.net.URLDecoder.decode(tile.customBannerUrl.removePrefix("/api/library/"), "UTF-8")
+                            java.io.File(java.io.File(localCtx.filesDir, "banner_library"), name)
+                        }
+                        else -> tile.customBannerUrl
                     }
                     AsyncImage(
                         model = resolvedModel,
                         contentDescription = displayLabel,
                         contentScale = contentScale,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = imgModifier
                     )
                 }
                 cachedBitmapEntry != null -> {
@@ -279,7 +294,7 @@ fun AppTileCard(
                             bitmap = bitmap,
                             contentDescription = displayLabel,
                             contentScale = contentScale,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = imgModifier
                         )
                     } else {
                         // Clean glass card treatment for sideloaded apps that only have a square icon
@@ -302,6 +317,12 @@ fun AppTileCard(
                                 contentScale = ContentScale.Fit,
                                 modifier = Modifier
                                     .size(cardHeight * 0.52f)
+                                    .graphicsLayer {
+                                        scaleX = imgScale
+                                        scaleY = imgScale
+                                        translationX = size.width * (tile.bannerOffsetX.coerceIn(-0.5f, 0.5f))
+                                        translationY = size.height * (tile.bannerOffsetY.coerceIn(-0.5f, 0.5f))
+                                    }
                                     .clip(RoundedCornerShape(14.dp))
                             )
                         }

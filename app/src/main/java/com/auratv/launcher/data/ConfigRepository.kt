@@ -34,6 +34,7 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
 
     private val configFile = File(context.filesDir, "config.json")
     val customBannersDir = File(context.filesDir, "custom_banners").apply { mkdirs() }
+    val bannerLibraryDir = File(context.filesDir, "banner_library").apply { mkdirs() }
     val customWallpaperFile = File(context.filesDir, "wallpaper.jpg")
 
     private val _config = MutableStateFlow(loadOrCreateDefault())
@@ -89,6 +90,14 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
                     zos.closeEntry()
                 }
             }
+
+            bannerLibraryDir.listFiles()?.forEach { file ->
+                if (file.isFile) {
+                    zos.putNextEntry(ZipEntry("banner_library/${file.name}"))
+                    zos.write(file.readBytes())
+                    zos.closeEntry()
+                }
+            }
         }
         return out.toByteArray()
     }
@@ -115,6 +124,12 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
                                     File(customBannersDir, fileName).writeBytes(bytes)
                                 }
                             }
+                            name.startsWith("banner_library/") -> {
+                                val fileName = name.removePrefix("banner_library/").replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                                if (fileName.isNotEmpty()) {
+                                    File(bannerLibraryDir, fileName).writeBytes(bytes)
+                                }
+                            }
                         }
                     }
                     zis.closeEntry()
@@ -126,6 +141,29 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
             updateConfig(cfg)
             cfg
         }
+    }
+
+    fun listLibraryBanners(): List<String> =
+        bannerLibraryDir.listFiles()?.filter { it.isFile }?.map { it.name }?.sorted() ?: emptyList()
+
+    fun saveLibraryBanner(originalName: String, bytes: ByteArray): File {
+        val safe = originalName.replace(Regex("[^a-zA-Z0-9._-]"), "_").ifBlank { "banner_${System.currentTimeMillis()}.png" }
+        val file = File(bannerLibraryDir, safe)
+        file.writeBytes(bytes)
+        _imageVersion.value = System.currentTimeMillis()
+        return file
+    }
+
+    fun deleteLibraryBanner(name: String) {
+        val safe = name.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+        File(bannerLibraryDir, safe).delete()
+        _imageVersion.value = System.currentTimeMillis()
+    }
+
+    fun getLibraryBannerFile(name: String): File? {
+        val safe = name.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+        val file = File(bannerLibraryDir, safe)
+        return if (file.exists()) file else null
     }
 
     fun saveCustomBanner(packageName: String, bytes: ByteArray): File {

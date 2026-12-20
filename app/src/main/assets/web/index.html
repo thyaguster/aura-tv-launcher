@@ -1065,10 +1065,37 @@
         </label>
       </div>
       <label>Or paste JSON directly
-        <textarea id="importJsonText" rows="8" placeholder='{"version":1,...}'></textarea>
+        <textarea id="importJsonText" rows="6" placeholder='{"version":1,...}'></textarea>
       </label>
       <div style="margin-top:10px;">
         <button onclick="importJsonText()">Apply Pasted JSON</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Custom Banner Library</h2>
+        <label class="btn sm primary" style="flex-direction:row;align-items:center;margin:0;cursor:pointer;">
+          + Upload Banners (Batch)
+          <input type="file" accept="image/*" multiple style="display:none;" onchange="uploadLibraryBatch(this.files)" />
+        </label>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:0;">Uploaded banners appear inside both the Web Panel's Edit Tile picker and the TV's Banner Picker, and are included in Full ZIP Backups.</p>
+      <div class="preset-grid" id="libraryGallery" style="max-height:240px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Multi-TV Push (LAN Sync)</h2></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:0;">Save other Android TVs running AuraTV on your network and push your full layout + banners + wallpaper in 1 click.</p>
+      <div id="targetTvsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;">
+        <label style="flex:1;min-width:140px;">TV Name
+          <input type="text" id="newTvName" placeholder="e.g. Bedroom TV" />
+        </label>
+        <label style="flex:1.5;min-width:180px;">Panel URL
+          <input type="url" id="newTvUrl" placeholder="http://192.168.10.80:8080" />
+        </label>
+        <button class="sm" onclick="addTargetTv()">+ Add TV</button>
       </div>
     </div>
   </section>
@@ -1078,28 +1105,45 @@
 <dialog id="tileDialog">
   <h3 id="dlgTitle" style="margin-top:0;">Edit App Tile</h3>
   <div style="display:flex;flex-direction:column;gap:10px;">
+    <div id="dlgPreviewWrap" style="width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#111827;display:grid;place-items:center;">
+      <img id="dlgPreviewImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;transition:transform 0.08s linear;" />
+    </div>
     <label>Custom Label (blank = default)
       <input type="text" id="dlgLabel" />
     </label>
-    <label>Preloaded Banners (matched to this app first)
+    <label>Preloaded &amp; Library Banners (matched to this app first)
       <div class="preset-grid" id="dlgPresets"></div>
     </label>
     <label>Custom Banner URL (optional)
-      <input type="url" id="dlgUrl" placeholder="https://..." />
+      <input type="url" id="dlgUrl" placeholder="https://..." oninput="updateTileDialogPreview()" />
     </label>
     <label>Upload Custom Banner Image
-      <input type="file" id="dlgFile" accept="image/*" />
+      <input type="file" id="dlgFile" accept="image/*" onchange="updateTileDialogPreview()" />
     </label>
     <div style="display:flex;gap:10px;align-items:end;">
       <label style="flex:1;">Image Fit
-        <select id="dlgFit">
+        <select id="dlgFit" onchange="updateTileDialogPreview()">
           <option value="COVER">Cover (Fill Tile)</option>
           <option value="CONTAIN">Contain (Show Full Logo)</option>
         </select>
       </label>
       <label>Card BG Hex
-        <input type="text" id="dlgBg" placeholder="#111827" style="width:120px;" />
+        <input type="text" id="dlgBg" placeholder="#111827" style="width:120px;" oninput="updateTileDialogPreview()" />
       </label>
+    </div>
+    <div class="form-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px;">
+      <label>Zoom (<span id="dlgZoomVal">1.00x</span>)
+        <input type="range" id="dlgZoom" min="0.5" max="2.5" step="0.05" value="1" oninput="updateTileDialogPreview()" />
+      </label>
+      <label>Pan X (<span id="dlgPanXVal">0%</span>)
+        <input type="range" id="dlgPanX" min="-0.5" max="0.5" step="0.02" value="0" oninput="updateTileDialogPreview()" />
+      </label>
+      <label>Pan Y (<span id="dlgPanYVal">0%</span>)
+        <input type="range" id="dlgPanY" min="-0.5" max="0.5" step="0.02" value="0" oninput="updateTileDialogPreview()" />
+      </label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;">
+      <button class="sm" onclick="resetTileFraming()">Reset Zoom / Pan</button>
     </div>
     <label>Move to Row
       <select id="dlgRow"></select>
@@ -1124,6 +1168,7 @@ let config = null;
 let apps = [];
 let appMap = {};
 let presetBanners = [];
+let libraryBanners = [];
 let imgBust = Date.now();
 let editingRef = null;
 
@@ -1146,14 +1191,15 @@ function toast(msg, isErr = false) {
 }
 
 async function init() {
-  const [cfgRes, appsRes, statusRes, presetsRes] = await Promise.all([
-    fetch('/api/config'), fetch('/api/apps'), fetch('/api/status'), fetch('/api/presets')
+  const [cfgRes, appsRes, statusRes, presetsRes, libRes] = await Promise.all([
+    fetch('/api/config'), fetch('/api/apps'), fetch('/api/status'), fetch('/api/presets'), fetch('/api/library')
   ]);
   config = await cfgRes.json();
   savedConfigSnapshot = JSON.stringify(config);
   apps = await appsRes.json();
   apps.forEach(a => appMap[a.packageName] = a);
   if (presetsRes.ok) presetBanners = await presetsRes.json();
+  if (libRes.ok) libraryBanners = await libRes.json();
   const st = await statusRes.json();
   renderStatus(st);
   renderAll();
@@ -1235,6 +1281,8 @@ function renderAll() {
   renderWidgets();
   renderTheme();
   renderDrawingBoard();
+  renderLibraryGallery();
+  renderTargetTvs();
 }
 
 const DEFAULT_BOARD_RECTS = {
@@ -2114,6 +2162,22 @@ function renderDialogPresets(tile, appLabel) {
       document.getElementById('dlgUrl').value = sc.value;
       document.getElementById('dlgFile').value = '';
       renderDialogPresets(tile, appLabel);
+      updateTileDialogPreview();
+    };
+    box.appendChild(el);
+  });
+
+  // Custom uploaded banner library items
+  libraryBanners.forEach(lb => {
+    const el = document.createElement('div');
+    const isSel = curUrl === lb.url;
+    el.className = 'preset-item match' + (isSel ? ' active' : '');
+    el.innerHTML = `<img src="${lb.url}" alt="" /><span>${escapeHtml(lb.name)}</span>`;
+    el.onclick = () => {
+      document.getElementById('dlgUrl').value = lb.url;
+      document.getElementById('dlgFile').value = '';
+      renderDialogPresets(tile, appLabel);
+      updateTileDialogPreview();
     };
     box.appendChild(el);
   });
@@ -2133,9 +2197,43 @@ function renderDialogPresets(tile, appLabel) {
       document.getElementById('dlgUrl').value = p.url;
       document.getElementById('dlgFile').value = '';
       renderDialogPresets(tile, appLabel);
+      updateTileDialogPreview();
     };
     box.appendChild(el);
   });
+}
+
+function updateTileDialogPreview() {
+  if (!editingRef) return;
+  const tile = config.rows[editingRef.rIdx].items[editingRef.tIdx];
+  const img = document.getElementById('dlgPreviewImg');
+  const wrap = document.getElementById('dlgPreviewWrap');
+  const zoom = +document.getElementById('dlgZoom').value || 1;
+  const panX = +document.getElementById('dlgPanX').value || 0;
+  const panY = +document.getElementById('dlgPanY').value || 0;
+  document.getElementById('dlgZoomVal').textContent = zoom.toFixed(2) + 'x';
+  document.getElementById('dlgPanXVal').textContent = Math.round(panX * 100) + '%';
+  document.getElementById('dlgPanYVal').textContent = Math.round(panY * 100) + '%';
+
+  const bg = document.getElementById('dlgBg').value.trim();
+  wrap.style.background = /^#[0-9a-fA-F]{3,8}$/.test(bg) ? bg : '#111827';
+  img.style.objectFit = document.getElementById('dlgFit').value === 'CONTAIN' ? 'contain' : 'cover';
+  img.style.transform = `translate(${panX * 100}%, ${panY * 100}%) scale(${zoom})`;
+
+  const file = document.getElementById('dlgFile').files[0];
+  if (file) {
+    img.src = URL.createObjectURL(file);
+  } else {
+    const urlVal = document.getElementById('dlgUrl').value.trim();
+    img.src = tileImgSrc({ ...tile, customBannerUrl: urlVal || null });
+  }
+}
+
+function resetTileFraming() {
+  document.getElementById('dlgZoom').value = 1;
+  document.getElementById('dlgPanX').value = 0;
+  document.getElementById('dlgPanY').value = 0;
+  updateTileDialogPreview();
 }
 
 function openTileDialog(rIdx, tIdx) {
@@ -2149,10 +2247,14 @@ function openTileDialog(rIdx, tIdx) {
   document.getElementById('dlgFile').value = '';
   document.getElementById('dlgFit').value = tile.fitMode || 'COVER';
   document.getElementById('dlgBg').value = tile.backgroundColorHex || '';
+  document.getElementById('dlgZoom').value = tile.bannerScale ?? 1.0;
+  document.getElementById('dlgPanX').value = tile.bannerOffsetX ?? 0;
+  document.getElementById('dlgPanY').value = tile.bannerOffsetY ?? 0;
   document.getElementById('dlgRow').innerHTML = config.rows.map((r, i) =>
     `<option value="${i}" ${i===rIdx?'selected':''}>${escapeHtml(r.title)}</option>`
   ).join('');
   renderDialogPresets(tile, appLabel);
+  updateTileDialogPreview();
   document.getElementById('tileDialog').showModal();
 }
 
@@ -2163,6 +2265,9 @@ async function applyTileEdit() {
   tile.customBannerUrl = document.getElementById('dlgUrl').value.trim() || null;
   tile.fitMode = document.getElementById('dlgFit').value;
   tile.backgroundColorHex = document.getElementById('dlgBg').value.trim() || null;
+  tile.bannerScale = +document.getElementById('dlgZoom').value || 1.0;
+  tile.bannerOffsetX = +document.getElementById('dlgPanX').value || 0;
+  tile.bannerOffsetY = +document.getElementById('dlgPanY').value || 0;
 
   const file = document.getElementById('dlgFile').files[0];
   if (file) {
@@ -2255,6 +2360,100 @@ async function launchApp(pkg) {
 async function refreshWidgetsOnTv() {
   await fetch('/api/action/refresh-widgets', { method: 'POST' });
   toast('Refreshing widgets on TV...');
+}
+
+async function uploadLibraryBatch(files) {
+  if (!files || !files.length) return;
+  let ok = 0;
+  for (const f of files) {
+    const fd = new FormData();
+    fd.append('file', f);
+    const res = await fetch('/api/library/upload?name=' + encodeURIComponent(f.name), { method: 'POST', body: fd });
+    if (res.ok) ok++;
+  }
+  const libRes = await fetch('/api/library');
+  if (libRes.ok) libraryBanners = await libRes.json();
+  renderLibraryGallery();
+  toast(`Uploaded ${ok} banner(s) to library`);
+}
+
+function renderLibraryGallery() {
+  const box = document.getElementById('libraryGallery');
+  if (!box) return;
+  if (!libraryBanners.length) {
+    box.innerHTML = '<small style="color:var(--muted);">No custom banners uploaded yet.</small>';
+    return;
+  }
+  box.innerHTML = '';
+  libraryBanners.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'preset-item';
+    el.style.position = 'relative';
+    el.innerHTML = `
+      <img src="${item.url}" alt="" />
+      <span>${escapeHtml(item.name)}</span>
+      <button class="sm danger" style="position:absolute;top:4px;right:4px;padding:2px 6px;min-height:0;" onclick="deleteLibraryItem('${escapeHtml(item.name)}')">×</button>
+    `;
+    box.appendChild(el);
+  });
+}
+
+async function deleteLibraryItem(name) {
+  await fetch('/api/library?name=' + encodeURIComponent(name), { method: 'DELETE' });
+  const libRes = await fetch('/api/library');
+  if (libRes.ok) libraryBanners = await libRes.json();
+  renderLibraryGallery();
+  toast('Deleted from library');
+}
+
+function renderTargetTvs() {
+  const box = document.getElementById('targetTvsList');
+  if (!box || !config) return;
+  const list = config.targetTvs || [];
+  if (!list.length) {
+    box.innerHTML = '<small style="color:var(--muted);">No other TVs added yet.</small>';
+    return;
+  }
+  box.innerHTML = list.map((tv, i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--border);flex-wrap:wrap;">
+      <div>
+        <strong style="font-size:13px;">${escapeHtml(tv.name)}</strong>
+        <div style="font-size:11px;color:var(--muted);">${escapeHtml(tv.url)}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="sm primary" onclick="pushToTv('${escapeHtml(tv.url)}', '${escapeHtml(tv.name)}')">Push Full Backup</button>
+        <button class="sm danger" onclick="removeTargetTv(${i})">×</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addTargetTv() {
+  const name = document.getElementById('newTvName').value.trim();
+  const url = document.getElementById('newTvUrl').value.trim();
+  if (!name || !url) return;
+  if (!config.targetTvs) config.targetTvs = [];
+  config.targetTvs.push({ id: 'tv_' + Date.now(), name, url });
+  document.getElementById('newTvName').value = '';
+  document.getElementById('newTvUrl').value = '';
+  renderTargetTvs();
+  toast(`Added ${name} — click Save & Apply to persist`);
+}
+
+function removeTargetTv(idx) {
+  config.targetTvs.splice(idx, 1);
+  renderTargetTvs();
+}
+
+async function pushToTv(url, name) {
+  toast(`Pushing full backup to ${name}...`);
+  const res = await fetch('/api/sync/push?targetUrl=' + encodeURIComponent(url), { method: 'POST' });
+  if (res.ok) {
+    toast(`Synced full backup to ${name}!`);
+  } else {
+    const err = await res.json().catch(() => ({}));
+    toast(err.error || `Failed to push to ${name}`, true);
+  }
 }
 
 async function importZipFile(file) {

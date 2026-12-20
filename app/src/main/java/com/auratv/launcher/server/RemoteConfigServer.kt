@@ -9,12 +9,19 @@ import com.auratv.launcher.util.DeviceInfoHelper
 import fi.iki.elonen.NanoHTTPD
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
 import java.net.URLDecoder
+import java.net.URLEncoder
+import java.util.concurrent.TimeUnit
 
 class RemoteConfigServer(
     private val context: Context,
@@ -63,6 +70,14 @@ class RemoteConfigServer(
                     val fileName = uri.removePrefix("/api/presets/").replace(Regex("[^a-zA-Z0-9._-]"), "")
                     servePresetBanner(fileName)
                 }
+                method == Method.GET && uri == "/api/library" -> serveLibraryList()
+                method == Method.POST && uri == "/api/library/upload" -> serveLibraryUpload(session)
+                method == Method.DELETE && uri == "/api/library" -> serveLibraryDelete(session)
+                method == Method.GET && uri.startsWith("/api/library/") -> {
+                    val name = URLDecoder.decode(uri.removePrefix("/api/library/"), "UTF-8")
+                    serveLibraryFile(name)
+                }
+                method == Method.POST && uri == "/api/sync/push" -> serveSyncPush(session)
                 method == Method.GET && uri == "/api/status" -> serveStatus()
                 method == Method.POST && uri == "/api/action/launch" -> serveLaunchApp(session)
                 method == Method.POST && uri == "/api/action/refresh-widgets" -> {
@@ -236,6 +251,74 @@ class RemoteConfigServer(
                 .apply { addHeader("Cache-Control", "max-age=3600") }
         }.getOrElse {
             newFixedLengthResponse(Response.Status.NOT_FOUND, "text/plain", "Preset not found")
+        }
+    }
+
+    private fun serveLibraryList(): Response {
+        val arr = buildJsonArray {
+            configRepository.listLibraryBanners().forEach { name ->
+                add(buildJsonObject {
+                    put("name", name)
+                    put("url", "/api/library/${URLEncoder.encode(name, "UTF-8")}")
+                })
+            }
+        }
+        return jsonOk(json.encodeToString(arr))
+    }
+
+    private fun serveLibraryUpload(session: IHTTPSession): Response {
+        val name = session.parameters["name"]?.firstOrNull() ?: "banner_${System.currentTimeMillis()}.png"
+        val bytes = readUploadedFileOrBody(session) ?: return badRequest("No image uploaded")
+        val saved = configRepository.saveLibraryBanner(name, bytes)
+        return jsonOk(json.encodeToString(buildJsonObject {
+            put("ok", true)
+            put("name", saved.name)
+            put("url", "/api/library/${URLEncoder.encode(saved.name, "UTF-8")}")
+        }))
+    }
+
+    private fun serveLibraryDelete(session: IHTTPSession): Response {
+        val name = session.parameters["name"]?.firstOrNull() ?: return badRequest("Missing name")
+        configRepository.deleteLibraryBanner(name)
+        return jsonOk("""{"ok":true}""")
+    }
+
+    private fun serveLibraryFile(name: String): Response {
+        val file = configRepository.getLibraryBannerFile(name)
+            ?: return newFixedLengthResponse(Response.Status.NOT_FOUND, "text/plain", "Not found")
+        val header = file.inputStream().use { ins ->
+            val buf = ByteArray(12)
+            val n = ins.read(buf)
+            if (n > 0) buf.copyOf(n) else ByteArray(0)
+        }
+        return newChunkedResponse(Response.Status.OK, guessImageMime(header), FileInputStream(file))
+            .apply { addHeader("Cache-Control", "max-age=300") }
+    }
+
+    private fun serveSyncPush(session: IHTTPSession): Response {
+        val rawUrl = session.parameters["targetUrl"]?.firstOrNull()?.trim()?.trimEnd('/')
+            ?: return badRequest("Missing targetUrl")
+        val normalized = if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) rawUrl else "http://$rawUrl"
+        val zipBytes = configRepository.exportFullBackupZip()
+        val client = OkHttpClient.Builder()
+            .connectTimeout(6, TimeUnit.SECONDS)
+            .writeTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(20, TimeUnit.SECONDS)
+            .build()
+        val req = Request.Builder()
+            .url("$normalized/api/backup/restore")
+            .post(zipBytes.toRequestBody("application/zip".toMediaType()))
+            .build()
+        return runCatching {
+            client.newCall(req).execute().use { res ->
+                if (res.isSuccessful) {
+                    jsonOk("""{"ok":true}""")
+                } else {
+                    badRequest("Target TV returned HTTP ${res.code}")
+                }
+            }
+        }.getOrElse { e ->
+            badRequest("Could not reach $normalized: ${e.message}")
         }
     }
 

@@ -519,6 +519,12 @@ fun BannerPickerDialog(
     val context = LocalContext.current
     val presets = remember(packageName, appLabel) {
         val hay = "$packageName $appLabel".lowercase()
+        val libraryDir = java.io.File(context.filesDir, "banner_library")
+        val libItems = libraryDir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }?.map { f ->
+            val enc = java.net.URLEncoder.encode(f.name, "UTF-8")
+            Triple(f.nameWithoutExtension, "/api/library/$enc", true)
+        } ?: emptyList()
+
         val parsed = runCatching {
             val raw = context.assets.open("banners/manifest.json").bufferedReader().use { it.readText() }
             val arr = org.json.JSONArray(raw)
@@ -529,7 +535,7 @@ fun BannerPickerDialog(
                 Triple(obj.optString("name"), obj.optString("url"), kwList.any { hay.contains(it.lowercase()) })
             }.sortedByDescending { it.third }
         }.getOrDefault(emptyList())
-        parsed
+        libItems + parsed
     }
 
     Dialog(onDismissRequest = onDismiss) {
@@ -568,7 +574,12 @@ fun BannerPickerDialog(
                 items(presets, key = { it.second }) { (name, url, matched) ->
                     val src = remember { MutableInteractionSource() }
                     val focused by src.collectIsFocusedAsState()
-                    val assetModel = "file:///android_asset/banners/${url.removePrefix("/api/presets/")}"
+                    val assetModel: Any = if (url.startsWith("/api/library/")) {
+                        val name = java.net.URLDecoder.decode(url.removePrefix("/api/library/"), "UTF-8")
+                        java.io.File(java.io.File(context.filesDir, "banner_library"), name)
+                    } else {
+                        "file:///android_asset/banners/${url.removePrefix("/api/presets/")}"
+                    }
                     Column(
                         modifier = Modifier
                             .clip(RoundedCornerShape(12.dp))

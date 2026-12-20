@@ -1,5 +1,23 @@
 [
   {
+    "id": "iptv_sleek",
+    "name": "IPTV Sleek",
+    "url": "/api/presets/iptv_sleek.svg",
+    "keywords": ["iptv", "tivimate", "smarters", "ott", "tv"]
+  },
+  {
+    "id": "youtube_next",
+    "name": "YouTube Next",
+    "url": "/api/presets/youtube_next.svg",
+    "keywords": ["youtube", "smarttube", "next", "yt"]
+  },
+  {
+    "id": "morphe_youtube",
+    "name": "Morphe YouTube",
+    "url": "/api/presets/morphe_youtube.svg",
+    "keywords": ["morphe", "youtube", "revanced", "yt"]
+  },
+  {
     "id": "iptv_neon",
     "name": "IPTV Neon",
     "url": "/api/presets/iptv_neon.svg",
