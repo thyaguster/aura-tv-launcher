@@ -62,6 +62,7 @@ enum class WallpaperMode {
     DEEP_OCEAN,
     SOLAR_ECLIPSE,
     SYNTHWAVE_DUSK,
+    PORTUGAL_LOWPOLY,
     CUSTOM_URL,
     CUSTOM_UPLOAD
 }

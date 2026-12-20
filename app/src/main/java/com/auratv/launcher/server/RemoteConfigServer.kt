@@ -65,6 +65,10 @@ class RemoteConfigServer(
                 method == Method.DELETE && uri == "/api/upload/banner" -> serveDeleteBanner(session)
                 method == Method.POST && uri == "/api/upload/wallpaper" -> serveUploadWallpaper(session)
                 method == Method.GET && uri == "/api/wallpaper" -> serveWallpaper()
+                method == Method.GET && uri.startsWith("/api/wallpapers/") -> {
+                    val fileName = uri.removePrefix("/api/wallpapers/").replace(Regex("[^a-zA-Z0-9._-]"), "")
+                    serveBundledWallpaper(fileName)
+                }
                 method == Method.GET && uri == "/api/presets" -> servePresetsManifest()
                 method == Method.GET && uri.startsWith("/api/presets/") && uri.endsWith(".svg") -> {
                     val fileName = uri.removePrefix("/api/presets/").replace(Regex("[^a-zA-Z0-9._-]"), "")
@@ -238,6 +242,17 @@ class RemoteConfigServer(
             guessImageMime(headerBytes),
             FileInputStream(file)
         ).apply { addHeader("Cache-Control", "no-store") }
+    }
+
+    private fun serveBundledWallpaper(fileName: String): Response {
+        return runCatching {
+            val ins = context.assets.open("wallpapers/$fileName")
+            val mime = if (fileName.endsWith(".png", true)) "image/png" else "image/jpeg"
+            newChunkedResponse(Response.Status.OK, mime, ins)
+                .apply { addHeader("Cache-Control", "max-age=3600") }
+        }.getOrElse {
+            newFixedLengthResponse(Response.Status.NOT_FOUND, "text/plain", "Wallpaper not found")
+        }
     }
 
     private fun servePresetsManifest(): Response {

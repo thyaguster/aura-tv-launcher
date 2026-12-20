@@ -62,6 +62,12 @@ fun WallpaperBackground(
             WallpaperMode.DEEP_OCEAN -> DeepOceanCanvas()
             WallpaperMode.SOLAR_ECLIPSE -> SolarEclipseCanvas()
             WallpaperMode.SYNTHWAVE_DUSK -> SynthwaveDuskCanvas()
+            WallpaperMode.PORTUGAL_LOWPOLY -> AsyncImage(
+                model = "file:///android_asset/wallpapers/portugal_lowpoly.jpg",
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
             WallpaperMode.DARK_AURORA -> DarkAuroraCanvas(accentColor)
         }
 
