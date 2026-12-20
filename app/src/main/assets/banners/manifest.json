@@ -1,5 +1,21 @@
 [
   {
+    "id": "badge_fastnews",
+    "name": "Fast News",
+    "style": "badge",
+    "accent": "#EF4444",
+    "url": "/api/presets/badge_fastnews.svg",
+    "keywords": ["fastnews", "fast news", "news", "exrcore"]
+  },
+  {
+    "id": "min_fastnews",
+    "name": "Fast News",
+    "style": "minimal",
+    "accent": "#EF4444",
+    "url": "/api/presets/min_fastnews.svg",
+    "keywords": ["fastnews", "fast news", "news", "exrcore"]
+  },
+  {
     "id": "badge_iptv",
     "name": "IPTV Live",
     "style": "badge",
