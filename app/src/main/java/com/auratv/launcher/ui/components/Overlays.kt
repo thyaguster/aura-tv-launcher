@@ -362,6 +362,7 @@ fun TileContextDialog(
     onMoveLeft: () -> Unit,
     onMoveRight: () -> Unit,
     onMoveToRow: (String) -> Unit,
+    onChangeBanner: () -> Unit,
     onRemove: () -> Unit,
     onHide: () -> Unit
 ) {
@@ -422,6 +423,7 @@ fun TileContextDialog(
                     onDismiss()
                 }
             }
+            SimpleModalItem("Change / Reset Banner", accentColor) { onChangeBanner(); onDismiss() }
             SimpleModalItem("Remove from Row", Color(0xFFF87171)) { onRemove(); onDismiss() }
             SimpleModalItem("Hide from Home", Color(0xFFF59E0B)) { onHide(); onDismiss() }
             SimpleModalItem("App Info", accentColor) {
@@ -499,6 +501,110 @@ fun AllAppsContextDialog(
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     }
                     context.startActivity(intent)
+                }
+            }
+            SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f), onDismiss)
+        }
+    }
+}
+
+@Composable
+fun BannerPickerDialog(
+    appLabel: String,
+    packageName: String,
+    accentColor: Color,
+    onSelectBannerUrl: (String?) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val presets = remember(packageName, appLabel) {
+        val hay = "$packageName $appLabel".lowercase()
+        val parsed = runCatching {
+            val raw = context.assets.open("banners/manifest.json").bufferedReader().use { it.readText() }
+            val arr = org.json.JSONArray(raw)
+            (0 until arr.length()).map { i ->
+                val obj = arr.getJSONObject(i)
+                val kws = obj.optJSONArray("keywords")
+                val kwList = if (kws != null) (0 until kws.length()).map { kws.optString(it) } else emptyList()
+                Triple(obj.optString("name"), obj.optString("url"), kwList.any { hay.contains(it.lowercase()) })
+            }.sortedByDescending { it.third }
+        }.getOrDefault(emptyList())
+        parsed
+    }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(560.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .background(Color(0xFF0C1220).copy(alpha = 0.98f))
+                .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(22.dp))
+                .padding(22.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text("Choose Banner — $appLabel", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(modifier = Modifier.weight(1f)) {
+                    SimpleModalItem("Stock TV Banner (Default)", accentColor) {
+                        onSelectBannerUrl(null)
+                        onDismiss()
+                    }
+                }
+                Box(modifier = Modifier.weight(1f)) {
+                    SimpleModalItem("Stock App Icon", accentColor) {
+                        onSelectBannerUrl("stock:icon")
+                        onDismiss()
+                    }
+                }
+            }
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(230.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                items(presets, key = { it.second }) { (name, url, matched) ->
+                    val src = remember { MutableInteractionSource() }
+                    val focused by src.collectIsFocusedAsState()
+                    val assetModel = "file:///android_asset/banners/${url.removePrefix("/api/presets/")}"
+                    Column(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color.White.copy(alpha = 0.05f))
+                            .border(
+                                width = if (focused) 2.5.dp else 1.dp,
+                                color = when {
+                                    focused -> accentColor
+                                    matched -> Color(0xFF34D399).copy(alpha = 0.65f)
+                                    else -> Color.White.copy(alpha = 0.12f)
+                                },
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            .clickable(interactionSource = src, indication = null) {
+                                onSelectBannerUrl(url)
+                                onDismiss()
+                            }
+                            .padding(6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        coil.compose.AsyncImage(
+                            model = assetModel,
+                            contentDescription = name,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(64.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                        )
+                        Text(
+                            text = if (matched) "$name ★" else name,
+                            color = Color.White.copy(alpha = 0.85f),
+                            fontSize = 11.sp,
+                            maxLines = 1
+                        )
+                    }
                 }
             }
             SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f), onDismiss)

@@ -153,6 +153,7 @@ fun HomeScreen(
     var showWeatherDetail by remember { mutableStateOf(false) }
     var showFixturesDetail by remember { mutableStateOf(false) }
     var contextTarget by remember { mutableStateOf<ContextMenuTarget?>(null) }
+    var bannerPickerTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     var allAppsContextTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
 
     // All Apps slide-up drawer state (kept separate from the fixed Home screen so nothing ever shifts or scrolls!)
@@ -226,6 +227,7 @@ fun HomeScreen(
             showWeatherDetail = false
             showFixturesDetail = false
             contextTarget = null
+            bannerPickerTarget = null
             allAppsContextTarget = null
             topControlsUnlocked = false
             delay(80L)
@@ -758,6 +760,9 @@ fun HomeScreen(
                     onMoveToRow = { newRowId ->
                         app.configRepository.moveTileToRow(target.tile.packageName, newRowId)
                     },
+                    onChangeBanner = {
+                        bannerPickerTarget = target.tile.packageName to target.label
+                    },
                     onRemove = {
                         app.configRepository.removeTileFromRow(target.rowId, target.tile.packageName)
                     },
@@ -781,6 +786,18 @@ fun HomeScreen(
                     onAddToRow = { rowId ->
                         app.configRepository.moveTileToRow(pkg, rowId)
                     }
+                )
+            }
+
+            bannerPickerTarget?.let { (pkg, label) ->
+                com.auratv.launcher.ui.components.BannerPickerDialog(
+                    appLabel = label,
+                    packageName = pkg,
+                    accentColor = accentColor,
+                    onSelectBannerUrl = { url ->
+                        app.configRepository.setTileBannerUrl(pkg, url)
+                    },
+                    onDismiss = { bannerPickerTarget = null }
                 )
             }
         }

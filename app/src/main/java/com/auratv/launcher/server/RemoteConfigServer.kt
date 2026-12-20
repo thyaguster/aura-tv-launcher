@@ -51,7 +51,8 @@ class RemoteConfigServer(
                 method == Method.GET && uri.startsWith("/api/apps/") && uri.endsWith("/image") -> {
                     val rawPkg = uri.removePrefix("/api/apps/").removeSuffix("/image")
                     val pkg = URLDecoder.decode(rawPkg, "UTF-8")
-                    serveAppImage(pkg)
+                    val mode = session.parameters["mode"]?.firstOrNull() ?: "auto"
+                    serveAppImage(pkg, mode)
                 }
                 method == Method.POST && uri == "/api/upload/banner" -> serveUploadBanner(session)
                 method == Method.DELETE && uri == "/api/upload/banner" -> serveDeleteBanner(session)
@@ -159,16 +160,18 @@ class RemoteConfigServer(
         return jsonOk(json.encodeToString(apps))
     }
 
-    private fun serveAppImage(packageName: String): Response {
-        val custom = configRepository.getCustomBannerFile(packageName)
-        if (custom != null && custom.exists()) {
-            return newChunkedResponse(
-                Response.Status.OK,
-                guessImageMime(custom.readBytes().take(12).toByteArray()),
-                FileInputStream(custom)
-            ).apply { addHeader("Cache-Control", "no-store") }
+    private fun serveAppImage(packageName: String, mode: String = "auto"): Response {
+        if (mode == "auto") {
+            val custom = configRepository.getCustomBannerFile(packageName)
+            if (custom != null && custom.exists()) {
+                return newChunkedResponse(
+                    Response.Status.OK,
+                    guessImageMime(custom.readBytes().take(12).toByteArray()),
+                    FileInputStream(custom)
+                ).apply { addHeader("Cache-Control", "no-store") }
+            }
         }
-        val bytes = appDiscovery.loadAppVisualPngBytes(packageName)
+        val bytes = appDiscovery.loadAppVisualPngBytes(packageName, mode)
             ?: return newFixedLengthResponse(Response.Status.NOT_FOUND, "text/plain", "No image")
         return newFixedLengthResponse(
             Response.Status.OK,

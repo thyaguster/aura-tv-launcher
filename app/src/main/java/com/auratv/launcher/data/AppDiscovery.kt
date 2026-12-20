@@ -32,21 +32,63 @@ class AppDiscovery(private val context: Context) {
     // In-memory LRU cache of decoded app banners/icons so Home, Menu, and All Apps scroll at a locked 60fps
     private val visualCache = LruCache<String, Pair<ImageBitmap, Boolean>>(96)
 
-    fun getCachedVisual(packageName: String): Pair<ImageBitmap, Boolean>? = visualCache.get(packageName)
-
-    suspend fun loadCachedVisual(packageName: String): Pair<ImageBitmap, Boolean>? {
-        visualCache.get(packageName)?.let { return it }
+    suspend fun loadCachedVisual(packageName: String, mode: String = "auto"): Pair<ImageBitmap, Boolean>? {
+        val cacheKey = "$packageName:$mode"
+        visualCache.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
-            val raw = loadAppVisual(packageName) ?: return@withContext null
+            val raw = when (mode) {
+                "icon" -> loadAppIconOnly(packageName)
+                "banner" -> loadAppBannerOnly(packageName) ?: loadAppVisual(packageName)
+                else -> loadAppVisual(packageName)
+            } ?: return@withContext null
             val (drawable, isBanner) = raw
             val w = if (isBanner) 360 else 160
             val h = if (isBanner) 202 else 160
             runCatching {
                 val img = drawable.toBitmap(w, h).asImageBitmap()
                 val entry = img to isBanner
-                visualCache.put(packageName, entry)
+                visualCache.put(cacheKey, entry)
                 entry
             }.getOrNull()
+        }
+    }
+
+    fun getCachedVisual(packageName: String, mode: String = "auto"): Pair<ImageBitmap, Boolean>? =
+        visualCache.get("$packageName:$mode")
+
+    fun loadAppIconOnly(packageName: String): Pair<Drawable, Boolean>? {
+        return runCatching { pm.getApplicationIcon(packageName) to false }.getOrNull()
+    }
+
+    fun loadAppBannerOnly(packageName: String): Pair<Drawable, Boolean>? {
+        return runCatching {
+            val leanback = pm.getLeanbackLaunchIntentForPackage(packageName)
+            if (leanback != null) {
+                val ri = resolveActivityCompat(leanback)
+                if (ri != null) {
+                    val banner = ri.activityInfo.loadBanner(pm)
+                        ?: pm.getApplicationBanner(packageName)
+                    if (banner != null) return banner to true
+                }
+            }
+            pm.getApplicationBanner(packageName)?.let { it to true }
+        }.getOrNull()
+    }
+
+    fun loadAppVisualPngBytes(packageName: String, mode: String = "auto"): ByteArray? {
+        val visual = when (mode) {
+            "icon" -> loadAppIconOnly(packageName)
+            "banner" -> loadAppBannerOnly(packageName) ?: loadAppVisual(packageName)
+            else -> loadAppVisual(packageName)
+        } ?: return null
+        val drawable = visual.first
+        val isBanner = visual.second
+        val targetW = if (isBanner) 320 else 192
+        val targetH = if (isBanner) 180 else 192
+        val bitmap = drawableToBitmap(drawable, targetW, targetH)
+        return ByteArrayOutputStream().use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 92, out)
+            out.toByteArray()
         }
     }
 
@@ -110,19 +152,6 @@ class AppDiscovery(private val context: Context) {
             appIcon to false
         } catch (_: Exception) {
             null
-        }
-    }
-
-    fun loadAppVisualPngBytes(packageName: String): ByteArray? {
-        val visual = loadAppVisual(packageName) ?: return null
-        val drawable = visual.first
-        val isBanner = visual.second
-        val targetW = if (isBanner) 320 else 192
-        val targetH = if (isBanner) 180 else 192
-        val bitmap = drawableToBitmap(drawable, targetW, targetH)
-        return ByteArrayOutputStream().use { out ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 92, out)
-            out.toByteArray()
         }
     }
 

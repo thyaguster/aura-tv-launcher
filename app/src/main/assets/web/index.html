@@ -1447,6 +1447,12 @@ function startBoardDrag(e, key, el, isResize) {
 }
 
 function tileImgSrc(tile) {
+  if (tile.customBannerUrl === 'stock:icon') {
+    return `/api/apps/${encodeURIComponent(tile.packageName)}/image?mode=icon&v=${imgBust}`;
+  }
+  if (tile.customBannerUrl === 'stock:banner') {
+    return `/api/apps/${encodeURIComponent(tile.packageName)}/image?mode=banner&v=${imgBust}`;
+  }
   if (tile.customBannerUrl) return tile.customBannerUrl;
   return `/api/apps/${encodeURIComponent(tile.packageName)}/image?v=${imgBust}`;
 }
@@ -2084,6 +2090,34 @@ function renderDialogPresets(tile, appLabel) {
   const box = document.getElementById('dlgPresets');
   if (!box) return;
   box.innerHTML = '';
+
+  const curUrl = document.getElementById('dlgUrl').value.trim();
+  const stockCards = [
+    {
+      name: 'Stock Banner',
+      value: '',
+      img: `/api/apps/${encodeURIComponent(tile.packageName)}/image?mode=banner&v=${imgBust}`,
+      selected: curUrl === '' || curUrl === 'stock:banner'
+    },
+    {
+      name: 'Stock App Icon',
+      value: 'stock:icon',
+      img: `/api/apps/${encodeURIComponent(tile.packageName)}/image?mode=icon&v=${imgBust}`,
+      selected: curUrl === 'stock:icon'
+    }
+  ];
+  stockCards.forEach(sc => {
+    const el = document.createElement('div');
+    el.className = 'preset-item' + (sc.selected ? ' active' : '');
+    el.innerHTML = `<img src="${sc.img}" style="object-fit:${sc.value==='stock:icon'?'contain':'cover'};background:#0b1120;" alt="" /><span>${sc.name}</span>`;
+    el.onclick = () => {
+      document.getElementById('dlgUrl').value = sc.value;
+      document.getElementById('dlgFile').value = '';
+      renderDialogPresets(tile, appLabel);
+    };
+    box.appendChild(el);
+  });
+
   const hay = (tile.packageName + ' ' + appLabel).toLowerCase();
   const scored = presetBanners.map(p => ({
     ...p,
@@ -2092,7 +2126,7 @@ function renderDialogPresets(tile, appLabel) {
 
   scored.forEach(p => {
     const el = document.createElement('div');
-    const isSel = document.getElementById('dlgUrl').value.trim() === p.url;
+    const isSel = curUrl === p.url;
     el.className = 'preset-item' + (isSel ? ' active' : '') + (p.matched ? ' match' : '');
     el.innerHTML = `<img src="${p.url}" alt="" /><span>${escapeHtml(p.name)}${p.matched ? ' ★' : ''}</span>`;
     el.onclick = () => {

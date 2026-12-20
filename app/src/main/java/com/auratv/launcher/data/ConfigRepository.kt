@@ -191,6 +191,19 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
         updateTile(packageName) { it.copy(hidden = hidden) }
     }
 
+    fun setTileBannerUrl(packageName: String, bannerUrl: String?) {
+        if (bannerUrl == null) {
+            getCustomBannerFile(packageName)?.delete()
+        }
+        _imageVersion.value = System.currentTimeMillis()
+        updateTile(packageName) {
+            it.copy(
+                hasUploadedBanner = if (bannerUrl == null) false else it.hasUploadedBanner,
+                customBannerUrl = bannerUrl
+            )
+        }
+    }
+
     fun removeTileFromRow(rowId: String, packageName: String) {
         updateConfig { cfg ->
             cfg.copy(

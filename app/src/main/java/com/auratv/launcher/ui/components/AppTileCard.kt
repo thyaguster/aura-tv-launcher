@@ -148,14 +148,21 @@ fun AppTileCard(
     val shape = RoundedCornerShape(cornerRadiusDp.dp)
     val cardBg = parseColorHex(tile.backgroundColorHex, Color(0xFF111827))
 
-    val hasCustomImage = customBannerFile != null || !tile.customBannerUrl.isNullOrBlank()
+    val isStockMode = tile.customBannerUrl == "stock:icon" || tile.customBannerUrl == "stock:banner"
+    val stockMode = when (tile.customBannerUrl) {
+        "stock:icon" -> "icon"
+        "stock:banner" -> "banner"
+        else -> "auto"
+    }
+    val hasCustomImage = customBannerFile != null || (!tile.customBannerUrl.isNullOrBlank() && !isStockMode)
     val cachedBitmapEntry by produceState(
-        initialValue = if (hasCustomImage) null else appDiscovery.getCachedVisual(tile.packageName),
+        initialValue = if (hasCustomImage) null else appDiscovery.getCachedVisual(tile.packageName, stockMode),
         key1 = tile.packageName,
-        key2 = hasCustomImage
+        key2 = hasCustomImage,
+        key3 = stockMode
     ) {
-        if (!hasCustomImage && value == null) {
-            value = appDiscovery.loadCachedVisual(tile.packageName)
+        if (!hasCustomImage) {
+            value = appDiscovery.loadCachedVisual(tile.packageName, stockMode)
         }
     }
     val contentScale = if (tile.fitMode == BannerFitMode.CONTAIN) ContentScale.Fit else ContentScale.Crop
@@ -252,7 +259,7 @@ fun AppTileCard(
                         modifier = Modifier.fillMaxSize()
                     )
                 }
-                !tile.customBannerUrl.isNullOrBlank() -> {
+                !tile.customBannerUrl.isNullOrBlank() && !isStockMode -> {
                     val resolvedModel = if (tile.customBannerUrl.startsWith("/api/presets/")) {
                         "file:///android_asset/banners/${tile.customBannerUrl.removePrefix("/api/presets/")}"
                     } else {
