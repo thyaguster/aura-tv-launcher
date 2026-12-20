@@ -56,6 +56,12 @@ enum class WallpaperMode {
     SUNSET_EMBER,
     CYBER_GRID,
     PURE_OLED,
+    ARCTIC_MIST,
+    ROYAL_VELVET,
+    CARBON_WAVE,
+    DEEP_OCEAN,
+    SOLAR_ECLIPSE,
+    SYNTHWAVE_DUSK,
     CUSTOM_URL,
     CUSTOM_UPLOAD
 }

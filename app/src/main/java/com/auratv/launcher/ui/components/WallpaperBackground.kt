@@ -56,6 +56,12 @@ fun WallpaperBackground(
             WallpaperMode.SUNSET_EMBER -> SunsetEmberCanvas()
             WallpaperMode.CYBER_GRID -> CyberGridCanvas(accentColor)
             WallpaperMode.PURE_OLED -> Box(modifier = Modifier.fillMaxSize().background(Color.Black))
+            WallpaperMode.ARCTIC_MIST -> ArcticMistCanvas()
+            WallpaperMode.ROYAL_VELVET -> RoyalVelvetCanvas()
+            WallpaperMode.CARBON_WAVE -> CarbonWaveCanvas(accentColor)
+            WallpaperMode.DEEP_OCEAN -> DeepOceanCanvas()
+            WallpaperMode.SOLAR_ECLIPSE -> SolarEclipseCanvas()
+            WallpaperMode.SYNTHWAVE_DUSK -> SynthwaveDuskCanvas()
             WallpaperMode.DARK_AURORA -> DarkAuroraCanvas(accentColor)
         }
 
@@ -312,6 +318,197 @@ private fun CyberGridCanvas(accentColor: Color) {
             ),
             radius = size.width * 0.45f,
             center = Offset(size.width * 0.5f, size.height * 0.58f)
+        )
+    }
+}
+
+@Composable
+private fun ArcticMistCanvas() {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(
+            brush = Brush.verticalGradient(
+                colors = listOf(Color(0xFF0A141E), Color(0xFF10202E), Color(0xFF060C12))
+            )
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFF7DD3FC).copy(alpha = 0.24f), Color.Transparent),
+                center = Offset(size.width * 0.32f, size.height * 0.28f),
+                radius = size.width * 0.48f
+            ),
+            radius = size.width * 0.48f,
+            center = Offset(size.width * 0.32f, size.height * 0.28f)
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFF38BDF8).copy(alpha = 0.16f), Color.Transparent),
+                center = Offset(size.width * 0.78f, size.height * 0.70f),
+                radius = size.width * 0.42f
+            ),
+            radius = size.width * 0.42f,
+            center = Offset(size.width * 0.78f, size.height * 0.70f)
+        )
+    }
+}
+
+@Composable
+private fun RoyalVelvetCanvas() {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(
+            brush = Brush.linearGradient(
+                colors = listOf(Color(0xFF12071E), Color(0xFF1C0C2E), Color(0xFF08040E))
+            )
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFFC084FC).copy(alpha = 0.24f), Color.Transparent),
+                center = Offset(size.width * 0.65f, size.height * 0.32f),
+                radius = size.width * 0.45f
+            ),
+            radius = size.width * 0.45f,
+            center = Offset(size.width * 0.65f, size.height * 0.32f)
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFF6366F1).copy(alpha = 0.18f), Color.Transparent),
+                center = Offset(size.width * 0.20f, size.height * 0.75f),
+                radius = size.width * 0.40f
+            ),
+            radius = size.width * 0.40f,
+            center = Offset(size.width * 0.20f, size.height * 0.75f)
+        )
+    }
+}
+
+@Composable
+private fun CarbonWaveCanvas(accentColor: Color) {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(
+            brush = Brush.linearGradient(
+                colors = listOf(Color(0xFF0A0C10), Color(0xFF161A22), Color(0xFF090B0E)),
+                start = Offset(0f, 0f),
+                end = Offset(size.width, size.height)
+            )
+        )
+        val step = 28f
+        var x = -size.height
+        while (x < size.width) {
+            drawLine(
+                color = Color.White.copy(alpha = 0.025f),
+                start = Offset(x, 0f),
+                end = Offset(x + size.height, size.height),
+                strokeWidth = 2f
+            )
+            x += step
+        }
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(accentColor.copy(alpha = 0.16f), Color.Transparent),
+                center = Offset(size.width * 0.5f, size.height * 0.64f),
+                radius = size.width * 0.48f
+            ),
+            radius = size.width * 0.48f,
+            center = Offset(size.width * 0.5f, size.height * 0.64f)
+        )
+    }
+}
+
+@Composable
+private fun DeepOceanCanvas() {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(
+            brush = Brush.verticalGradient(
+                colors = listOf(Color(0xFF040F1C), Color(0xFF071B2E), Color(0xFF030811))
+            )
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFF0EA5E9).copy(alpha = 0.24f), Color.Transparent),
+                center = Offset(size.width * 0.24f, size.height * 0.55f),
+                radius = size.width * 0.46f
+            ),
+            radius = size.width * 0.46f,
+            center = Offset(size.width * 0.24f, size.height * 0.55f)
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFF14B8A6).copy(alpha = 0.22f), Color.Transparent),
+                center = Offset(size.width * 0.78f, size.height * 0.30f),
+                radius = size.width * 0.40f
+            ),
+            radius = size.width * 0.40f,
+            center = Offset(size.width * 0.78f, size.height * 0.30f)
+        )
+    }
+}
+
+@Composable
+private fun SolarEclipseCanvas() {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(
+            brush = Brush.verticalGradient(
+                colors = listOf(Color(0xFF060507), Color(0xFF100A08), Color(0xFF050406))
+            )
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(
+                    Color(0xFFF59E0B).copy(alpha = 0.34f),
+                    Color(0xFFEA580C).copy(alpha = 0.16f),
+                    Color.Transparent
+                ),
+                center = Offset(size.width * 0.50f, size.height * 0.42f),
+                radius = size.width * 0.38f
+            ),
+            radius = size.width * 0.38f,
+            center = Offset(size.width * 0.50f, size.height * 0.42f)
+        )
+        drawCircle(
+            color = Color(0xFF070608),
+            radius = size.width * 0.14f,
+            center = Offset(size.width * 0.50f, size.height * 0.42f)
+        )
+    }
+}
+
+@Composable
+private fun SynthwaveDuskCanvas() {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(
+            brush = Brush.verticalGradient(
+                colors = listOf(Color(0xFF0B061A), Color(0xFF1A0B2E), Color(0xFF070814))
+            )
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFFEC4899).copy(alpha = 0.28f), Color.Transparent),
+                center = Offset(size.width * 0.28f, size.height * 0.62f),
+                radius = size.width * 0.45f
+            ),
+            radius = size.width * 0.45f,
+            center = Offset(size.width * 0.28f, size.height * 0.62f)
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFF22D3EE).copy(alpha = 0.24f), Color.Transparent),
+                center = Offset(size.width * 0.74f, size.height * 0.34f),
+                radius = size.width * 0.42f
+            ),
+            radius = size.width * 0.42f,
+            center = Offset(size.width * 0.74f, size.height * 0.34f)
+        )
+        drawLine(
+            brush = Brush.horizontalGradient(
+                colors = listOf(
+                    Color.Transparent,
+                    Color(0xFFEC4899).copy(alpha = 0.6f),
+                    Color(0xFF22D3EE).copy(alpha = 0.6f),
+                    Color.Transparent
+                )
+            ),
+            start = Offset(0f, size.height * 0.64f),
+            end = Offset(size.width, size.height * 0.64f),
+            strokeWidth = 3f
         )
     }
 }
