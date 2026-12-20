@@ -271,9 +271,34 @@ fun AppTileCard(
                     )
                 }
                 !tile.customBannerUrl.isNullOrBlank() && !isStockMode -> {
-                    val resolvedModel = when {
-                        tile.customBannerUrl.startsWith("/api/presets/") ->
-                            "file:///android_asset/banners/${tile.customBannerUrl.removePrefix("/api/presets/")}"
+                    val resolvedModel: Any = when {
+                        tile.customBannerUrl.startsWith("/api/presets/") -> {
+                            val raw = tile.customBannerUrl.removePrefix("/api/presets/")
+                            val qIdx = raw.indexOf('?')
+                            if (qIdx == -1) {
+                                "file:///android_asset/banners/$raw"
+                            } else {
+                                val fileName = raw.substring(0, qIdx)
+                                val query = raw.substring(qIdx + 1)
+                                val tintParam = query.split('&')
+                                    .firstOrNull { it.startsWith("tint=") }
+                                    ?.removePrefix("tint=")
+                                    ?.let { java.net.URLDecoder.decode(it, "UTF-8") }
+                                remember(fileName, tintParam) {
+                                    runCatching {
+                                        var svg = localCtx.assets.open("banners/$fileName").bufferedReader().use { it.readText() }
+                                        if (!tintParam.isNullOrBlank() && Regex("^#[0-9a-fA-F]{6}$").matches(tintParam)) {
+                                            val glowRegex = Regex("""id="glow"[\s\S]*?stop-color="(#[0-9a-fA-F]{6})"""")
+                                            val origAccent = glowRegex.find(svg)?.groupValues?.getOrNull(1)
+                                            if (origAccent != null) {
+                                                svg = svg.replace(origAccent, tintParam, ignoreCase = true)
+                                            }
+                                        }
+                                        svg.toByteArray(Charsets.UTF_8)
+                                    }.getOrElse { "file:///android_asset/banners/$fileName" }
+                                }
+                            }
+                        }
                         tile.customBannerUrl.startsWith("/api/library/") -> {
                             val name = java.net.URLDecoder.decode(tile.customBannerUrl.removePrefix("/api/library/"), "UTF-8")
                             java.io.File(java.io.File(localCtx.filesDir, "banner_library"), name)

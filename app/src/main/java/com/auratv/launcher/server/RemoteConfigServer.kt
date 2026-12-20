@@ -68,7 +68,8 @@ class RemoteConfigServer(
                 method == Method.GET && uri == "/api/presets" -> servePresetsManifest()
                 method == Method.GET && uri.startsWith("/api/presets/") && uri.endsWith(".svg") -> {
                     val fileName = uri.removePrefix("/api/presets/").replace(Regex("[^a-zA-Z0-9._-]"), "")
-                    servePresetBanner(fileName)
+                    val tint = session.parameters["tint"]?.firstOrNull()
+                    servePresetBanner(fileName, tint)
                 }
                 method == Method.GET && uri == "/api/library" -> serveLibraryList()
                 method == Method.POST && uri == "/api/library/upload" -> serveLibraryUpload(session)
@@ -244,9 +245,16 @@ class RemoteConfigServer(
         return jsonOk(text)
     }
 
-    private fun servePresetBanner(fileName: String): Response {
+    private fun servePresetBanner(fileName: String, tintHex: String? = null): Response {
         return runCatching {
-            val svg = context.assets.open("banners/$fileName").bufferedReader().use { it.readText() }
+            var svg = context.assets.open("banners/$fileName").bufferedReader().use { it.readText() }
+            if (!tintHex.isNullOrBlank() && Regex("^#[0-9a-fA-F]{6}$").matches(tintHex)) {
+                val glowRegex = Regex("""id="glow"[\s\S]*?stop-color="(#[0-9a-fA-F]{6})"""")
+                val origAccent = glowRegex.find(svg)?.groupValues?.getOrNull(1)
+                if (origAccent != null) {
+                    svg = svg.replace(origAccent, tintHex, ignoreCase = true)
+                }
+            }
             newFixedLengthResponse(Response.Status.OK, "image/svg+xml; charset=utf-8", svg)
                 .apply { addHeader("Cache-Control", "max-age=3600") }
         }.getOrElse {

@@ -1,38 +1,10 @@
 [
   {
-    "id": "smarttube_next",
-    "name": "SmartTube Next",
-    "url": "/api/presets/smarttube_next.svg",
-    "keywords": ["smarttube", "youtube", "next", "yt"]
-  },
-  {
-    "id": "iptv_next",
+    "id": "badge_iptv",
     "name": "IPTV Live",
-    "url": "/api/presets/iptv_next.svg",
-    "keywords": ["iptv", "tivimate", "smarters", "ott", "tv"]
-  },
-  {
-    "id": "iptv_sleek",
-    "name": "IPTV Sleek",
-    "url": "/api/presets/iptv_sleek.svg",
-    "keywords": ["iptv", "tivimate", "smarters", "ott", "tv"]
-  },
-  {
-    "id": "youtube_next",
-    "name": "YouTube Next",
-    "url": "/api/presets/youtube_next.svg",
-    "keywords": ["youtube", "smarttube", "next", "yt"]
-  },
-  {
-    "id": "morphe_youtube",
-    "name": "Morphe YouTube",
-    "url": "/api/presets/morphe_youtube.svg",
-    "keywords": ["morphe", "youtube", "revanced", "yt"]
-  },
-  {
-    "id": "iptv_neon",
-    "name": "IPTV Neon",
-    "url": "/api/presets/iptv_neon.svg",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_iptv.svg",
     "keywords": [
       "iptv",
       "tivimate",
@@ -42,147 +14,384 @@
     ]
   },
   {
-    "id": "tivimate_dark",
-    "name": "TiviMate Dark",
-    "url": "/api/presets/tivimate_dark.svg",
+    "id": "min_iptv",
+    "name": "IPTV Live",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_iptv.svg",
     "keywords": [
+      "iptv",
       "tivimate",
-      "iptv"
+      "smarters",
+      "ott",
+      "tv"
     ]
   },
   {
-    "id": "smarttube_dark",
-    "name": "SmartTube Dark",
-    "url": "/api/presets/smarttube_dark.svg",
+    "id": "badge_smarttube",
+    "name": "SmartTube Next",
+    "style": "badge",
+    "accent": "#EF4444",
+    "url": "/api/presets/badge_smarttube.svg",
     "keywords": [
       "smarttube",
       "youtube",
+      "next",
       "yt"
     ]
   },
   {
-    "id": "youtube_dark",
-    "name": "YouTube Dark",
-    "url": "/api/presets/youtube_dark.svg",
+    "id": "min_smarttube",
+    "name": "SmartTube Next",
+    "style": "minimal",
+    "accent": "#EF4444",
+    "url": "/api/presets/min_smarttube.svg",
     "keywords": [
-      "youtube",
       "smarttube",
+      "youtube",
+      "next",
       "yt"
     ]
   },
   {
-    "id": "stremio_dark",
+    "id": "badge_youtube_next",
+    "name": "YouTube Next",
+    "style": "badge",
+    "accent": "#FF2A2A",
+    "url": "/api/presets/badge_youtube_next.svg",
+    "keywords": [
+      "youtube",
+      "smarttube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "min_youtube_next",
+    "name": "YouTube Next",
+    "style": "minimal",
+    "accent": "#FF2A2A",
+    "url": "/api/presets/min_youtube_next.svg",
+    "keywords": [
+      "youtube",
+      "smarttube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "badge_morphe",
+    "name": "Morphe YouTube",
+    "style": "badge",
+    "accent": "#A855F7",
+    "url": "/api/presets/badge_morphe.svg",
+    "keywords": [
+      "morphe",
+      "youtube",
+      "revanced",
+      "yt"
+    ]
+  },
+  {
+    "id": "min_morphe",
+    "name": "Morphe YouTube",
+    "style": "minimal",
+    "accent": "#A855F7",
+    "url": "/api/presets/min_morphe.svg",
+    "keywords": [
+      "morphe",
+      "youtube",
+      "revanced",
+      "yt"
+    ]
+  },
+  {
+    "id": "badge_stremio",
     "name": "Stremio",
-    "url": "/api/presets/stremio_dark.svg",
+    "style": "badge",
+    "accent": "#818CF8",
+    "url": "/api/presets/badge_stremio.svg",
     "keywords": [
       "stremio"
     ]
   },
   {
-    "id": "magellan_dark",
-    "name": "MagellanTV",
-    "url": "/api/presets/magellan_dark.svg",
+    "id": "min_stremio",
+    "name": "Stremio",
+    "style": "minimal",
+    "accent": "#818CF8",
+    "url": "/api/presets/min_stremio.svg",
     "keywords": [
-      "magellan"
+      "stremio"
     ]
   },
   {
-    "id": "plex_dark",
+    "id": "badge_plex",
     "name": "Plex",
-    "url": "/api/presets/plex_dark.svg",
+    "style": "badge",
+    "accent": "#E5A00D",
+    "url": "/api/presets/badge_plex.svg",
     "keywords": [
       "plex"
     ]
   },
   {
-    "id": "spotify_dark",
+    "id": "min_plex",
+    "name": "Plex",
+    "style": "minimal",
+    "accent": "#E5A00D",
+    "url": "/api/presets/min_plex.svg",
+    "keywords": [
+      "plex"
+    ]
+  },
+  {
+    "id": "badge_spotify",
     "name": "Spotify",
-    "url": "/api/presets/spotify_dark.svg",
+    "style": "badge",
+    "accent": "#1DB954",
+    "url": "/api/presets/badge_spotify.svg",
     "keywords": [
       "spotify",
       "music"
     ]
   },
   {
-    "id": "prime_dark",
+    "id": "min_spotify",
+    "name": "Spotify",
+    "style": "minimal",
+    "accent": "#1DB954",
+    "url": "/api/presets/min_spotify.svg",
+    "keywords": [
+      "spotify",
+      "music"
+    ]
+  },
+  {
+    "id": "badge_prime",
     "name": "Prime Video",
-    "url": "/api/presets/prime_dark.svg",
+    "style": "badge",
+    "accent": "#00A8E1",
+    "url": "/api/presets/badge_prime.svg",
     "keywords": [
       "prime",
       "amazon"
     ]
   },
   {
-    "id": "twitch_dark",
+    "id": "min_prime",
+    "name": "Prime Video",
+    "style": "minimal",
+    "accent": "#00A8E1",
+    "url": "/api/presets/min_prime.svg",
+    "keywords": [
+      "prime",
+      "amazon"
+    ]
+  },
+  {
+    "id": "badge_twitch",
     "name": "Twitch",
-    "url": "/api/presets/twitch_dark.svg",
+    "style": "badge",
+    "accent": "#9146FF",
+    "url": "/api/presets/badge_twitch.svg",
     "keywords": [
       "twitch"
     ]
   },
   {
-    "id": "dazn_dark",
+    "id": "min_twitch",
+    "name": "Twitch",
+    "style": "minimal",
+    "accent": "#9146FF",
+    "url": "/api/presets/min_twitch.svg",
+    "keywords": [
+      "twitch"
+    ]
+  },
+  {
+    "id": "badge_dazn",
     "name": "DAZN",
-    "url": "/api/presets/dazn_dark.svg",
+    "style": "badge",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/badge_dazn.svg",
     "keywords": [
       "dazn",
       "sport"
     ]
   },
   {
-    "id": "rtpplay_dark",
+    "id": "min_dazn",
+    "name": "DAZN",
+    "style": "minimal",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/min_dazn.svg",
+    "keywords": [
+      "dazn",
+      "sport"
+    ]
+  },
+  {
+    "id": "badge_rtpplay",
     "name": "RTP Play",
-    "url": "/api/presets/rtpplay_dark.svg",
+    "style": "badge",
+    "accent": "#3B82F6",
+    "url": "/api/presets/badge_rtpplay.svg",
     "keywords": [
       "rtp"
     ]
   },
   {
-    "id": "rumble_dark",
+    "id": "min_rtpplay",
+    "name": "RTP Play",
+    "style": "minimal",
+    "accent": "#3B82F6",
+    "url": "/api/presets/min_rtpplay.svg",
+    "keywords": [
+      "rtp"
+    ]
+  },
+  {
+    "id": "badge_rumble",
     "name": "Rumble",
-    "url": "/api/presets/rumble_dark.svg",
+    "style": "badge",
+    "accent": "#85C742",
+    "url": "/api/presets/badge_rumble.svg",
     "keywords": [
       "rumble"
     ]
   },
   {
-    "id": "netflix_dark",
+    "id": "min_rumble",
+    "name": "Rumble",
+    "style": "minimal",
+    "accent": "#85C742",
+    "url": "/api/presets/min_rumble.svg",
+    "keywords": [
+      "rumble"
+    ]
+  },
+  {
+    "id": "badge_magellan",
+    "name": "MagellanTV",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_magellan.svg",
+    "keywords": [
+      "magellan"
+    ]
+  },
+  {
+    "id": "min_magellan",
+    "name": "MagellanTV",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_magellan.svg",
+    "keywords": [
+      "magellan"
+    ]
+  },
+  {
+    "id": "badge_netflix",
     "name": "Netflix",
-    "url": "/api/presets/netflix_dark.svg",
+    "style": "badge",
+    "accent": "#E50914",
+    "url": "/api/presets/badge_netflix.svg",
     "keywords": [
       "netflix"
     ]
   },
   {
-    "id": "disney_dark",
+    "id": "min_netflix",
+    "name": "Netflix",
+    "style": "minimal",
+    "accent": "#E50914",
+    "url": "/api/presets/min_netflix.svg",
+    "keywords": [
+      "netflix"
+    ]
+  },
+  {
+    "id": "badge_disney",
     "name": "Disney+",
-    "url": "/api/presets/disney_dark.svg",
+    "style": "badge",
+    "accent": "#60A5FA",
+    "url": "/api/presets/badge_disney.svg",
     "keywords": [
       "disney"
     ]
   },
   {
-    "id": "jellyfin_dark",
+    "id": "min_disney",
+    "name": "Disney+",
+    "style": "minimal",
+    "accent": "#60A5FA",
+    "url": "/api/presets/min_disney.svg",
+    "keywords": [
+      "disney"
+    ]
+  },
+  {
+    "id": "badge_jellyfin",
     "name": "Jellyfin",
-    "url": "/api/presets/jellyfin_dark.svg",
+    "style": "badge",
+    "accent": "#A855F7",
+    "url": "/api/presets/badge_jellyfin.svg",
     "keywords": [
       "jellyfin",
-      "kodi",
       "emby"
     ]
   },
   {
-    "id": "kodi_dark",
+    "id": "min_jellyfin",
+    "name": "Jellyfin",
+    "style": "minimal",
+    "accent": "#A855F7",
+    "url": "/api/presets/min_jellyfin.svg",
+    "keywords": [
+      "jellyfin",
+      "emby"
+    ]
+  },
+  {
+    "id": "badge_kodi",
     "name": "Kodi",
-    "url": "/api/presets/kodi_dark.svg",
+    "style": "badge",
+    "accent": "#17B2E7",
+    "url": "/api/presets/badge_kodi.svg",
     "keywords": [
       "kodi"
     ]
   },
   {
-    "id": "browser_dark",
+    "id": "min_kodi",
+    "name": "Kodi",
+    "style": "minimal",
+    "accent": "#17B2E7",
+    "url": "/api/presets/min_kodi.svg",
+    "keywords": [
+      "kodi"
+    ]
+  },
+  {
+    "id": "badge_browser",
     "name": "Web Browser",
-    "url": "/api/presets/browser_dark.svg",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_browser.svg",
+    "keywords": [
+      "browser",
+      "chrome",
+      "firefox",
+      "tvbro"
+    ]
+  },
+  {
+    "id": "min_browser",
+    "name": "Web Browser",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_browser.svg",
     "keywords": [
       "browser",
       "chrome",

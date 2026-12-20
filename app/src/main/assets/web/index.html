@@ -1116,7 +1116,13 @@
     <label>Custom Label (blank = default)
       <input type="text" id="dlgLabel" />
     </label>
-    <label>Preloaded &amp; Library Banners (matched to this app first)
+    <label>Choose Banner Style &amp; Color
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px;margin-bottom:6px;">
+        <button type="button" class="sm" id="pTab-badge" onclick="setPresetTab('badge')">Badge Style</button>
+        <button type="button" class="sm" id="pTab-minimal" onclick="setPresetTab('minimal')">Minimal</button>
+        <button type="button" class="sm" id="pTab-stock" onclick="setPresetTab('stock')">Stock &amp; Library</button>
+        <div id="presetTintBar" style="display:flex;gap:5px;align-items:center;margin-left:auto;"></div>
+      </div>
       <div class="preset-grid" id="dlgPresets"></div>
     </label>
     <label>Custom Banner URL (optional)
@@ -2139,67 +2145,116 @@ function addAppToRow(pkg, rIdx) {
   toast('Added to ' + config.rows[rIdx].title + ' — click Save to apply');
 }
 
+let activePresetTab = 'badge';
+let activePresetTint = ''; // '' = Brand Default
+const PRESET_TINTS = [
+  { id: '', label: 'Brand', color: 'conic-gradient(#38bdf8, #a855f7, #f43f5e, #10b981, #38bdf8)' },
+  { id: '#38BDF8', label: 'Cyan', color: '#38BDF8' },
+  { id: '#A855F7', label: 'Violet', color: '#A855F7' },
+  { id: '#F43F5E', label: 'Crimson', color: '#F43F5E' },
+  { id: '#10B981', label: 'Emerald', color: '#10B981' },
+  { id: '#F59E0B', label: 'Gold', color: '#F59E0B' },
+  { id: '#E2E8F0', label: 'Mono', color: '#E2E8F0' }
+];
+
+function setPresetTab(tab) {
+  activePresetTab = tab;
+  if (!editingRef) return;
+  const tile = config.rows[editingRef.rIdx].items[editingRef.tIdx];
+  const info = appMap[tile.packageName];
+  renderDialogPresets(tile, info ? info.label : tile.packageName);
+}
+
 function renderDialogPresets(tile, appLabel) {
   const box = document.getElementById('dlgPresets');
   if (!box) return;
   box.innerHTML = '';
 
-  const curUrl = document.getElementById('dlgUrl').value.trim();
-  const stockCards = [
-    {
-      name: 'Stock Banner',
-      value: '',
-      img: `/api/apps/${encodeURIComponent(tile.packageName)}/image?mode=banner&v=${imgBust}`,
-      selected: curUrl === '' || curUrl === 'stock:banner'
-    },
-    {
-      name: 'Stock App Icon',
-      value: 'stock:icon',
-      img: `/api/apps/${encodeURIComponent(tile.packageName)}/image?mode=icon&v=${imgBust}`,
-      selected: curUrl === 'stock:icon'
-    }
-  ];
-  stockCards.forEach(sc => {
-    const el = document.createElement('div');
-    el.className = 'preset-item' + (sc.selected ? ' active' : '');
-    el.innerHTML = `<img src="${sc.img}" style="object-fit:${sc.value==='stock:icon'?'contain':'cover'};background:#0b1120;" alt="" /><span>${sc.name}</span>`;
-    el.onclick = () => {
-      document.getElementById('dlgUrl').value = sc.value;
-      document.getElementById('dlgFile').value = '';
-      renderDialogPresets(tile, appLabel);
-      updateTileDialogPreview();
-    };
-    box.appendChild(el);
+  ['badge', 'minimal', 'stock'].forEach(t => {
+    const btn = document.getElementById('pTab-' + t);
+    if (btn) btn.className = 'sm' + (activePresetTab === t ? ' primary' : '');
   });
 
-  // Custom uploaded banner library items
-  libraryBanners.forEach(lb => {
-    const el = document.createElement('div');
-    const isSel = curUrl === lb.url;
-    el.className = 'preset-item match' + (isSel ? ' active' : '');
-    el.innerHTML = `<img src="${lb.url}" alt="" /><span>${escapeHtml(lb.name)}</span>`;
-    el.onclick = () => {
-      document.getElementById('dlgUrl').value = lb.url;
-      document.getElementById('dlgFile').value = '';
-      renderDialogPresets(tile, appLabel);
-      updateTileDialogPreview();
-    };
-    box.appendChild(el);
-  });
+  const tintBar = document.getElementById('presetTintBar');
+  if (tintBar) {
+    tintBar.style.display = activePresetTab === 'stock' ? 'none' : 'flex';
+    tintBar.innerHTML = '';
+    PRESET_TINTS.forEach(t => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.title = t.label + ' color';
+      dot.style.cssText = `width:20px;height:20px;min-height:0;padding:0;border-radius:50%;background:${t.color};border:2px solid ${activePresetTint===t.id?'#fff':'rgba(255,255,255,0.22)'};box-shadow:${activePresetTint===t.id?'0 0 0 2px var(--accent)':'none'};`;
+      dot.onclick = () => {
+        activePresetTint = t.id;
+        renderDialogPresets(tile, appLabel);
+      };
+      tintBar.appendChild(dot);
+    });
+  }
+
+  const curUrl = document.getElementById('dlgUrl').value.trim();
+
+  if (activePresetTab === 'stock') {
+    const stockCards = [
+      {
+        name: 'Stock Banner',
+        value: '',
+        img: `/api/apps/${encodeURIComponent(tile.packageName)}/image?mode=banner&v=${imgBust}`,
+        selected: curUrl === '' || curUrl === 'stock:banner'
+      },
+      {
+        name: 'Stock App Icon',
+        value: 'stock:icon',
+        img: `/api/apps/${encodeURIComponent(tile.packageName)}/image?mode=icon&v=${imgBust}`,
+        selected: curUrl === 'stock:icon'
+      }
+    ];
+    stockCards.forEach(sc => {
+      const el = document.createElement('div');
+      el.className = 'preset-item' + (sc.selected ? ' active' : '');
+      el.innerHTML = `<img src="${sc.img}" style="object-fit:${sc.value==='stock:icon'?'contain':'cover'};background:#0b1120;" alt="" /><span>${sc.name}</span>`;
+      el.onclick = () => {
+        document.getElementById('dlgUrl').value = sc.value;
+        document.getElementById('dlgFile').value = '';
+        renderDialogPresets(tile, appLabel);
+        updateTileDialogPreview();
+      };
+      box.appendChild(el);
+    });
+
+    libraryBanners.forEach(lb => {
+      const el = document.createElement('div');
+      const isSel = curUrl === lb.url;
+      el.className = 'preset-item match' + (isSel ? ' active' : '');
+      el.innerHTML = `<img src="${lb.url}" alt="" /><span>${escapeHtml(lb.name)}</span>`;
+      el.onclick = () => {
+        document.getElementById('dlgUrl').value = lb.url;
+        document.getElementById('dlgFile').value = '';
+        renderDialogPresets(tile, appLabel);
+        updateTileDialogPreview();
+      };
+      box.appendChild(el);
+    });
+    return;
+  }
 
   const hay = (tile.packageName + ' ' + appLabel).toLowerCase();
-  const scored = presetBanners.map(p => ({
-    ...p,
-    matched: (p.keywords || []).some(kw => hay.includes(kw.toLowerCase()))
-  })).sort((a, b) => (b.matched ? 1 : 0) - (a.matched ? 1 : 0));
+  const scored = presetBanners
+    .filter(p => (p.style || 'badge') === activePresetTab)
+    .map(p => ({
+      ...p,
+      matched: (p.keywords || []).some(kw => hay.includes(kw.toLowerCase()))
+    }))
+    .sort((a, b) => (b.matched ? 1 : 0) - (a.matched ? 1 : 0));
 
   scored.forEach(p => {
+    const finalUrl = activePresetTint ? `${p.url}?tint=${encodeURIComponent(activePresetTint)}` : p.url;
     const el = document.createElement('div');
-    const isSel = curUrl === p.url;
+    const isSel = curUrl === finalUrl;
     el.className = 'preset-item' + (isSel ? ' active' : '') + (p.matched ? ' match' : '');
-    el.innerHTML = `<img src="${p.url}" alt="" /><span>${escapeHtml(p.name)}${p.matched ? ' ★' : ''}</span>`;
+    el.innerHTML = `<img src="${finalUrl}" alt="" /><span>${escapeHtml(p.name)}${p.matched ? ' ★' : ''}</span>`;
     el.onclick = () => {
-      document.getElementById('dlgUrl').value = p.url;
+      document.getElementById('dlgUrl').value = finalUrl;
       document.getElementById('dlgFile').value = '';
       renderDialogPresets(tile, appLabel);
       updateTileDialogPreview();

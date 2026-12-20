@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12151C"/>
+      <stop offset="100%" stop-color="#07090F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="32%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#glow)"/>
+  <rect x="30" y="62" width="72" height="54" rx="14" fill="#E2E8F0"/>
+  <polygon points="55,75 55,103 79,89" fill="#FFFFFF"/>
+  <text x="114" y="92" font-family="sans-serif" font-size="37" font-weight="800" letter-spacing="-0.6" fill="#F8FAFC">DAZN</text>
+  <rect x="115" y="102" width="78" height="20" rx="6" fill="#E2E8F0" fill-opacity="0.22" stroke="#E2E8F0" stroke-width="1.4"/>
+  <text x="154" y="116" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.8" fill="#F8FAFC">SPORTS</text>
+</svg>
