@@ -11,11 +11,19 @@ data class CanvasRect(
 )
 
 @Serializable
+data class SavedThemePreset(
+    val id: String,
+    val name: String,
+    val theme: ThemeConfig
+)
+
+@Serializable
 data class LauncherConfig(
     val version: Int = 1,
     val theme: ThemeConfig = ThemeConfig(),
     val rows: List<RowConfig> = emptyList(),
     val widgets: List<WidgetConfig> = defaultWidgets(),
+    val savedPresets: List<SavedThemePreset> = emptyList(),
     val useFreeLayout: Boolean = false,
     val canvasLayout: Map<String, CanvasRect> = defaultCanvasLayout(),
     val serverPort: Int = 8080
@@ -156,6 +164,8 @@ data class WidgetConfig(
     val enabled: Boolean = true,
     val slot: WidgetSlot = WidgetSlot.RIGHT,
     val order: Int = 0,
+    val opacityOverride: Float? = null,
+    val showFrameOverride: Boolean? = null,
     val football: FootballWidgetSettings = FootballWidgetSettings(),
     val weather: WeatherWidgetSettings = WeatherWidgetSettings(),
     val androidWidget: AndroidWidgetSettings = AndroidWidgetSettings()

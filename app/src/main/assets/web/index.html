@@ -856,6 +856,11 @@
             <button class="sm" onclick="applyPreset('emerald')">Emerald Depths</button>
             <button class="sm" onclick="applyPreset('ember')">Sunset Ember</button>
           </div>
+          <div id="customPresetsBox" class="chips" style="margin-top:8px;"></div>
+          <div style="display:flex;gap:8px;margin-top:8px;max-width:340px;">
+            <input type="text" id="newPresetName" placeholder="Save current theme as preset..." />
+            <button class="sm" onclick="saveCustomPreset()">+ Save</button>
+          </div>
         </div>
 
         <small style="color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;font-size:11px;">Choose Wallpaper</small>
@@ -1045,10 +1050,15 @@
       <div class="stat-grid" id="statusGrid"></div>
     </div>
     <div class="card">
-      <div class="card-head"><h2>Export / Import JSON</h2></div>
-      <p style="font-size:13px;color:var(--muted);margin-top:0;">Export your layout, widgets, and theme to back up or sync across multiple Android TVs.</p>
+      <div class="card-head"><h2>Full Backup &amp; Multi-TV Sync</h2></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">Use <strong>Full Backup (.zip)</strong> to include your layout, widgets, custom uploaded banners, and wallpaper in one file—or export/import JSON only.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <a class="btn primary" href="/api/config/export" download="auratv-config.json">Download Config JSON</a>
+        <a class="btn primary" href="/api/backup/zip" download="auratv-full-backup.zip">Download Full Backup (.zip)</a>
+        <label class="btn" style="flex-direction:row;align-items:center;margin:0;cursor:pointer;">
+          Restore Full Backup (.zip)
+          <input type="file" accept=".zip,application/zip" style="display:none;" onchange="importZipFile(this.files[0])" />
+        </label>
+        <a class="btn" href="/api/config/export" download="auratv-config.json">Export JSON Only</a>
         <label class="btn" style="flex-direction:row;align-items:center;margin:0;cursor:pointer;">
           Import JSON File
           <input type="file" accept=".json,application/json" style="display:none;" onchange="importJsonFile(this.files[0])" />
@@ -1702,6 +1712,26 @@ function renderWidgets() {
         </div>
       `;
     }
+    const styleOverride = w.type !== 'CLOCK' ? `
+      <div class="form-grid" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <label>Widget Frame Override
+          <select onchange="config.widgets[${idx}].showFrameOverride = this.value==='auto'?null:(this.value==='on')">
+            <option value="auto" ${w.showFrameOverride===null||w.showFrameOverride===undefined?'selected':''}>Inherit Global Theme</option>
+            <option value="on" ${w.showFrameOverride===true?'selected':''}>Always Show Frame</option>
+            <option value="off" ${w.showFrameOverride===false?'selected':''}>No Frame (Floating)</option>
+          </select>
+        </label>
+        <label>Widget Opacity Override
+          <select onchange="config.widgets[${idx}].opacityOverride = this.value==='auto'?null:+this.value">
+            <option value="auto" ${w.opacityOverride===null||w.opacityOverride===undefined?'selected':''}>Inherit Global Theme</option>
+            <option value="0" ${w.opacityOverride===0?'selected':''}>0% (Transparent)</option>
+            <option value="0.25" ${w.opacityOverride===0.25?'selected':''}>25% (Subtle Glass)</option>
+            <option value="0.46" ${w.opacityOverride===0.46?'selected':''}>46% (Default Glass)</option>
+            <option value="0.75" ${w.opacityOverride===0.75?'selected':''}>75% (Dark Solid)</option>
+          </select>
+        </label>
+      </div>
+    ` : '';
     card.innerHTML = `
       <div class="card-head">
         <h3>${w.type.replace('_',' ')}</h3>
@@ -1717,6 +1747,7 @@ function renderWidgets() {
         </div>
       </div>
       ${extra}
+      ${styleOverride}
     `;
     c.appendChild(card);
   });
@@ -1832,6 +1863,47 @@ function applyPreset(name) {
   toast(`Applied "${name}" preset — click Save & Apply to push to TV`);
 }
 
+function renderCustomPresets() {
+  const box = document.getElementById('customPresetsBox');
+  if (!box || !config) return;
+  const list = config.savedPresets || [];
+  box.innerHTML = list.map((p, i) => `
+    <span class="chip" style="cursor:pointer;" onclick="applyCustomPreset(${i})">
+      ${escapeHtml(p.name)}
+      <button onclick="event.stopPropagation();deleteCustomPreset(${i})" title="Delete preset">×</button>
+    </span>
+  `).join('');
+}
+
+function saveCustomPreset() {
+  const inp = document.getElementById('newPresetName');
+  const name = inp.value.trim();
+  if (!name) return;
+  if (!config.savedPresets) config.savedPresets = [];
+  config.savedPresets.push({
+    id: 'preset_' + Date.now(),
+    name,
+    theme: JSON.parse(JSON.stringify(config.theme))
+  });
+  inp.value = '';
+  renderCustomPresets();
+  toast(`Saved preset "${name}" — click Save & Apply to persist`);
+}
+
+function applyCustomPreset(idx) {
+  const p = (config.savedPresets || [])[idx];
+  if (!p) return;
+  config.theme = JSON.parse(JSON.stringify(p.theme));
+  renderTheme();
+  toast(`Loaded preset "${p.name}"`);
+}
+
+function deleteCustomPreset(idx) {
+  config.savedPresets.splice(idx, 1);
+  renderCustomPresets();
+  toast('Preset removed — click Save & Apply to persist');
+}
+
 function discardChanges() {
   if (!savedConfigSnapshot) return;
   config = JSON.parse(savedConfigSnapshot);
@@ -1883,6 +1955,7 @@ function renderTheme() {
   document.getElementById('thMatchRowBg').checked = t.showMatchRowBg !== false;
   document.getElementById('thFixturesHeader').checked = t.showFixturesHeader !== false;
   document.documentElement.style.setProperty('--accent', t.accentColorHex || '#38BDF8');
+  renderCustomPresets();
   renderWallpaperGallery();
   renderThemePreview();
 }
@@ -2148,6 +2221,22 @@ async function launchApp(pkg) {
 async function refreshWidgetsOnTv() {
   await fetch('/api/action/refresh-widgets', { method: 'POST' });
   toast('Refreshing widgets on TV...');
+}
+
+async function importZipFile(file) {
+  if (!file) return;
+  const fd = new FormData();
+  fd.append('file', file);
+  const res = await fetch('/api/backup/restore', { method: 'POST', body: fd });
+  if (res.ok) {
+    config = await res.json();
+    savedConfigSnapshot = JSON.stringify(config);
+    imgBust = Date.now();
+    renderAll();
+    toast('Full ZIP backup restored to TV!');
+  } else {
+    toast('Invalid backup ZIP', true);
+  }
 }
 
 async function importJsonFile(file) {

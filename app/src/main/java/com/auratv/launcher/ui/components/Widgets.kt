@@ -311,9 +311,19 @@ fun FootballFixturesWidget(
     showFrame: Boolean = true,
     showRowBg: Boolean = true,
     showHeader: Boolean = true,
+    onClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    GlassPanel(glassOpacity = glassOpacity, showFrame = showFrame, modifier = modifier.fillMaxWidth()) {
+    val src = remember { MutableInteractionSource() }
+    val focused by src.collectIsFocusedAsState()
+    val clickMod = if (onClick != null) {
+        Modifier
+            .clip(RoundedCornerShape(20.dp))
+            .then(if (focused) Modifier.border(2.dp, accentColor, RoundedCornerShape(20.dp)) else Modifier)
+            .clickable(interactionSource = src, indication = null, onClick = onClick)
+    } else Modifier
+
+    GlassPanel(glassOpacity = glassOpacity, showFrame = showFrame, modifier = modifier.fillMaxWidth().then(clickMod)) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (showHeader) {
                 Row(
@@ -483,6 +493,136 @@ private fun TeamCrest(url: String) {
                 .size(26.dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.12f))
+        )
+    }
+}
+
+@Composable
+fun FixturesDetailDialog(
+    matches: List<FootballMatch>,
+    leagues: List<String>,
+    favoritesOnly: Boolean,
+    loading: Boolean,
+    accentColor: Color,
+    onToggleFavoritesOnly: () -> Unit,
+    onRefresh: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(580.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(Color(0xFF0C1220).copy(alpha = 0.98f))
+                .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(24.dp))
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Rounded.SportsSoccer, null, tint = accentColor, modifier = Modifier.size(26.dp))
+                    Column {
+                        Text("Fixtures & Live Scores", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text(
+                            text = "Leagues: ${leagues.joinToString(", ")}",
+                            color = Color.White.copy(alpha = 0.55f),
+                            fontSize = 11.sp
+                        )
+                    }
+                }
+                Text(
+                    text = if (loading) "Updating..." else "${matches.size} games",
+                    color = accentColor,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(260.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(7.dp)
+            ) {
+                if (matches.isEmpty()) {
+                    Text(
+                        text = if (loading) "Loading fixtures..." else "No matches found in the next 6 days for the current filter.",
+                        color = Color.White.copy(alpha = 0.65f),
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(vertical = 20.dp)
+                    )
+                } else {
+                    matches.forEach { m ->
+                        FootballMatchRow(match = m, accentColor = accentColor, showRowBg = true)
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                DialogPillBtn(
+                    text = if (favoritesOnly) "Filter: Favorites" else "Filter: All Teams",
+                    highlighted = false,
+                    accentColor = accentColor,
+                    onClick = onToggleFavoritesOnly
+                )
+                DialogPillBtn(
+                    text = "Refresh",
+                    highlighted = false,
+                    accentColor = accentColor,
+                    onClick = onRefresh
+                )
+                DialogPillBtn(
+                    text = "Close",
+                    highlighted = true,
+                    accentColor = accentColor,
+                    onClick = onDismiss
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DialogPillBtn(
+    text: String,
+    highlighted: Boolean,
+    accentColor: Color,
+    onClick: () -> Unit
+) {
+    val src = remember { MutableInteractionSource() }
+    val focused by src.collectIsFocusedAsState()
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(
+                when {
+                    focused -> accentColor
+                    highlighted -> accentColor.copy(alpha = 0.22f)
+                    else -> Color.White.copy(alpha = 0.08f)
+                }
+            )
+            .border(
+                width = if (focused) 2.dp else 1.dp,
+                color = if (focused || highlighted) accentColor else Color.White.copy(alpha = 0.14f),
+                shape = RoundedCornerShape(10.dp)
+            )
+            .clickable(interactionSource = src, indication = null, onClick = onClick)
+            .padding(horizontal = 15.dp, vertical = 9.dp)
+    ) {
+        Text(
+            text = text,
+            color = if (focused) Color(0xFF061019) else Color.White,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold
         )
     }
 }

@@ -267,6 +267,18 @@ fun LocalSettingsDialog(
 
                         SettingsTab.THEME -> {
                             val t = config.theme
+                            if (config.savedPresets.isNotEmpty()) {
+                                item { SectionHeader("My Saved Presets") }
+                                item {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        config.savedPresets.forEach { preset ->
+                                            SmallChipButton(preset.name, false, accentColor) {
+                                                onUpdateConfig { c -> c.copy(theme = preset.theme) }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                             item { SectionHeader("Theme, Wallpaper & Cards") }
                             item {
                                 val modes = WallpaperMode.entries
@@ -564,6 +576,30 @@ fun LocalSettingsDialog(
                                                 }
                                             }
                                         )
+                                        if (w.type != WidgetType.CLOCK) {
+                                            val frameLabel = when (w.showFrameOverride) {
+                                                null -> "Frame: Auto"
+                                                true -> "Frame: ON"
+                                                false -> "Frame: OFF"
+                                            }
+                                            SmallChipButton(
+                                                text = frameLabel,
+                                                highlighted = w.showFrameOverride != null,
+                                                accentColor = accentColor,
+                                                onClick = {
+                                                    val next = when (w.showFrameOverride) {
+                                                        null -> false
+                                                        false -> true
+                                                        true -> null
+                                                    }
+                                                    onUpdateConfig { c ->
+                                                        c.copy(widgets = c.widgets.map {
+                                                            if (it.id == w.id) it.copy(showFrameOverride = next) else it
+                                                        })
+                                                    }
+                                                }
+                                            )
+                                        }
                                     }
                                 }
                             }

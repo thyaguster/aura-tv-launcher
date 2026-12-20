@@ -151,6 +151,7 @@ fun HomeScreen(
     var showLocalSettings by remember { mutableStateOf(false) }
     var settingsInitialTab by remember { mutableStateOf(com.auratv.launcher.ui.components.SettingsTab.CLOCK) }
     var showWeatherDetail by remember { mutableStateOf(false) }
+    var showFixturesDetail by remember { mutableStateOf(false) }
     var contextTarget by remember { mutableStateOf<ContextMenuTarget?>(null) }
     var allAppsContextTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
 
@@ -223,6 +224,7 @@ fun HomeScreen(
             showQuickMenu = false
             showLocalSettings = false
             showWeatherDetail = false
+            showFixturesDetail = false
             contextTarget = null
             allAppsContextTarget = null
             topControlsUnlocked = false
@@ -237,6 +239,7 @@ fun HomeScreen(
             !showQuickMenu &&
             !showLocalSettings &&
             !showWeatherDetail &&
+            !showFixturesDetail &&
             contextTarget == null &&
             !topControlsUnlocked
         ) {
@@ -316,17 +319,17 @@ fun HomeScreen(
                                 WidgetType.WEATHER -> WeatherWidget(
                                     cityName = w.weather.cityName,
                                     weather = weather,
-                                    glassOpacity = config.theme.widgetOpacity,
+                                    glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                     accentColor = accentColor,
-                                    showFrame = config.theme.showWidgetFrame,
+                                    showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
                                     onClick = { showWeatherDetail = true }
                                 )
                                 WidgetType.SYSTEM_STATUS -> SystemStatusWidget(
                                     serverPort = config.serverPort,
-                                    glassOpacity = config.theme.widgetOpacity,
+                                    glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                     accentColor = accentColor,
                                     showPanelBadge = config.theme.showPanelBadge,
-                                    showFrame = config.theme.showWidgetFrame,
+                                    showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
                                     onClick = {
                                         settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
                                         showLocalSettings = true
@@ -335,11 +338,12 @@ fun HomeScreen(
                                 WidgetType.FOOTBALL -> FootballFixturesWidget(
                                     matches = matches,
                                     loading = matchesLoading,
-                                    glassOpacity = config.theme.widgetOpacity,
+                                    glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                     accentColor = accentColor,
-                                    showFrame = config.theme.showWidgetFrame,
+                                    showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
                                     showRowBg = config.theme.showMatchRowBg,
-                                    showHeader = config.theme.showFixturesHeader
+                                    showHeader = config.theme.showFixturesHeader,
+                                    onClick = { showFixturesDetail = true }
                                 )
                                 WidgetType.ANDROID_WIDGET -> NativeAndroidWidgetView(
                                     settings = w.androidWidget,
@@ -443,9 +447,9 @@ fun HomeScreen(
                                         WeatherWidget(
                                             cityName = w.weather.cityName,
                                             weather = weather,
-                                            glassOpacity = config.theme.widgetOpacity,
+                                            glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                             accentColor = accentColor,
-                                            showFrame = config.theme.showWidgetFrame,
+                                            showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
                                             onClick = if (lockToApps) null else { { showWeatherDetail = true } }
                                         )
                                         SettingsIconButton(
@@ -457,10 +461,10 @@ fun HomeScreen(
                                     }
                                     WidgetType.SYSTEM_STATUS -> SystemStatusWidget(
                                         serverPort = config.serverPort,
-                                        glassOpacity = config.theme.widgetOpacity,
+                                        glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                         accentColor = accentColor,
                                         showPanelBadge = config.theme.showPanelBadge,
-                                        showFrame = config.theme.showWidgetFrame,
+                                        showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
                                         onClick = if (lockToApps) null else {
                                             {
                                                 settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
@@ -471,11 +475,12 @@ fun HomeScreen(
                                     WidgetType.FOOTBALL -> FootballFixturesWidget(
                                         matches = matches,
                                         loading = matchesLoading,
-                                        glassOpacity = config.theme.widgetOpacity,
+                                        glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                         accentColor = accentColor,
-                                        showFrame = config.theme.showWidgetFrame,
+                                        showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
                                         showRowBg = config.theme.showMatchRowBg,
                                         showHeader = config.theme.showFixturesHeader,
+                                        onClick = if (lockToApps) null else { { showFixturesDetail = true } },
                                         modifier = Modifier.heightIn(max = 272.dp)
                                     )
                                     WidgetType.ANDROID_WIDGET -> NativeAndroidWidgetView(
@@ -506,31 +511,34 @@ fun HomeScreen(
                                     WidgetType.FOOTBALL -> FootballFixturesWidget(
                                         matches = matches,
                                         loading = matchesLoading,
-                                        glassOpacity = config.theme.widgetOpacity,
+                                        glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                         accentColor = accentColor,
-                                        showFrame = config.theme.showWidgetFrame,
+                                        showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
                                         showRowBg = config.theme.showMatchRowBg,
                                         showHeader = config.theme.showFixturesHeader,
+                                        onClick = if (lockToApps) null else { { showFixturesDetail = true } },
                                         modifier = Modifier.heightIn(max = 272.dp)
                                     )
                                     WidgetType.WEATHER -> WeatherWidget(
                                         cityName = w.weather.cityName,
                                         weather = weather,
-                                        glassOpacity = config.theme.widgetOpacity,
+                                        glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                         accentColor = accentColor,
-                                        showFrame = config.theme.showWidgetFrame,
-                                        onClick = { showWeatherDetail = true },
+                                        showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
+                                        onClick = if (lockToApps) null else { { showWeatherDetail = true } },
                                         modifier = Modifier.fillMaxWidth()
                                     )
                                     WidgetType.SYSTEM_STATUS -> SystemStatusWidget(
                                         serverPort = config.serverPort,
-                                        glassOpacity = config.theme.widgetOpacity,
+                                        glassOpacity = w.opacityOverride ?: config.theme.widgetOpacity,
                                         accentColor = accentColor,
                                         showPanelBadge = config.theme.showPanelBadge,
-                                        showFrame = config.theme.showWidgetFrame,
-                                        onClick = {
-                                            settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
-                                            showLocalSettings = true
+                                        showFrame = w.showFrameOverride ?: config.theme.showWidgetFrame,
+                                        onClick = if (lockToApps) null else {
+                                            {
+                                                settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
+                                                showLocalSettings = true
+                                            }
                                         },
                                         modifier = Modifier.fillMaxWidth()
                                     )
@@ -705,6 +713,29 @@ fun HomeScreen(
                     accentColor = accentColor,
                     onRefresh = { app.triggerWidgetRefresh() },
                     onDismiss = { showWeatherDetail = false }
+                )
+            }
+
+            if (showFixturesDetail && footballWidget != null) {
+                com.auratv.launcher.ui.components.FixturesDetailDialog(
+                    matches = matches,
+                    leagues = footballWidget.football.leagues,
+                    favoritesOnly = footballWidget.football.onlyFavorites,
+                    loading = matchesLoading,
+                    accentColor = accentColor,
+                    onToggleFavoritesOnly = {
+                        app.configRepository.updateConfig { cfg ->
+                            cfg.copy(
+                                widgets = cfg.widgets.map {
+                                    if (it.id == footballWidget.id) {
+                                        it.copy(football = it.football.copy(onlyFavorites = !it.football.onlyFavorites))
+                                    } else it
+                                }
+                            )
+                        }
+                    },
+                    onRefresh = { app.triggerWidgetRefresh() },
+                    onDismiss = { showFixturesDetail = false }
                 )
             }
 

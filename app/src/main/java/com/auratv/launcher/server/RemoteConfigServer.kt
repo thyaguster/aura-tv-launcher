@@ -45,6 +45,8 @@ class RemoteConfigServer(
                 method == Method.PUT && uri == "/api/config" -> servePutConfig(session)
                 method == Method.GET && uri == "/api/config/export" -> serveExportConfig()
                 method == Method.POST && uri == "/api/config/import" -> serveImportConfig(session)
+                method == Method.GET && uri == "/api/backup/zip" -> serveExportZip()
+                method == Method.POST && uri == "/api/backup/restore" -> serveImportZip(session)
                 method == Method.GET && uri == "/api/apps" -> serveGetApps()
                 method == Method.GET && uri.startsWith("/api/apps/") && uri.endsWith("/image") -> {
                     val rawPkg = uri.removePrefix("/api/apps/").removeSuffix("/image")
@@ -123,6 +125,31 @@ class RemoteConfigServer(
                 jsonOk(configRepository.exportJson())
             },
             onFailure = { badRequest("Invalid config JSON: ${it.message}") }
+        )
+    }
+
+    private fun serveExportZip(): Response {
+        val bytes = configRepository.exportFullBackupZip()
+        val resp = newFixedLengthResponse(
+            Response.Status.OK,
+            "application/zip",
+            ByteArrayInputStream(bytes),
+            bytes.size.toLong()
+        )
+        resp.addHeader("Content-Disposition", "attachment; filename=\"auratv-full-backup.zip\"")
+        return resp
+    }
+
+    private fun serveImportZip(session: IHTTPSession): Response {
+        val bytes = readUploadedFileOrBody(session)
+            ?: return badRequest("No backup ZIP uploaded")
+        val result = configRepository.importFullBackupZip(bytes)
+        return result.fold(
+            onSuccess = {
+                onRefreshWidgets()
+                jsonOk(configRepository.exportJson())
+            },
+            onFailure = { badRequest("Invalid backup ZIP: ${it.message}") }
         )
     }
 

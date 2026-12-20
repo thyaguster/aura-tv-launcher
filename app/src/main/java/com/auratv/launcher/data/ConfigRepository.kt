@@ -11,7 +11,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.util.zip.ZipEntry
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
 
 class ConfigRepository(private val context: Context, private val appDiscovery: AppDiscovery) {
 
@@ -55,6 +60,65 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
             val parsed = json.decodeFromString<LauncherConfig>(rawJson)
             updateConfig(parsed)
             parsed
+        }
+    }
+
+    fun exportFullBackupZip(): ByteArray {
+        val out = ByteArrayOutputStream()
+        ZipOutputStream(out).use { zos ->
+            zos.putNextEntry(ZipEntry("config.json"))
+            zos.write(exportJson().toByteArray(Charsets.UTF_8))
+            zos.closeEntry()
+
+            if (customWallpaperFile.exists()) {
+                zos.putNextEntry(ZipEntry("wallpaper.jpg"))
+                zos.write(customWallpaperFile.readBytes())
+                zos.closeEntry()
+            }
+
+            customBannersDir.listFiles()?.forEach { file ->
+                if (file.isFile) {
+                    zos.putNextEntry(ZipEntry("custom_banners/${file.name}"))
+                    zos.write(file.readBytes())
+                    zos.closeEntry()
+                }
+            }
+        }
+        return out.toByteArray()
+    }
+
+    fun importFullBackupZip(zipBytes: ByteArray): Result<LauncherConfig> {
+        return runCatching {
+            var importedConfig: LauncherConfig? = null
+            ZipInputStream(ByteArrayInputStream(zipBytes)).use { zis ->
+                var entry = zis.nextEntry
+                while (entry != null) {
+                    val name = entry.name
+                    if (!entry.isDirectory && !name.contains("..")) {
+                        val bytes = zis.readBytes()
+                        when {
+                            name == "config.json" -> {
+                                importedConfig = json.decodeFromString<LauncherConfig>(bytes.toString(Charsets.UTF_8))
+                            }
+                            name == "wallpaper.jpg" -> {
+                                customWallpaperFile.writeBytes(bytes)
+                            }
+                            name.startsWith("custom_banners/") -> {
+                                val fileName = name.removePrefix("custom_banners/").replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                                if (fileName.isNotEmpty()) {
+                                    File(customBannersDir, fileName).writeBytes(bytes)
+                                }
+                            }
+                        }
+                    }
+                    zis.closeEntry()
+                    entry = zis.nextEntry
+                }
+            }
+            val cfg = importedConfig ?: error("ZIP backup is missing config.json")
+            _imageVersion.value = System.currentTimeMillis()
+            updateConfig(cfg)
+            cfg
         }
     }
 
