@@ -1,5 +1,17 @@
 [
   {
+    "id": "smarttube_next",
+    "name": "SmartTube Next",
+    "url": "/api/presets/smarttube_next.svg",
+    "keywords": ["smarttube", "youtube", "next", "yt"]
+  },
+  {
+    "id": "iptv_next",
+    "name": "IPTV Live",
+    "url": "/api/presets/iptv_next.svg",
+    "keywords": ["iptv", "tivimate", "smarters", "ott", "tv"]
+  },
+  {
     "id": "iptv_sleek",
     "name": "IPTV Sleek",
     "url": "/api/presets/iptv_sleek.svg",
