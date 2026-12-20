@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -147,10 +148,16 @@ fun AppTileCard(
     val shape = RoundedCornerShape(cornerRadiusDp.dp)
     val cardBg = parseColorHex(tile.backgroundColorHex, Color(0xFF111827))
 
-    val localVisual = remember(tile.packageName, imageVersion) {
-        appDiscovery.loadAppVisual(tile.packageName)
-    }
     val hasCustomImage = customBannerFile != null || !tile.customBannerUrl.isNullOrBlank()
+    val cachedBitmapEntry by produceState(
+        initialValue = if (hasCustomImage) null else appDiscovery.getCachedVisual(tile.packageName),
+        key1 = tile.packageName,
+        key2 = hasCustomImage
+    ) {
+        if (!hasCustomImage && value == null) {
+            value = appDiscovery.loadCachedVisual(tile.packageName)
+        }
+    }
     val contentScale = if (tile.fitMode == BannerFitMode.CONTAIN) ContentScale.Fit else ContentScale.Crop
 
     val showLabel = when (labelVisibility) {
@@ -258,47 +265,38 @@ fun AppTileCard(
                         modifier = Modifier.fillMaxSize()
                     )
                 }
-                localVisual != null -> {
-                    val (drawable, isBanner) = localVisual
-                    val bitmap = remember(tile.packageName, isBanner, imageVersion) {
-                        runCatching {
-                            val w = if (isBanner) 360 else 160
-                            val h = if (isBanner) 202 else 160
-                            drawable.toBitmap(w, h).asImageBitmap()
-                        }.getOrNull()
-                    }
-                    if (bitmap != null) {
-                        if (isBanner) {
+                cachedBitmapEntry != null -> {
+                    val (bitmap, isBanner) = cachedBitmapEntry!!
+                    if (isBanner) {
+                        Image(
+                            bitmap = bitmap,
+                            contentDescription = displayLabel,
+                            contentScale = contentScale,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else {
+                        // Clean glass card treatment for sideloaded apps that only have a square icon
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.radialGradient(
+                                        listOf(
+                                            Color.White.copy(alpha = 0.10f),
+                                            Color.Transparent
+                                        )
+                                    )
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
                             Image(
                                 bitmap = bitmap,
                                 contentDescription = displayLabel,
-                                contentScale = contentScale,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        } else {
-                            // Clean glass card treatment for sideloaded apps that only have a square icon
-                            Box(
+                                contentScale = ContentScale.Fit,
                                 modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(
-                                        Brush.radialGradient(
-                                            listOf(
-                                                Color.White.copy(alpha = 0.10f),
-                                                Color.Transparent
-                                            )
-                                        )
-                                    ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Image(
-                                    bitmap = bitmap,
-                                    contentDescription = displayLabel,
-                                    contentScale = ContentScale.Fit,
-                                    modifier = Modifier
-                                        .size(cardHeight * 0.52f)
-                                        .clip(RoundedCornerShape(14.dp))
-                                )
-                            }
+                                    .size(cardHeight * 0.52f)
+                                    .clip(RoundedCornerShape(14.dp))
+                            )
                         }
                     }
                 }

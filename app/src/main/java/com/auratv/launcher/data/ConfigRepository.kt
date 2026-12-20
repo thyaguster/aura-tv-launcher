@@ -6,9 +6,13 @@ import com.auratv.launcher.data.model.LauncherConfig
 import com.auratv.launcher.data.model.RowConfig
 import com.auratv.launcher.data.model.RowStyle
 import com.auratv.launcher.data.model.defaultWidgets
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.ByteArrayInputStream
@@ -25,6 +29,8 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
         ignoreUnknownKeys = true
         encodeDefaults = true
     }
+
+    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val configFile = File(context.filesDir, "config.json")
     val customBannersDir = File(context.filesDir, "custom_banners").apply { mkdirs() }
@@ -211,8 +217,9 @@ class ConfigRepository(private val context: Context, private val appDiscovery: A
     }
 
     private fun save(cfg: LauncherConfig) {
-        runCatching {
-            configFile.writeText(json.encodeToString(cfg))
+        val serialized = runCatching { json.encodeToString(cfg) }.getOrNull() ?: return
+        ioScope.launch {
+            runCatching { configFile.writeText(serialized) }
         }
     }
 

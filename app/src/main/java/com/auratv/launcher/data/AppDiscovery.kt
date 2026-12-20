@@ -9,6 +9,12 @@ import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.util.LruCache
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.drawable.toBitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import java.io.ByteArrayOutputStream
 
@@ -22,6 +28,31 @@ data class InstalledAppInfo(
 
 class AppDiscovery(private val context: Context) {
     private val pm: PackageManager = context.packageManager
+
+    // In-memory LRU cache of decoded app banners/icons so Home, Menu, and All Apps scroll at a locked 60fps
+    private val visualCache = LruCache<String, Pair<ImageBitmap, Boolean>>(96)
+
+    fun getCachedVisual(packageName: String): Pair<ImageBitmap, Boolean>? = visualCache.get(packageName)
+
+    suspend fun loadCachedVisual(packageName: String): Pair<ImageBitmap, Boolean>? {
+        visualCache.get(packageName)?.let { return it }
+        return withContext(Dispatchers.IO) {
+            val raw = loadAppVisual(packageName) ?: return@withContext null
+            val (drawable, isBanner) = raw
+            val w = if (isBanner) 360 else 160
+            val h = if (isBanner) 202 else 160
+            runCatching {
+                val img = drawable.toBitmap(w, h).asImageBitmap()
+                val entry = img to isBanner
+                visualCache.put(packageName, entry)
+                entry
+            }.getOrNull()
+        }
+    }
+
+    fun clearVisualCache() {
+        visualCache.evictAll()
+    }
 
     fun getInstalledApps(): List<InstalledAppInfo> {
         val ownPkg = context.packageName
