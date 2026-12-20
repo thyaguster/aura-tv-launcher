@@ -404,27 +404,24 @@ fun HomeScreen(
                         )
                     }
                 }
-            } else {
-            LazyColumn(
+            } else if (!showAllAppsSheet) {
+            Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .focusProperties { canFocus = !showAllAppsSheet },
-                userScrollEnabled = false,
-                contentPadding = PaddingValues(
-                    horizontal = 44.dp + safeMargin,
-                    vertical = 14.dp + safeMargin
-                ),
+                    .padding(
+                        horizontal = 44.dp + safeMargin,
+                        vertical = 14.dp + safeMargin
+                    ),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 // Top Widget Area (bounded height so widgets can never overlap or push app rows off-screen)
-                item(key = "top_widgets") {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 276.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Top
-                    ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 276.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Top
+                ) {
                         val leftWidgets = config.widgets
                             .filter { it.enabled && it.slot == WidgetSlot.LEFT }
                             .sortedBy { it.order }
@@ -441,8 +438,7 @@ fun HomeScreen(
                                     WidgetType.CLOCK -> ClockWidget(theme = config.theme)
                                     WidgetType.WEATHER -> Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                        modifier = Modifier.focusProperties { canFocus = !lockToApps }
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
                                         WeatherWidget(
                                             cityName = w.weather.cityName,
@@ -450,10 +446,11 @@ fun HomeScreen(
                                             glassOpacity = config.theme.widgetOpacity,
                                             accentColor = accentColor,
                                             showFrame = config.theme.showWidgetFrame,
-                                            onClick = { showWeatherDetail = true }
+                                            onClick = if (lockToApps) null else { { showWeatherDetail = true } }
                                         )
                                         SettingsIconButton(
                                             accentColor = accentColor,
+                                            enabled = !lockToApps,
                                             onClick = { showQuickMenu = true },
                                             modifier = Modifier.focusRequester(topBarFocus)
                                         )
@@ -464,11 +461,12 @@ fun HomeScreen(
                                         accentColor = accentColor,
                                         showPanelBadge = config.theme.showPanelBadge,
                                         showFrame = config.theme.showWidgetFrame,
-                                        onClick = {
-                                            settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
-                                            showLocalSettings = true
-                                        },
-                                        modifier = Modifier.focusProperties { canFocus = !lockToApps }
+                                        onClick = if (lockToApps) null else {
+                                            {
+                                                settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.REMOTE
+                                                showLocalSettings = true
+                                            }
+                                        }
                                     )
                                     WidgetType.FOOTBALL -> FootballFixturesWidget(
                                         matches = matches,
@@ -547,9 +545,6 @@ fun HomeScreen(
                             }
                         }
                     }
-                }
-
-                item { Spacer(Modifier.height(0.dp)) }
 
                 // App Rows (Hero, Dock, Custom Rows) — fixed on screen so nothing shifts or centers unexpectedly
                 val visibleRows = config.rows.filter { r -> r.items.any { !it.hidden } }
@@ -557,48 +552,46 @@ fun HomeScreen(
                 val lastRowId = visibleRows.lastOrNull()?.id
                 visibleRows.forEach { row ->
                     val visibleItems = row.items.filterNot { it.hidden }
-                    item(key = "row_${row.id}") {
-                        Box(
-                            modifier = Modifier.onPreviewKeyEvent { ev ->
-                                if (config.theme.showAllAppsBelowDock &&
-                                    !showAllAppsSheet &&
-                                    row.id == lastRowId &&
-                                    ev.type == KeyEventType.KeyDown &&
-                                    ev.key == Key.DirectionDown
-                                ) {
-                                    showAllAppsSheet = true
-                                    true
-                                } else {
-                                    false
-                                }
+                    Box(
+                        modifier = Modifier.onPreviewKeyEvent { ev ->
+                            if (config.theme.showAllAppsBelowDock &&
+                                !showAllAppsSheet &&
+                                row.id == lastRowId &&
+                                ev.type == KeyEventType.KeyDown &&
+                                ev.key == Key.DirectionDown
+                            ) {
+                                showAllAppsSheet = true
+                                true
+                            } else {
+                                false
                             }
-                        ) {
-                            AppRowSection(
-                                row = row,
-                                visibleItems = visibleItems,
-                                app = app,
-                                appLabelMap = appLabelMap,
-                                accentColor = accentColor,
-                                theme = config.theme,
-                                imageVersion = imageVersion,
-                                firstTileFocusRequester = if (row.id == firstRowId) firstAppFocus else null,
-                                onLaunch = ::launchApp,
-                                tileFocusRequesters = tileFocusRequesters,
-                                onTileFocused = { key ->
-                                    lastFocusedTileKey = key
-                                    if (topControlsUnlocked) topControlsUnlocked = false
-                                },
-                                onLongPress = { idx, tile, label ->
-                                    contextTarget = ContextMenuTarget(
-                                        rowId = row.id,
-                                        index = idx,
-                                        rowSize = visibleItems.size,
-                                        tile = tile,
-                                        label = label
-                                    )
-                                }
-                            )
                         }
+                    ) {
+                        AppRowSection(
+                            row = row,
+                            visibleItems = visibleItems,
+                            app = app,
+                            appLabelMap = appLabelMap,
+                            accentColor = accentColor,
+                            theme = config.theme,
+                            imageVersion = imageVersion,
+                            firstTileFocusRequester = if (row.id == firstRowId) firstAppFocus else null,
+                            onLaunch = ::launchApp,
+                            tileFocusRequesters = tileFocusRequesters,
+                            onTileFocused = { key ->
+                                lastFocusedTileKey = key
+                                if (topControlsUnlocked) topControlsUnlocked = false
+                            },
+                            onLongPress = { idx, tile, label ->
+                                contextTarget = ContextMenuTarget(
+                                    rowId = row.id,
+                                    index = idx,
+                                    rowSize = visibleItems.size,
+                                    tile = tile,
+                                    label = label
+                                )
+                            }
+                        )
                     }
                 }
             }
@@ -884,6 +877,7 @@ private fun AppRowSection(
 @Composable
 private fun SettingsIconButton(
     accentColor: Color,
+    enabled: Boolean = true,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -901,7 +895,10 @@ private fun SettingsIconButton(
                 color = if (focused) accentColor else Color.White.copy(alpha = 0.12f),
                 shape = RoundedCornerShape(16.dp)
             )
-            .clickable(interactionSource = src, indication = null, onClick = onClick)
+            .then(
+                if (enabled) Modifier.clickable(interactionSource = src, indication = null, onClick = onClick)
+                else Modifier
+            )
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
