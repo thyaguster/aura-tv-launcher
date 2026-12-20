@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -82,6 +84,7 @@ fun AppTileCard(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onFocused: (() -> Unit)? = null,
+    tileFocusRequester: FocusRequester? = null,
     modifier: Modifier = Modifier
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -221,6 +224,10 @@ fun AppTileCard(
                         else -> false
                     }
                 }
+                .then(
+                    if (tileFocusRequester != null) Modifier.focusRequester(tileFocusRequester)
+                    else Modifier
+                )
                 .combinedClickable(
                     interactionSource = interactionSource,
                     indication = null,

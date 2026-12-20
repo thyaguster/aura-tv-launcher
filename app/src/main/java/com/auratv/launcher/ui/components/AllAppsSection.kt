@@ -197,13 +197,8 @@ fun AllAppsGridRow(
                 labelVisibility = LabelVisibility.ALWAYS,
                 onClick = { onLaunch(info.packageName) },
                 onLongClick = { onPinToFirstRow(info.packageName) },
-                modifier = Modifier
-                    .weight(1f)
-                    .then(
-                        if (idx == 0 && firstTileFocusRequester != null) {
-                            Modifier.focusRequester(firstTileFocusRequester)
-                        } else Modifier
-                    )
+                tileFocusRequester = if (idx == 0) firstTileFocusRequester else null,
+                modifier = Modifier.weight(1f)
             )
         }
         repeat((columns - appsChunk.size).coerceAtLeast(0)) {

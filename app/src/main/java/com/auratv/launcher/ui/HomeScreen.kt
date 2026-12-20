@@ -204,8 +204,11 @@ fun HomeScreen(
     }
 
     fun focusLastOrFirstApp() {
-        val target = lastFocusedTileKey?.let { tileFocusRequesters[it] } ?: firstAppFocus
-        runCatching { target.requestFocus() }
+        val last = lastFocusedTileKey?.let { tileFocusRequesters[it] }
+        val focused = last != null && runCatching { last.requestFocus() }.isSuccess
+        if (!focused) {
+            runCatching { firstAppFocus.requestFocus() }
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -835,9 +838,8 @@ private fun AppRowSection(
                         onClick = { onLaunch(tile.packageName) },
                         onLongClick = { onLongPress(index, tile, label) },
                         onFocused = { onTileFocused?.invoke(tileKey) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .focusRequester(tileRequester)
+                        tileFocusRequester = tileRequester,
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }
@@ -870,9 +872,8 @@ private fun AppRowSection(
                         onClick = { onLaunch(tile.packageName) },
                         onLongClick = { onLongPress(index, tile, label) },
                         onFocused = { onTileFocused?.invoke(tileKey) },
-                        modifier = Modifier
-                            .width(cardWidth)
-                            .focusRequester(tileRequester)
+                        tileFocusRequester = tileRequester,
+                        modifier = Modifier.width(cardWidth)
                     )
                 }
             }
