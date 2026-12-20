@@ -440,6 +440,73 @@ fun TileContextDialog(
 }
 
 @Composable
+fun AllAppsContextDialog(
+    appLabel: String,
+    packageName: String,
+    rows: List<RowConfig>,
+    accentColor: Color,
+    onDismiss: () -> Unit,
+    onLaunch: () -> Unit,
+    onAddToRow: (String) -> Unit
+) {
+    val context = LocalContext.current
+    var hasSeenFreshOkDown by remember { mutableStateOf(false) }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(360.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(Color(0xFF0F172A))
+                .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(20.dp))
+                .onPreviewKeyEvent { ev ->
+                    val isOkKey = ev.key == Key.DirectionCenter ||
+                        ev.key == Key.Enter ||
+                        ev.key == Key.NumPadEnter
+                    if (!isOkKey) return@onPreviewKeyEvent false
+                    when (ev.type) {
+                        KeyEventType.KeyDown -> {
+                            if (ev.nativeKeyEvent.repeatCount == 0) {
+                                hasSeenFreshOkDown = true
+                                false
+                            } else !hasSeenFreshOkDown
+                        }
+                        KeyEventType.KeyUp -> !hasSeenFreshOkDown
+                        else -> false
+                    }
+                }
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(appLabel, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(packageName, color = Color.White.copy(alpha = 0.5f), fontSize = 11.sp)
+            Spacer(Modifier.height(6.dp))
+
+            SimpleModalItem("Launch", accentColor) { onLaunch(); onDismiss() }
+            rows.forEach { row ->
+                val alreadyIn = row.items.any { it.packageName == packageName && !it.hidden }
+                val label = if (alreadyIn) "In ${row.title} ✓" else "Add to ${row.title}"
+                SimpleModalItem(label, accentColor) {
+                    if (!alreadyIn) onAddToRow(row.id)
+                    onDismiss()
+                }
+            }
+            SimpleModalItem("App Info / Uninstall", accentColor) {
+                onDismiss()
+                runCatching {
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                        data = Uri.fromParts("package", packageName, null)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    context.startActivity(intent)
+                }
+            }
+            SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f), onDismiss)
+        }
+    }
+}
+
+@Composable
 private fun ActionPillButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     label: String,

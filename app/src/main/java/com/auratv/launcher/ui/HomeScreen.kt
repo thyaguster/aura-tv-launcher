@@ -152,6 +152,7 @@ fun HomeScreen(
     var settingsInitialTab by remember { mutableStateOf(com.auratv.launcher.ui.components.SettingsTab.CLOCK) }
     var showWeatherDetail by remember { mutableStateOf(false) }
     var contextTarget by remember { mutableStateOf<ContextMenuTarget?>(null) }
+    var allAppsContextTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
 
     // All Apps slide-up drawer state (kept separate from the fixed Home screen so nothing ever shifts or scrolls!)
     var showAllAppsSheet by remember { mutableStateOf(false) }
@@ -220,6 +221,7 @@ fun HomeScreen(
             showLocalSettings = false
             showWeatherDetail = false
             contextTarget = null
+            allAppsContextTarget = null
             topControlsUnlocked = false
             delay(80L)
             focusLastOrFirstApp()
@@ -655,8 +657,8 @@ fun HomeScreen(
                                         launchApp(pkg)
                                     },
                                     onPinToFirstRow = { pkg ->
-                                        val firstRow = config.rows.firstOrNull()?.id ?: return@AllAppsGridRow
-                                        app.configRepository.moveTileToRow(pkg, firstRow)
+                                        val label = appLabelMap[pkg] ?: pkg
+                                        allAppsContextTarget = pkg to label
                                     }
                                 )
                             }
@@ -734,6 +736,23 @@ fun HomeScreen(
                     },
                     onHide = {
                         app.configRepository.setTileHidden(target.tile.packageName, true)
+                    }
+                )
+            }
+
+            allAppsContextTarget?.let { (pkg, label) ->
+                com.auratv.launcher.ui.components.AllAppsContextDialog(
+                    appLabel = label,
+                    packageName = pkg,
+                    rows = config.rows,
+                    accentColor = accentColor,
+                    onDismiss = { allAppsContextTarget = null },
+                    onLaunch = {
+                        showAllAppsSheet = false
+                        launchApp(pkg)
+                    },
+                    onAddToRow = { rowId ->
+                        app.configRepository.moveTileToRow(pkg, rowId)
                     }
                 )
             }
