@@ -28,21 +28,36 @@ object OtaUpdateHelper {
 
     suspend fun checkGitHubRelease(repo: String, currentVersion: String): OtaCheckResult =
         withContext(Dispatchers.IO) {
-            val clean = repo.trim().removePrefix("https://github.com/").trim('/')
-            if (!clean.contains('/')) {
+            val raw = repo.trim().trim('/')
+            val apiUrl = when {
+                raw.startsWith("http://", ignoreCase = true) || raw.startsWith("https://", ignoreCase = true) -> {
+                    val uri = runCatching { java.net.URI(raw) }.getOrNull()
+                    val host = uri?.host?.lowercase().orEmpty()
+                    val path = uri?.path?.trim('/')?.removeSuffix(".git").orEmpty()
+                    if (!path.contains('/')) null
+                    else if (host == "github.com") "https://api.github.com/repos/$path/releases/latest"
+                    else {
+                        val portPart = if ((uri?.port ?: -1) > 0) ":${uri!!.port}" else ""
+                        "${uri!!.scheme}://$host$portPart/api/v1/repos/$path/releases/latest"
+                    }
+                }
+                raw.contains('/') -> "https://api.github.com/repos/$raw/releases/latest"
+                else -> null
+            }
+            if (apiUrl == null) {
                 return@withContext OtaCheckResult(
                     currentVersion = currentVersion,
                     latestTag = null,
                     apkDownloadUrl = null,
                     releaseUrl = null,
                     updateAvailable = false,
-                    error = "Set GitHub repo as owner/repo in Web Panel first."
+                    error = "Set OTA repo (owner/repo or Gitea URL) in Web Panel first."
                 )
             }
             runCatching {
                 val req = Request.Builder()
-                    .url("https://api.github.com/repos/$clean/releases/latest")
-                    .header("Accept", "application/vnd.github+json")
+                    .url(apiUrl)
+                    .header("Accept", "application/json")
                     .build()
                 client.newCall(req).execute().use { resp ->
                     if (!resp.isSuccessful) {

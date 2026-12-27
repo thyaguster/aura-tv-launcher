@@ -1123,8 +1123,8 @@
         <label>Extra Stock Launcher Packages to Override (comma-separated, optional)
           <input type="text" id="thCustomStockPackages" placeholder="e.g. com.oem.launcher, com.box.home" oninput="config.theme.customStockLauncherPackages=this.value.split(',').map(s=>s.trim()).filter(Boolean)" />
         </label>
-        <label>GitHub OTA Repo (optional, owner/repo)
-          <input type="text" id="thOtaRepo" placeholder="e.g. yourname/aura-tv-launcher" oninput="config.theme.otaRepo=this.value.trim()" />
+        <label>OTA Repo (GitHub owner/repo or Gitea URL)
+          <input type="text" id="thOtaRepo" placeholder="owner/repo or https://192.168.10.20:9446/tiago/aura-tv-launcher" oninput="config.theme.otaRepo=this.value.trim()" />
         </label>
       </div>
       <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">

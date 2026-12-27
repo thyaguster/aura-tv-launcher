@@ -995,7 +995,7 @@ fun LocalSettingsDialog(
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     Text(
-                                        "Updates (GitHub Releases OTA)",
+                                        "Updates (GitHub / Gitea Releases OTA)",
                                         color = Color.White,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold
