@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AuraTV Launcher — Tile Style Mockups</title>
+<title>AuraTV Launcher — Themed Icon Tile Mockups</title>
 <style>
   :root {
     --bg: #06090f;
-    --surface: rgba(15, 23, 42, 0.78);
     --border: rgba(255, 255, 255, 0.12);
     --text: #f8fafc;
     --muted: #94a3b8;
@@ -25,7 +24,17 @@
   }
   main { max-width: 1120px; margin: 0 auto; }
   h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.4px; }
-  p.sub { margin: 0 0 28px; color: var(--muted); font-size: 14px; }
+  p.sub { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; color: #cbd5e1;
+  }
+  .legend-item svg { width: 16px; height: 16px; color: var(--c); }
   .section { margin-bottom: 34px; }
   .section-head {
     display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px;
@@ -61,26 +70,26 @@
     background: color-mix(in srgb, var(--c) 16%, transparent);
     display: grid; place-items: center;
     box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
-    font-weight: 800; font-size: 18px; color: #fff;
+    color: #fff;
   }
-  .neon .title { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+  .neon .icon-ring svg { width: 22px; height: 22px; }
+  .neon .title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
   .neon .tag { font-size: 9px; font-weight: 700; letter-spacing: 2.2px; color: var(--c); text-transform: uppercase; }
 
-  /* STYLE 2: MONOGRAM EDITORIAL */
+  /* STYLE 2: WATERMARK ICON EDITORIAL */
   .monogram {
     background: linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, #090d16), #05070c);
     border: 1px solid rgba(255,255,255,0.12);
     padding: 16px;
     display: flex; flex-direction: column; justify-content: flex-end;
   }
-  .monogram .wm {
-    position: absolute; right: -8px; top: -22px;
-    font-size: 124px; font-weight: 900; line-height: 1;
-    color: var(--c); opacity: 0.16; pointer-events: none;
-    letter-spacing: -4px;
+  .monogram .wm-icon {
+    position: absolute; right: 10px; top: 8px;
+    width: 96px; height: 96px;
+    color: var(--c); opacity: 0.18; pointer-events: none;
   }
   .monogram .bar { width: 26px; height: 3px; border-radius: 99px; background: var(--c); margin-bottom: 8px; }
-  .monogram .title { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+  .monogram .title { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; }
   .monogram .tag { font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
 
   /* STYLE 3: FULL GRADIENT */
@@ -90,9 +99,10 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     text-shadow: 0 2px 10px rgba(0,0,0,0.35);
   }
-  .gradient .title { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; color: #fff; }
+  .gradient svg { width: 28px; height: 28px; color: #fff; opacity: 0.95; }
+  .gradient .title { font-size: 19px; font-weight: 900; letter-spacing: -0.4px; color: #fff; }
   .gradient .tag {
-    font-size: 9.5px; font-weight: 800; letter-spacing: 2px;
+    font-size: 9px; font-weight: 800; letter-spacing: 2px;
     background: rgba(0,0,0,0.26); padding: 3px 9px; border-radius: 999px; color: #fff;
   }
 
@@ -104,9 +114,9 @@
   }
   .split .left {
     background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 65%, #000));
-    display: grid; place-items: center;
-    font-size: 26px; font-weight: 900; color: #fff;
+    display: grid; place-items: center; color: #fff;
   }
+  .split .left svg { width: 34px; height: 34px; }
   .split .right {
     padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
   }
@@ -120,70 +130,89 @@
     display: grid; place-items: center;
   }
   .pill .inner {
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 9px;
     padding: 10px 16px; border-radius: 999px;
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.18);
     backdrop-filter: blur(8px);
   }
-  .pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-  .pill .title { font-size: 16px; font-weight: 800; }
+  .pill .inner svg { width: 18px; height: 18px; color: var(--c); }
+  .pill .title { font-size: 15.5px; font-weight: 800; }
 </style>
 </head>
 <body>
 <main>
-  <h1>AuraTV Launcher — Mockup de Novos Estilos de Tiles</h1>
-  <p class="sub">Propostas visuais além dos atuais <strong>Badge</strong> e <strong>Minimal</strong>. Passa o rato por cima para simular o foco na TV.</p>
+  <h1>AuraTV Launcher — Themed Icon Tile Mockups</h1>
+  <p class="sub">Clean vector icons grouped by theme (Sports, Streaming, Live TV, Games/Emulators, Music, Network/VPN). Hover to preview TV focus.</p>
 
-  <section class="section">
-    <div class="section-head"><h2>1. Neon Glass</h2><span>Borda brilhante fina, ícone em moldura néon e glow centrado</span></div>
-    <div class="grid">
-      <div class="tile neon" style="--c:#E50914"><div class="icon-ring">N</div><div class="title">Netflix</div><div class="tag">Cinema</div></div>
-      <div class="tile neon" style="--c:#818CF8"><div class="icon-ring">S</div><div class="title">Stremio</div><div class="tag">Streaming</div></div>
-      <div class="tile neon" style="--c:#22C55E"><div class="icon-ring">ST</div><div class="title">Sport TV</div><div class="tag">Sports</div></div>
-      <div class="tile neon" style="--c:#1DB954"><div class="icon-ring">♫</div><div class="title">Spotify</div><div class="tag">Music</div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>2. Monogram Editorial</h2><span>Inicial gigante em marca de água + barra de destaque e texto alinhado à esquerda</span></div>
-    <div class="grid">
-      <div class="tile monogram" style="--c:#E50914"><div class="wm">N</div><div class="bar"></div><div class="title">Netflix</div><div class="tag">Cinema</div></div>
-      <div class="tile monogram" style="--c:#818CF8"><div class="wm">S</div><div class="bar"></div><div class="title">Stremio</div><div class="tag">Streaming</div></div>
-      <div class="tile monogram" style="--c:#22C55E"><div class="wm">ST</div><div class="bar"></div><div class="title">Sport TV</div><div class="tag">Sports</div></div>
-      <div class="tile monogram" style="--c:#E5A00D"><div class="wm">P</div><div class="bar"></div><div class="title">Plex</div><div class="tag">Media</div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>3. Full Gradient</h2><span>Cartão vibrante de ponta a ponta com contraste alto</span></div>
-    <div class="grid">
-      <div class="tile gradient" style="--c:#E50914"><div class="title">Netflix</div><div class="tag">CINEMA</div></div>
-      <div class="tile gradient" style="--c:#6366F1"><div class="title">Stremio</div><div class="tag">STREAMING</div></div>
-      <div class="tile gradient" style="--c:#16A34A"><div class="title">Sport TV</div><div class="tag">SPORTS</div></div>
-      <div class="tile gradient" style="--c:#0284C7"><div class="title">Kodi</div><div class="tag">MEDIA</div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>4. Split Duotone</h2><span>Bloco colorido à esquerda + fundo escuro limpo à direita</span></div>
-    <div class="grid">
-      <div class="tile split" style="--c:#E50914"><div class="left">N</div><div class="right"><div class="title">Netflix</div><div class="tag">Cinema</div></div></div>
-      <div class="tile split" style="--c:#818CF8"><div class="left">S</div><div class="right"><div class="title">Stremio</div><div class="tag">Streaming</div></div></div>
-      <div class="tile split" style="--c:#22C55E"><div class="left">ST</div><div class="right"><div class="title">Sport TV</div><div class="tag">Sports</div></div></div>
-      <div class="tile split" style="--c:#F97316"><div class="left">RA</div><div class="right"><div class="title">RetroArch</div><div class="tag">Emulator</div></div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>5. Frosted Pill</h2><span>Fundo atmosférico suave com cápsula translúcida centrada</span></div>
-    <div class="grid">
-      <div class="tile pill" style="--c:#E50914"><div class="inner"><div class="dot"></div><div class="title">Netflix</div></div></div>
-      <div class="tile pill" style="--c:#818CF8"><div class="inner"><div class="dot"></div><div class="title">Stremio</div></div></div>
-      <div class="tile pill" style="--c:#22C55E"><div class="inner"><div class="dot"></div><div class="title">Sport TV</div></div></div>
-      <div class="tile pill" style="--c:#1DB954"><div class="inner"><div class="dot"></div><div class="title">Spotify</div></div></div>
-    </div>
-  </section>
+  <div class="legend" id="legend"></div>
+  <div id="sections"></div>
 </main>
+
+<script>
+const ICONS = {
+  streaming: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>`,
+  sports: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0V4Z"/><path d="M6 6H3a2 2 0 0 0 0 4h3"/><path d="M18 6h3a2 2 0 0 1 0 4h-3"/><path d="M12 14v5"/><path d="M8 19h8"/></svg>`,
+  livetv: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="m8 3 4 4 4-4"/><circle cx="17" cy="11" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+  games: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg>`,
+  music: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>`,
+  network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg>`
+};
+
+const SAMPLES = [
+  { name: 'Stremio', tag: 'Streaming', theme: 'streaming', color: '#818CF8' },
+  { name: 'Sport TV', tag: 'Sports', theme: 'sports', color: '#22C55E' },
+  { name: 'TiviMate', tag: 'Live TV', theme: 'livetv', color: '#38BDF8' },
+  { name: 'RetroArch', tag: 'Emulators', theme: 'games', color: '#F97316' }
+];
+
+const EXTRA_LEGEND = [
+  { label: 'Streaming / Cinema', theme: 'streaming', color: '#818CF8' },
+  { label: 'Sports', theme: 'sports', color: '#22C55E' },
+  { label: 'Live TV / Channels', theme: 'livetv', color: '#38BDF8' },
+  { label: 'Games / Emulators', theme: 'games', color: '#F97316' },
+  { label: 'Music / Audio', theme: 'music', color: '#1DB954' },
+  { label: 'VPN / Network', theme: 'network', color: '#14B8A6' }
+];
+
+document.getElementById('legend').innerHTML = EXTRA_LEGEND.map(x =>
+  `<div class="legend-item" style="--c:${x.color}">${ICONS[x.theme]}<span>${x.label}</span></div>`
+).join('');
+
+const STYLES = [
+  {
+    title: '1. Neon Glass',
+    desc: 'Glowing border + themed icon badge + clean title',
+    render: s => `<div class="tile neon" style="--c:${s.color}"><div class="icon-ring">${ICONS[s.theme]}</div><div class="title">${s.name}</div><div class="tag">${s.tag}</div></div>`
+  },
+  {
+    title: '2. Watermark Icon Editorial',
+    desc: 'Large subtle themed icon watermark + crisp left-aligned typography',
+    render: s => `<div class="tile monogram" style="--c:${s.color}"><div class="wm-icon">${ICONS[s.theme]}</div><div class="bar"></div><div class="title">${s.name}</div><div class="tag">${s.tag}</div></div>`
+  },
+  {
+    title: '3. Full Gradient',
+    desc: 'Bold full-bleed gradient + centered themed icon',
+    render: s => `<div class="tile gradient" style="--c:${s.color}">${ICONS[s.theme]}<div class="title">${s.name}</div><div class="tag">${s.tag}</div></div>`
+  },
+  {
+    title: '4. Split Duotone',
+    desc: 'Themed icon block on the left + dark clean panel on the right',
+    render: s => `<div class="tile split" style="--c:${s.color}"><div class="left">${ICONS[s.theme]}</div><div class="right"><div class="title">${s.name}</div><div class="tag">${s.tag}</div></div></div>`
+  },
+  {
+    title: '5. Frosted Pill',
+    desc: 'Atmospheric backdrop + floating frosted glass pill with themed icon',
+    render: s => `<div class="tile pill" style="--c:${s.color}"><div class="inner">${ICONS[s.theme]}<div class="title">${s.name}</div></div></div>`
+  }
+];
+
+document.getElementById('sections').innerHTML = STYLES.map(st => `
+  <section class="section">
+    <div class="section-head"><h2>${st.title}</h2><span>${st.desc}</span></div>
+    <div class="grid">${SAMPLES.map(st.render).join('')}</div>
+  </section>
+`).join('');
+</script>
 </body>
 </html>
