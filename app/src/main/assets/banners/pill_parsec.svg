@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <radialGradient id="glow" cx="25%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#06090F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="#06090F"/>
+  <rect width="320" height="180" fill="url(#glow)"/>
+  <rect x="84" y="64" width="152" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.4"/>
+  <g transform="translate(102,77) scale(1.08)"><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#EC4899" stroke-width="2.1"/><path d="M7 10v4M5 12h4" fill="none" stroke="#EC4899" stroke-width="2.1" stroke-linecap="round"/><circle cx="15.5" cy="10.5" r="1.2" fill="#EC4899"/><circle cx="17.5" cy="13.5" r="1.2" fill="#EC4899"/></g>
+  <text x="138" y="97" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="-0.3" fill="#F8FAFC">Parsec</text>
+</svg>

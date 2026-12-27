@@ -2578,5 +2578,5165 @@
       "speedtest",
       "ookla"
     ]
+  },
+  {
+    "id": "neon_fastnews",
+    "name": "Fast News",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_fastnews.svg",
+    "keywords": [
+      "fastnews",
+      "fast news",
+      "news",
+      "exrcore"
+    ]
+  },
+  {
+    "id": "editorial_fastnews",
+    "name": "Fast News",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_fastnews.svg",
+    "keywords": [
+      "fastnews",
+      "fast news",
+      "news",
+      "exrcore"
+    ]
+  },
+  {
+    "id": "split_fastnews",
+    "name": "Fast News",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_fastnews.svg",
+    "keywords": [
+      "fastnews",
+      "fast news",
+      "news",
+      "exrcore"
+    ]
+  },
+  {
+    "id": "pill_fastnews",
+    "name": "Fast News",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_fastnews.svg",
+    "keywords": [
+      "fastnews",
+      "fast news",
+      "news",
+      "exrcore"
+    ]
+  },
+  {
+    "id": "neon_iptv",
+    "name": "IPTV Live",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_iptv.svg",
+    "keywords": [
+      "iptv",
+      "tivimate",
+      "smarters",
+      "ott",
+      "tv"
+    ]
+  },
+  {
+    "id": "editorial_iptv",
+    "name": "IPTV Live",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_iptv.svg",
+    "keywords": [
+      "iptv",
+      "tivimate",
+      "smarters",
+      "ott",
+      "tv"
+    ]
+  },
+  {
+    "id": "split_iptv",
+    "name": "IPTV Live",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_iptv.svg",
+    "keywords": [
+      "iptv",
+      "tivimate",
+      "smarters",
+      "ott",
+      "tv"
+    ]
+  },
+  {
+    "id": "pill_iptv",
+    "name": "IPTV Live",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_iptv.svg",
+    "keywords": [
+      "iptv",
+      "tivimate",
+      "smarters",
+      "ott",
+      "tv"
+    ]
+  },
+  {
+    "id": "neon_smarttube",
+    "name": "SmartTube Next",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_smarttube.svg",
+    "keywords": [
+      "smarttube",
+      "youtube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "editorial_smarttube",
+    "name": "SmartTube Next",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_smarttube.svg",
+    "keywords": [
+      "smarttube",
+      "youtube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "split_smarttube",
+    "name": "SmartTube Next",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_smarttube.svg",
+    "keywords": [
+      "smarttube",
+      "youtube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "pill_smarttube",
+    "name": "SmartTube Next",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_smarttube.svg",
+    "keywords": [
+      "smarttube",
+      "youtube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "neon_youtube_next",
+    "name": "YouTube Next",
+    "style": "neon",
+    "accent": "#FF2A2A",
+    "url": "/api/presets/neon_youtube_next.svg",
+    "keywords": [
+      "youtube",
+      "smarttube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "editorial_youtube_next",
+    "name": "YouTube Next",
+    "style": "editorial",
+    "accent": "#FF2A2A",
+    "url": "/api/presets/editorial_youtube_next.svg",
+    "keywords": [
+      "youtube",
+      "smarttube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "split_youtube_next",
+    "name": "YouTube Next",
+    "style": "split",
+    "accent": "#FF2A2A",
+    "url": "/api/presets/split_youtube_next.svg",
+    "keywords": [
+      "youtube",
+      "smarttube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "pill_youtube_next",
+    "name": "YouTube Next",
+    "style": "pill",
+    "accent": "#FF2A2A",
+    "url": "/api/presets/pill_youtube_next.svg",
+    "keywords": [
+      "youtube",
+      "smarttube",
+      "next",
+      "yt"
+    ]
+  },
+  {
+    "id": "neon_morphe",
+    "name": "Morphe YouTube",
+    "style": "neon",
+    "accent": "#A855F7",
+    "url": "/api/presets/neon_morphe.svg",
+    "keywords": [
+      "morphe",
+      "youtube",
+      "revanced",
+      "yt"
+    ]
+  },
+  {
+    "id": "editorial_morphe",
+    "name": "Morphe YouTube",
+    "style": "editorial",
+    "accent": "#A855F7",
+    "url": "/api/presets/editorial_morphe.svg",
+    "keywords": [
+      "morphe",
+      "youtube",
+      "revanced",
+      "yt"
+    ]
+  },
+  {
+    "id": "split_morphe",
+    "name": "Morphe YouTube",
+    "style": "split",
+    "accent": "#A855F7",
+    "url": "/api/presets/split_morphe.svg",
+    "keywords": [
+      "morphe",
+      "youtube",
+      "revanced",
+      "yt"
+    ]
+  },
+  {
+    "id": "pill_morphe",
+    "name": "Morphe YouTube",
+    "style": "pill",
+    "accent": "#A855F7",
+    "url": "/api/presets/pill_morphe.svg",
+    "keywords": [
+      "morphe",
+      "youtube",
+      "revanced",
+      "yt"
+    ]
+  },
+  {
+    "id": "neon_stremio",
+    "name": "Stremio",
+    "style": "neon",
+    "accent": "#818CF8",
+    "url": "/api/presets/neon_stremio.svg",
+    "keywords": [
+      "stremio"
+    ]
+  },
+  {
+    "id": "editorial_stremio",
+    "name": "Stremio",
+    "style": "editorial",
+    "accent": "#818CF8",
+    "url": "/api/presets/editorial_stremio.svg",
+    "keywords": [
+      "stremio"
+    ]
+  },
+  {
+    "id": "split_stremio",
+    "name": "Stremio",
+    "style": "split",
+    "accent": "#818CF8",
+    "url": "/api/presets/split_stremio.svg",
+    "keywords": [
+      "stremio"
+    ]
+  },
+  {
+    "id": "pill_stremio",
+    "name": "Stremio",
+    "style": "pill",
+    "accent": "#818CF8",
+    "url": "/api/presets/pill_stremio.svg",
+    "keywords": [
+      "stremio"
+    ]
+  },
+  {
+    "id": "neon_plex",
+    "name": "Plex",
+    "style": "neon",
+    "accent": "#E5A00D",
+    "url": "/api/presets/neon_plex.svg",
+    "keywords": [
+      "plex"
+    ]
+  },
+  {
+    "id": "editorial_plex",
+    "name": "Plex",
+    "style": "editorial",
+    "accent": "#E5A00D",
+    "url": "/api/presets/editorial_plex.svg",
+    "keywords": [
+      "plex"
+    ]
+  },
+  {
+    "id": "split_plex",
+    "name": "Plex",
+    "style": "split",
+    "accent": "#E5A00D",
+    "url": "/api/presets/split_plex.svg",
+    "keywords": [
+      "plex"
+    ]
+  },
+  {
+    "id": "pill_plex",
+    "name": "Plex",
+    "style": "pill",
+    "accent": "#E5A00D",
+    "url": "/api/presets/pill_plex.svg",
+    "keywords": [
+      "plex"
+    ]
+  },
+  {
+    "id": "neon_spotify",
+    "name": "Spotify",
+    "style": "neon",
+    "accent": "#1DB954",
+    "url": "/api/presets/neon_spotify.svg",
+    "keywords": [
+      "spotify",
+      "music"
+    ]
+  },
+  {
+    "id": "editorial_spotify",
+    "name": "Spotify",
+    "style": "editorial",
+    "accent": "#1DB954",
+    "url": "/api/presets/editorial_spotify.svg",
+    "keywords": [
+      "spotify",
+      "music"
+    ]
+  },
+  {
+    "id": "split_spotify",
+    "name": "Spotify",
+    "style": "split",
+    "accent": "#1DB954",
+    "url": "/api/presets/split_spotify.svg",
+    "keywords": [
+      "spotify",
+      "music"
+    ]
+  },
+  {
+    "id": "pill_spotify",
+    "name": "Spotify",
+    "style": "pill",
+    "accent": "#1DB954",
+    "url": "/api/presets/pill_spotify.svg",
+    "keywords": [
+      "spotify",
+      "music"
+    ]
+  },
+  {
+    "id": "neon_prime",
+    "name": "Prime Video",
+    "style": "neon",
+    "accent": "#00A8E1",
+    "url": "/api/presets/neon_prime.svg",
+    "keywords": [
+      "prime",
+      "amazon"
+    ]
+  },
+  {
+    "id": "editorial_prime",
+    "name": "Prime Video",
+    "style": "editorial",
+    "accent": "#00A8E1",
+    "url": "/api/presets/editorial_prime.svg",
+    "keywords": [
+      "prime",
+      "amazon"
+    ]
+  },
+  {
+    "id": "split_prime",
+    "name": "Prime Video",
+    "style": "split",
+    "accent": "#00A8E1",
+    "url": "/api/presets/split_prime.svg",
+    "keywords": [
+      "prime",
+      "amazon"
+    ]
+  },
+  {
+    "id": "pill_prime",
+    "name": "Prime Video",
+    "style": "pill",
+    "accent": "#00A8E1",
+    "url": "/api/presets/pill_prime.svg",
+    "keywords": [
+      "prime",
+      "amazon"
+    ]
+  },
+  {
+    "id": "neon_twitch",
+    "name": "Twitch",
+    "style": "neon",
+    "accent": "#9146FF",
+    "url": "/api/presets/neon_twitch.svg",
+    "keywords": [
+      "twitch"
+    ]
+  },
+  {
+    "id": "editorial_twitch",
+    "name": "Twitch",
+    "style": "editorial",
+    "accent": "#9146FF",
+    "url": "/api/presets/editorial_twitch.svg",
+    "keywords": [
+      "twitch"
+    ]
+  },
+  {
+    "id": "split_twitch",
+    "name": "Twitch",
+    "style": "split",
+    "accent": "#9146FF",
+    "url": "/api/presets/split_twitch.svg",
+    "keywords": [
+      "twitch"
+    ]
+  },
+  {
+    "id": "pill_twitch",
+    "name": "Twitch",
+    "style": "pill",
+    "accent": "#9146FF",
+    "url": "/api/presets/pill_twitch.svg",
+    "keywords": [
+      "twitch"
+    ]
+  },
+  {
+    "id": "neon_dazn",
+    "name": "DAZN",
+    "style": "neon",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/neon_dazn.svg",
+    "keywords": [
+      "dazn",
+      "sport"
+    ]
+  },
+  {
+    "id": "editorial_dazn",
+    "name": "DAZN",
+    "style": "editorial",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/editorial_dazn.svg",
+    "keywords": [
+      "dazn",
+      "sport"
+    ]
+  },
+  {
+    "id": "split_dazn",
+    "name": "DAZN",
+    "style": "split",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/split_dazn.svg",
+    "keywords": [
+      "dazn",
+      "sport"
+    ]
+  },
+  {
+    "id": "pill_dazn",
+    "name": "DAZN",
+    "style": "pill",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/pill_dazn.svg",
+    "keywords": [
+      "dazn",
+      "sport"
+    ]
+  },
+  {
+    "id": "neon_rtpplay",
+    "name": "RTP Play",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_rtpplay.svg",
+    "keywords": [
+      "rtp"
+    ]
+  },
+  {
+    "id": "editorial_rtpplay",
+    "name": "RTP Play",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_rtpplay.svg",
+    "keywords": [
+      "rtp"
+    ]
+  },
+  {
+    "id": "split_rtpplay",
+    "name": "RTP Play",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_rtpplay.svg",
+    "keywords": [
+      "rtp"
+    ]
+  },
+  {
+    "id": "pill_rtpplay",
+    "name": "RTP Play",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_rtpplay.svg",
+    "keywords": [
+      "rtp"
+    ]
+  },
+  {
+    "id": "neon_rumble",
+    "name": "Rumble",
+    "style": "neon",
+    "accent": "#85C742",
+    "url": "/api/presets/neon_rumble.svg",
+    "keywords": [
+      "rumble"
+    ]
+  },
+  {
+    "id": "editorial_rumble",
+    "name": "Rumble",
+    "style": "editorial",
+    "accent": "#85C742",
+    "url": "/api/presets/editorial_rumble.svg",
+    "keywords": [
+      "rumble"
+    ]
+  },
+  {
+    "id": "split_rumble",
+    "name": "Rumble",
+    "style": "split",
+    "accent": "#85C742",
+    "url": "/api/presets/split_rumble.svg",
+    "keywords": [
+      "rumble"
+    ]
+  },
+  {
+    "id": "pill_rumble",
+    "name": "Rumble",
+    "style": "pill",
+    "accent": "#85C742",
+    "url": "/api/presets/pill_rumble.svg",
+    "keywords": [
+      "rumble"
+    ]
+  },
+  {
+    "id": "neon_magellan",
+    "name": "MagellanTV",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_magellan.svg",
+    "keywords": [
+      "magellan"
+    ]
+  },
+  {
+    "id": "editorial_magellan",
+    "name": "MagellanTV",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_magellan.svg",
+    "keywords": [
+      "magellan"
+    ]
+  },
+  {
+    "id": "split_magellan",
+    "name": "MagellanTV",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_magellan.svg",
+    "keywords": [
+      "magellan"
+    ]
+  },
+  {
+    "id": "pill_magellan",
+    "name": "MagellanTV",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_magellan.svg",
+    "keywords": [
+      "magellan"
+    ]
+  },
+  {
+    "id": "neon_netflix",
+    "name": "Netflix",
+    "style": "neon",
+    "accent": "#E50914",
+    "url": "/api/presets/neon_netflix.svg",
+    "keywords": [
+      "netflix"
+    ]
+  },
+  {
+    "id": "editorial_netflix",
+    "name": "Netflix",
+    "style": "editorial",
+    "accent": "#E50914",
+    "url": "/api/presets/editorial_netflix.svg",
+    "keywords": [
+      "netflix"
+    ]
+  },
+  {
+    "id": "split_netflix",
+    "name": "Netflix",
+    "style": "split",
+    "accent": "#E50914",
+    "url": "/api/presets/split_netflix.svg",
+    "keywords": [
+      "netflix"
+    ]
+  },
+  {
+    "id": "pill_netflix",
+    "name": "Netflix",
+    "style": "pill",
+    "accent": "#E50914",
+    "url": "/api/presets/pill_netflix.svg",
+    "keywords": [
+      "netflix"
+    ]
+  },
+  {
+    "id": "neon_disney",
+    "name": "Disney+",
+    "style": "neon",
+    "accent": "#60A5FA",
+    "url": "/api/presets/neon_disney.svg",
+    "keywords": [
+      "disney"
+    ]
+  },
+  {
+    "id": "editorial_disney",
+    "name": "Disney+",
+    "style": "editorial",
+    "accent": "#60A5FA",
+    "url": "/api/presets/editorial_disney.svg",
+    "keywords": [
+      "disney"
+    ]
+  },
+  {
+    "id": "split_disney",
+    "name": "Disney+",
+    "style": "split",
+    "accent": "#60A5FA",
+    "url": "/api/presets/split_disney.svg",
+    "keywords": [
+      "disney"
+    ]
+  },
+  {
+    "id": "pill_disney",
+    "name": "Disney+",
+    "style": "pill",
+    "accent": "#60A5FA",
+    "url": "/api/presets/pill_disney.svg",
+    "keywords": [
+      "disney"
+    ]
+  },
+  {
+    "id": "neon_jellyfin",
+    "name": "Jellyfin",
+    "style": "neon",
+    "accent": "#A855F7",
+    "url": "/api/presets/neon_jellyfin.svg",
+    "keywords": [
+      "jellyfin",
+      "emby"
+    ]
+  },
+  {
+    "id": "editorial_jellyfin",
+    "name": "Jellyfin",
+    "style": "editorial",
+    "accent": "#A855F7",
+    "url": "/api/presets/editorial_jellyfin.svg",
+    "keywords": [
+      "jellyfin",
+      "emby"
+    ]
+  },
+  {
+    "id": "split_jellyfin",
+    "name": "Jellyfin",
+    "style": "split",
+    "accent": "#A855F7",
+    "url": "/api/presets/split_jellyfin.svg",
+    "keywords": [
+      "jellyfin",
+      "emby"
+    ]
+  },
+  {
+    "id": "pill_jellyfin",
+    "name": "Jellyfin",
+    "style": "pill",
+    "accent": "#A855F7",
+    "url": "/api/presets/pill_jellyfin.svg",
+    "keywords": [
+      "jellyfin",
+      "emby"
+    ]
+  },
+  {
+    "id": "neon_kodi",
+    "name": "Kodi",
+    "style": "neon",
+    "accent": "#17B2E7",
+    "url": "/api/presets/neon_kodi.svg",
+    "keywords": [
+      "kodi"
+    ]
+  },
+  {
+    "id": "editorial_kodi",
+    "name": "Kodi",
+    "style": "editorial",
+    "accent": "#17B2E7",
+    "url": "/api/presets/editorial_kodi.svg",
+    "keywords": [
+      "kodi"
+    ]
+  },
+  {
+    "id": "split_kodi",
+    "name": "Kodi",
+    "style": "split",
+    "accent": "#17B2E7",
+    "url": "/api/presets/split_kodi.svg",
+    "keywords": [
+      "kodi"
+    ]
+  },
+  {
+    "id": "pill_kodi",
+    "name": "Kodi",
+    "style": "pill",
+    "accent": "#17B2E7",
+    "url": "/api/presets/pill_kodi.svg",
+    "keywords": [
+      "kodi"
+    ]
+  },
+  {
+    "id": "neon_browser",
+    "name": "Web Browser",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_browser.svg",
+    "keywords": [
+      "browser",
+      "chrome",
+      "firefox",
+      "tvbro"
+    ]
+  },
+  {
+    "id": "editorial_browser",
+    "name": "Web Browser",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_browser.svg",
+    "keywords": [
+      "browser",
+      "chrome",
+      "firefox",
+      "tvbro"
+    ]
+  },
+  {
+    "id": "split_browser",
+    "name": "Web Browser",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_browser.svg",
+    "keywords": [
+      "browser",
+      "chrome",
+      "firefox",
+      "tvbro"
+    ]
+  },
+  {
+    "id": "pill_browser",
+    "name": "Web Browser",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_browser.svg",
+    "keywords": [
+      "browser",
+      "chrome",
+      "firefox",
+      "tvbro"
+    ]
+  },
+  {
+    "id": "neon_nostv",
+    "name": "NOS TV",
+    "style": "neon",
+    "accent": "#F97316",
+    "url": "/api/presets/neon_nostv.svg",
+    "keywords": [
+      "nostv",
+      "nos tv",
+      "pt.nostv"
+    ]
+  },
+  {
+    "id": "editorial_nostv",
+    "name": "NOS TV",
+    "style": "editorial",
+    "accent": "#F97316",
+    "url": "/api/presets/editorial_nostv.svg",
+    "keywords": [
+      "nostv",
+      "nos tv",
+      "pt.nostv"
+    ]
+  },
+  {
+    "id": "split_nostv",
+    "name": "NOS TV",
+    "style": "split",
+    "accent": "#F97316",
+    "url": "/api/presets/split_nostv.svg",
+    "keywords": [
+      "nostv",
+      "nos tv",
+      "pt.nostv"
+    ]
+  },
+  {
+    "id": "pill_nostv",
+    "name": "NOS TV",
+    "style": "pill",
+    "accent": "#F97316",
+    "url": "/api/presets/pill_nostv.svg",
+    "keywords": [
+      "nostv",
+      "nos tv",
+      "pt.nostv"
+    ]
+  },
+  {
+    "id": "neon_opto",
+    "name": "Opto SIC",
+    "style": "neon",
+    "accent": "#E11D48",
+    "url": "/api/presets/neon_opto.svg",
+    "keywords": [
+      "opto",
+      "opta",
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "editorial_opto",
+    "name": "Opto SIC",
+    "style": "editorial",
+    "accent": "#E11D48",
+    "url": "/api/presets/editorial_opto.svg",
+    "keywords": [
+      "opto",
+      "opta",
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "split_opto",
+    "name": "Opto SIC",
+    "style": "split",
+    "accent": "#E11D48",
+    "url": "/api/presets/split_opto.svg",
+    "keywords": [
+      "opto",
+      "opta",
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "pill_opto",
+    "name": "Opto SIC",
+    "style": "pill",
+    "accent": "#E11D48",
+    "url": "/api/presets/pill_opto.svg",
+    "keywords": [
+      "opto",
+      "opta",
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "neon_vlc",
+    "name": "VLC",
+    "style": "neon",
+    "accent": "#F97316",
+    "url": "/api/presets/neon_vlc.svg",
+    "keywords": [
+      "vlc",
+      "videolan"
+    ]
+  },
+  {
+    "id": "editorial_vlc",
+    "name": "VLC",
+    "style": "editorial",
+    "accent": "#F97316",
+    "url": "/api/presets/editorial_vlc.svg",
+    "keywords": [
+      "vlc",
+      "videolan"
+    ]
+  },
+  {
+    "id": "split_vlc",
+    "name": "VLC",
+    "style": "split",
+    "accent": "#F97316",
+    "url": "/api/presets/split_vlc.svg",
+    "keywords": [
+      "vlc",
+      "videolan"
+    ]
+  },
+  {
+    "id": "pill_vlc",
+    "name": "VLC",
+    "style": "pill",
+    "accent": "#F97316",
+    "url": "/api/presets/pill_vlc.svg",
+    "keywords": [
+      "vlc",
+      "videolan"
+    ]
+  },
+  {
+    "id": "neon_fotmob",
+    "name": "FotMob",
+    "style": "neon",
+    "accent": "#10B981",
+    "url": "/api/presets/neon_fotmob.svg",
+    "keywords": [
+      "fotmob",
+      "mobilefootie"
+    ]
+  },
+  {
+    "id": "editorial_fotmob",
+    "name": "FotMob",
+    "style": "editorial",
+    "accent": "#10B981",
+    "url": "/api/presets/editorial_fotmob.svg",
+    "keywords": [
+      "fotmob",
+      "mobilefootie"
+    ]
+  },
+  {
+    "id": "split_fotmob",
+    "name": "FotMob",
+    "style": "split",
+    "accent": "#10B981",
+    "url": "/api/presets/split_fotmob.svg",
+    "keywords": [
+      "fotmob",
+      "mobilefootie"
+    ]
+  },
+  {
+    "id": "pill_fotmob",
+    "name": "FotMob",
+    "style": "pill",
+    "accent": "#10B981",
+    "url": "/api/presets/pill_fotmob.svg",
+    "keywords": [
+      "fotmob",
+      "mobilefootie"
+    ]
+  },
+  {
+    "id": "neon_livechannels",
+    "name": "Live Channels",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_livechannels.svg",
+    "keywords": [
+      "live channels",
+      "google.android.tv"
+    ]
+  },
+  {
+    "id": "editorial_livechannels",
+    "name": "Live Channels",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_livechannels.svg",
+    "keywords": [
+      "live channels",
+      "google.android.tv"
+    ]
+  },
+  {
+    "id": "split_livechannels",
+    "name": "Live Channels",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_livechannels.svg",
+    "keywords": [
+      "live channels",
+      "google.android.tv"
+    ]
+  },
+  {
+    "id": "pill_livechannels",
+    "name": "Live Channels",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_livechannels.svg",
+    "keywords": [
+      "live channels",
+      "google.android.tv"
+    ]
+  },
+  {
+    "id": "neon_geforcenow",
+    "name": "GeForce NOW",
+    "style": "neon",
+    "accent": "#76B900",
+    "url": "/api/presets/neon_geforcenow.svg",
+    "keywords": [
+      "geforce",
+      "tegrazone",
+      "nvidia"
+    ]
+  },
+  {
+    "id": "editorial_geforcenow",
+    "name": "GeForce NOW",
+    "style": "editorial",
+    "accent": "#76B900",
+    "url": "/api/presets/editorial_geforcenow.svg",
+    "keywords": [
+      "geforce",
+      "tegrazone",
+      "nvidia"
+    ]
+  },
+  {
+    "id": "split_geforcenow",
+    "name": "GeForce NOW",
+    "style": "split",
+    "accent": "#76B900",
+    "url": "/api/presets/split_geforcenow.svg",
+    "keywords": [
+      "geforce",
+      "tegrazone",
+      "nvidia"
+    ]
+  },
+  {
+    "id": "pill_geforcenow",
+    "name": "GeForce NOW",
+    "style": "pill",
+    "accent": "#76B900",
+    "url": "/api/presets/pill_geforcenow.svg",
+    "keywords": [
+      "geforce",
+      "tegrazone",
+      "nvidia"
+    ]
+  },
+  {
+    "id": "neon_nordvpn",
+    "name": "NordVPN",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_nordvpn.svg",
+    "keywords": [
+      "nordvpn",
+      "vpn"
+    ]
+  },
+  {
+    "id": "editorial_nordvpn",
+    "name": "NordVPN",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_nordvpn.svg",
+    "keywords": [
+      "nordvpn",
+      "vpn"
+    ]
+  },
+  {
+    "id": "split_nordvpn",
+    "name": "NordVPN",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_nordvpn.svg",
+    "keywords": [
+      "nordvpn",
+      "vpn"
+    ]
+  },
+  {
+    "id": "pill_nordvpn",
+    "name": "NordVPN",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_nordvpn.svg",
+    "keywords": [
+      "nordvpn",
+      "vpn"
+    ]
+  },
+  {
+    "id": "neon_downloader",
+    "name": "Downloader",
+    "style": "neon",
+    "accent": "#F97316",
+    "url": "/api/presets/neon_downloader.svg",
+    "keywords": [
+      "downloader",
+      "esaba"
+    ]
+  },
+  {
+    "id": "editorial_downloader",
+    "name": "Downloader",
+    "style": "editorial",
+    "accent": "#F97316",
+    "url": "/api/presets/editorial_downloader.svg",
+    "keywords": [
+      "downloader",
+      "esaba"
+    ]
+  },
+  {
+    "id": "split_downloader",
+    "name": "Downloader",
+    "style": "split",
+    "accent": "#F97316",
+    "url": "/api/presets/split_downloader.svg",
+    "keywords": [
+      "downloader",
+      "esaba"
+    ]
+  },
+  {
+    "id": "pill_downloader",
+    "name": "Downloader",
+    "style": "pill",
+    "accent": "#F97316",
+    "url": "/api/presets/pill_downloader.svg",
+    "keywords": [
+      "downloader",
+      "esaba"
+    ]
+  },
+  {
+    "id": "neon_xplore",
+    "name": "X-plore",
+    "style": "neon",
+    "accent": "#F59E0B",
+    "url": "/api/presets/neon_xplore.svg",
+    "keywords": [
+      "xplore",
+      "x-plore",
+      "files",
+      "documentsui"
+    ]
+  },
+  {
+    "id": "editorial_xplore",
+    "name": "X-plore",
+    "style": "editorial",
+    "accent": "#F59E0B",
+    "url": "/api/presets/editorial_xplore.svg",
+    "keywords": [
+      "xplore",
+      "x-plore",
+      "files",
+      "documentsui"
+    ]
+  },
+  {
+    "id": "split_xplore",
+    "name": "X-plore",
+    "style": "split",
+    "accent": "#F59E0B",
+    "url": "/api/presets/split_xplore.svg",
+    "keywords": [
+      "xplore",
+      "x-plore",
+      "files",
+      "documentsui"
+    ]
+  },
+  {
+    "id": "pill_xplore",
+    "name": "X-plore",
+    "style": "pill",
+    "accent": "#F59E0B",
+    "url": "/api/presets/pill_xplore.svg",
+    "keywords": [
+      "xplore",
+      "x-plore",
+      "files",
+      "documentsui"
+    ]
+  },
+  {
+    "id": "neon_playstore",
+    "name": "Play Store",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_playstore.svg",
+    "keywords": [
+      "play store",
+      "vending"
+    ]
+  },
+  {
+    "id": "editorial_playstore",
+    "name": "Play Store",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_playstore.svg",
+    "keywords": [
+      "play store",
+      "vending"
+    ]
+  },
+  {
+    "id": "split_playstore",
+    "name": "Play Store",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_playstore.svg",
+    "keywords": [
+      "play store",
+      "vending"
+    ]
+  },
+  {
+    "id": "pill_playstore",
+    "name": "Play Store",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_playstore.svg",
+    "keywords": [
+      "play store",
+      "vending"
+    ]
+  },
+  {
+    "id": "neon_settings",
+    "name": "Settings",
+    "style": "neon",
+    "accent": "#94A3B8",
+    "url": "/api/presets/neon_settings.svg",
+    "keywords": [
+      "settings"
+    ]
+  },
+  {
+    "id": "editorial_settings",
+    "name": "Settings",
+    "style": "editorial",
+    "accent": "#94A3B8",
+    "url": "/api/presets/editorial_settings.svg",
+    "keywords": [
+      "settings"
+    ]
+  },
+  {
+    "id": "split_settings",
+    "name": "Settings",
+    "style": "split",
+    "accent": "#94A3B8",
+    "url": "/api/presets/split_settings.svg",
+    "keywords": [
+      "settings"
+    ]
+  },
+  {
+    "id": "pill_settings",
+    "name": "Settings",
+    "style": "pill",
+    "accent": "#94A3B8",
+    "url": "/api/presets/pill_settings.svg",
+    "keywords": [
+      "settings"
+    ]
+  },
+  {
+    "id": "neon_aptoide",
+    "name": "Aptoide",
+    "style": "neon",
+    "accent": "#F97316",
+    "url": "/api/presets/neon_aptoide.svg",
+    "keywords": [
+      "aptoide"
+    ]
+  },
+  {
+    "id": "editorial_aptoide",
+    "name": "Aptoide",
+    "style": "editorial",
+    "accent": "#F97316",
+    "url": "/api/presets/editorial_aptoide.svg",
+    "keywords": [
+      "aptoide"
+    ]
+  },
+  {
+    "id": "split_aptoide",
+    "name": "Aptoide",
+    "style": "split",
+    "accent": "#F97316",
+    "url": "/api/presets/split_aptoide.svg",
+    "keywords": [
+      "aptoide"
+    ]
+  },
+  {
+    "id": "pill_aptoide",
+    "name": "Aptoide",
+    "style": "pill",
+    "accent": "#F97316",
+    "url": "/api/presets/pill_aptoide.svg",
+    "keywords": [
+      "aptoide"
+    ]
+  },
+  {
+    "id": "neon_buttonmapper",
+    "name": "Button Mapper",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_buttonmapper.svg",
+    "keywords": [
+      "button mapper",
+      "homebutton"
+    ]
+  },
+  {
+    "id": "editorial_buttonmapper",
+    "name": "Button Mapper",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_buttonmapper.svg",
+    "keywords": [
+      "button mapper",
+      "homebutton"
+    ]
+  },
+  {
+    "id": "split_buttonmapper",
+    "name": "Button Mapper",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_buttonmapper.svg",
+    "keywords": [
+      "button mapper",
+      "homebutton"
+    ]
+  },
+  {
+    "id": "pill_buttonmapper",
+    "name": "Button Mapper",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_buttonmapper.svg",
+    "keywords": [
+      "button mapper",
+      "homebutton"
+    ]
+  },
+  {
+    "id": "neon_dolphin",
+    "name": "Dolphin",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_dolphin.svg",
+    "keywords": [
+      "dolphin"
+    ]
+  },
+  {
+    "id": "editorial_dolphin",
+    "name": "Dolphin",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_dolphin.svg",
+    "keywords": [
+      "dolphin"
+    ]
+  },
+  {
+    "id": "split_dolphin",
+    "name": "Dolphin",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_dolphin.svg",
+    "keywords": [
+      "dolphin"
+    ]
+  },
+  {
+    "id": "pill_dolphin",
+    "name": "Dolphin",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_dolphin.svg",
+    "keywords": [
+      "dolphin"
+    ]
+  },
+  {
+    "id": "neon_ppsspp",
+    "name": "PPSSPP",
+    "style": "neon",
+    "accent": "#0EA5E9",
+    "url": "/api/presets/neon_ppsspp.svg",
+    "keywords": [
+      "ppsspp"
+    ]
+  },
+  {
+    "id": "editorial_ppsspp",
+    "name": "PPSSPP",
+    "style": "editorial",
+    "accent": "#0EA5E9",
+    "url": "/api/presets/editorial_ppsspp.svg",
+    "keywords": [
+      "ppsspp"
+    ]
+  },
+  {
+    "id": "split_ppsspp",
+    "name": "PPSSPP",
+    "style": "split",
+    "accent": "#0EA5E9",
+    "url": "/api/presets/split_ppsspp.svg",
+    "keywords": [
+      "ppsspp"
+    ]
+  },
+  {
+    "id": "pill_ppsspp",
+    "name": "PPSSPP",
+    "style": "pill",
+    "accent": "#0EA5E9",
+    "url": "/api/presets/pill_ppsspp.svg",
+    "keywords": [
+      "ppsspp"
+    ]
+  },
+  {
+    "id": "neon_aethersx2",
+    "name": "AetherSX2",
+    "style": "neon",
+    "accent": "#6366F1",
+    "url": "/api/presets/neon_aethersx2.svg",
+    "keywords": [
+      "aethersx2"
+    ]
+  },
+  {
+    "id": "editorial_aethersx2",
+    "name": "AetherSX2",
+    "style": "editorial",
+    "accent": "#6366F1",
+    "url": "/api/presets/editorial_aethersx2.svg",
+    "keywords": [
+      "aethersx2"
+    ]
+  },
+  {
+    "id": "split_aethersx2",
+    "name": "AetherSX2",
+    "style": "split",
+    "accent": "#6366F1",
+    "url": "/api/presets/split_aethersx2.svg",
+    "keywords": [
+      "aethersx2"
+    ]
+  },
+  {
+    "id": "pill_aethersx2",
+    "name": "AetherSX2",
+    "style": "pill",
+    "accent": "#6366F1",
+    "url": "/api/presets/pill_aethersx2.svg",
+    "keywords": [
+      "aethersx2"
+    ]
+  },
+  {
+    "id": "neon_duckstation",
+    "name": "DuckStation",
+    "style": "neon",
+    "accent": "#F59E0B",
+    "url": "/api/presets/neon_duckstation.svg",
+    "keywords": [
+      "duckstation"
+    ]
+  },
+  {
+    "id": "editorial_duckstation",
+    "name": "DuckStation",
+    "style": "editorial",
+    "accent": "#F59E0B",
+    "url": "/api/presets/editorial_duckstation.svg",
+    "keywords": [
+      "duckstation"
+    ]
+  },
+  {
+    "id": "split_duckstation",
+    "name": "DuckStation",
+    "style": "split",
+    "accent": "#F59E0B",
+    "url": "/api/presets/split_duckstation.svg",
+    "keywords": [
+      "duckstation"
+    ]
+  },
+  {
+    "id": "pill_duckstation",
+    "name": "DuckStation",
+    "style": "pill",
+    "accent": "#F59E0B",
+    "url": "/api/presets/pill_duckstation.svg",
+    "keywords": [
+      "duckstation"
+    ]
+  },
+  {
+    "id": "neon_lemuroid",
+    "name": "Lemuroid",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_lemuroid.svg",
+    "keywords": [
+      "lemuroid"
+    ]
+  },
+  {
+    "id": "editorial_lemuroid",
+    "name": "Lemuroid",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_lemuroid.svg",
+    "keywords": [
+      "lemuroid"
+    ]
+  },
+  {
+    "id": "split_lemuroid",
+    "name": "Lemuroid",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_lemuroid.svg",
+    "keywords": [
+      "lemuroid"
+    ]
+  },
+  {
+    "id": "pill_lemuroid",
+    "name": "Lemuroid",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_lemuroid.svg",
+    "keywords": [
+      "lemuroid"
+    ]
+  },
+  {
+    "id": "neon_citra",
+    "name": "Citra",
+    "style": "neon",
+    "accent": "#FB923C",
+    "url": "/api/presets/neon_citra.svg",
+    "keywords": [
+      "citra"
+    ]
+  },
+  {
+    "id": "editorial_citra",
+    "name": "Citra",
+    "style": "editorial",
+    "accent": "#FB923C",
+    "url": "/api/presets/editorial_citra.svg",
+    "keywords": [
+      "citra"
+    ]
+  },
+  {
+    "id": "split_citra",
+    "name": "Citra",
+    "style": "split",
+    "accent": "#FB923C",
+    "url": "/api/presets/split_citra.svg",
+    "keywords": [
+      "citra"
+    ]
+  },
+  {
+    "id": "pill_citra",
+    "name": "Citra",
+    "style": "pill",
+    "accent": "#FB923C",
+    "url": "/api/presets/pill_citra.svg",
+    "keywords": [
+      "citra"
+    ]
+  },
+  {
+    "id": "neon_swiftbackup",
+    "name": "Swift Backup",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_swiftbackup.svg",
+    "keywords": [
+      "swiftbackup",
+      "swift backup",
+      "backup"
+    ]
+  },
+  {
+    "id": "editorial_swiftbackup",
+    "name": "Swift Backup",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_swiftbackup.svg",
+    "keywords": [
+      "swiftbackup",
+      "swift backup",
+      "backup"
+    ]
+  },
+  {
+    "id": "split_swiftbackup",
+    "name": "Swift Backup",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_swiftbackup.svg",
+    "keywords": [
+      "swiftbackup",
+      "swift backup",
+      "backup"
+    ]
+  },
+  {
+    "id": "pill_swiftbackup",
+    "name": "Swift Backup",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_swiftbackup.svg",
+    "keywords": [
+      "swiftbackup",
+      "swift backup",
+      "backup"
+    ]
+  },
+  {
+    "id": "neon_snes9x",
+    "name": "Snes9x EX+",
+    "style": "neon",
+    "accent": "#A855F7",
+    "url": "/api/presets/neon_snes9x.svg",
+    "keywords": [
+      "snes9x",
+      "snes"
+    ]
+  },
+  {
+    "id": "editorial_snes9x",
+    "name": "Snes9x EX+",
+    "style": "editorial",
+    "accent": "#A855F7",
+    "url": "/api/presets/editorial_snes9x.svg",
+    "keywords": [
+      "snes9x",
+      "snes"
+    ]
+  },
+  {
+    "id": "split_snes9x",
+    "name": "Snes9x EX+",
+    "style": "split",
+    "accent": "#A855F7",
+    "url": "/api/presets/split_snes9x.svg",
+    "keywords": [
+      "snes9x",
+      "snes"
+    ]
+  },
+  {
+    "id": "pill_snes9x",
+    "name": "Snes9x EX+",
+    "style": "pill",
+    "accent": "#A855F7",
+    "url": "/api/presets/pill_snes9x.svg",
+    "keywords": [
+      "snes9x",
+      "snes"
+    ]
+  },
+  {
+    "id": "neon_mdemu",
+    "name": "MD.emu",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_mdemu.svg",
+    "keywords": [
+      "mdemu",
+      "md.emu",
+      "megadrive",
+      "genesis"
+    ]
+  },
+  {
+    "id": "editorial_mdemu",
+    "name": "MD.emu",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_mdemu.svg",
+    "keywords": [
+      "mdemu",
+      "md.emu",
+      "megadrive",
+      "genesis"
+    ]
+  },
+  {
+    "id": "split_mdemu",
+    "name": "MD.emu",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_mdemu.svg",
+    "keywords": [
+      "mdemu",
+      "md.emu",
+      "megadrive",
+      "genesis"
+    ]
+  },
+  {
+    "id": "pill_mdemu",
+    "name": "MD.emu",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_mdemu.svg",
+    "keywords": [
+      "mdemu",
+      "md.emu",
+      "megadrive",
+      "genesis"
+    ]
+  },
+  {
+    "id": "neon_redream",
+    "name": "Redream",
+    "style": "neon",
+    "accent": "#F97316",
+    "url": "/api/presets/neon_redream.svg",
+    "keywords": [
+      "redream",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "editorial_redream",
+    "name": "Redream",
+    "style": "editorial",
+    "accent": "#F97316",
+    "url": "/api/presets/editorial_redream.svg",
+    "keywords": [
+      "redream",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "split_redream",
+    "name": "Redream",
+    "style": "split",
+    "accent": "#F97316",
+    "url": "/api/presets/split_redream.svg",
+    "keywords": [
+      "redream",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "pill_redream",
+    "name": "Redream",
+    "style": "pill",
+    "accent": "#F97316",
+    "url": "/api/presets/pill_redream.svg",
+    "keywords": [
+      "redream",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "neon_pizzaboygba",
+    "name": "Pizza Boy GBA",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_pizzaboygba.svg",
+    "keywords": [
+      "pizzaboygba",
+      "gba",
+      "pizzaboy"
+    ]
+  },
+  {
+    "id": "editorial_pizzaboygba",
+    "name": "Pizza Boy GBA",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_pizzaboygba.svg",
+    "keywords": [
+      "pizzaboygba",
+      "gba",
+      "pizzaboy"
+    ]
+  },
+  {
+    "id": "split_pizzaboygba",
+    "name": "Pizza Boy GBA",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_pizzaboygba.svg",
+    "keywords": [
+      "pizzaboygba",
+      "gba",
+      "pizzaboy"
+    ]
+  },
+  {
+    "id": "pill_pizzaboygba",
+    "name": "Pizza Boy GBA",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_pizzaboygba.svg",
+    "keywords": [
+      "pizzaboygba",
+      "gba",
+      "pizzaboy"
+    ]
+  },
+  {
+    "id": "neon_pizzaboypro",
+    "name": "Pizza Boy Pro",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_pizzaboypro.svg",
+    "keywords": [
+      "pizzaboypro",
+      "pizzaboy",
+      "gb"
+    ]
+  },
+  {
+    "id": "editorial_pizzaboypro",
+    "name": "Pizza Boy Pro",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_pizzaboypro.svg",
+    "keywords": [
+      "pizzaboypro",
+      "pizzaboy",
+      "gb"
+    ]
+  },
+  {
+    "id": "split_pizzaboypro",
+    "name": "Pizza Boy Pro",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_pizzaboypro.svg",
+    "keywords": [
+      "pizzaboypro",
+      "pizzaboy",
+      "gb"
+    ]
+  },
+  {
+    "id": "pill_pizzaboypro",
+    "name": "Pizza Boy Pro",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_pizzaboypro.svg",
+    "keywords": [
+      "pizzaboypro",
+      "pizzaboy",
+      "gb"
+    ]
+  },
+  {
+    "id": "neon_skyline",
+    "name": "Skyline",
+    "style": "neon",
+    "accent": "#06B6D4",
+    "url": "/api/presets/neon_skyline.svg",
+    "keywords": [
+      "skyline",
+      "switch"
+    ]
+  },
+  {
+    "id": "editorial_skyline",
+    "name": "Skyline",
+    "style": "editorial",
+    "accent": "#06B6D4",
+    "url": "/api/presets/editorial_skyline.svg",
+    "keywords": [
+      "skyline",
+      "switch"
+    ]
+  },
+  {
+    "id": "split_skyline",
+    "name": "Skyline",
+    "style": "split",
+    "accent": "#06B6D4",
+    "url": "/api/presets/split_skyline.svg",
+    "keywords": [
+      "skyline",
+      "switch"
+    ]
+  },
+  {
+    "id": "pill_skyline",
+    "name": "Skyline",
+    "style": "pill",
+    "accent": "#06B6D4",
+    "url": "/api/presets/pill_skyline.svg",
+    "keywords": [
+      "skyline",
+      "switch"
+    ]
+  },
+  {
+    "id": "neon_aida64",
+    "name": "AIDA64",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_aida64.svg",
+    "keywords": [
+      "aida64",
+      "finalwire",
+      "sysinfo"
+    ]
+  },
+  {
+    "id": "editorial_aida64",
+    "name": "AIDA64",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_aida64.svg",
+    "keywords": [
+      "aida64",
+      "finalwire",
+      "sysinfo"
+    ]
+  },
+  {
+    "id": "split_aida64",
+    "name": "AIDA64",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_aida64.svg",
+    "keywords": [
+      "aida64",
+      "finalwire",
+      "sysinfo"
+    ]
+  },
+  {
+    "id": "pill_aida64",
+    "name": "AIDA64",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_aida64.svg",
+    "keywords": [
+      "aida64",
+      "finalwire",
+      "sysinfo"
+    ]
+  },
+  {
+    "id": "neon_matvt",
+    "name": "MATVT",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_matvt.svg",
+    "keywords": [
+      "matvt",
+      "mouse",
+      "virresh"
+    ]
+  },
+  {
+    "id": "editorial_matvt",
+    "name": "MATVT",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_matvt.svg",
+    "keywords": [
+      "matvt",
+      "mouse",
+      "virresh"
+    ]
+  },
+  {
+    "id": "split_matvt",
+    "name": "MATVT",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_matvt.svg",
+    "keywords": [
+      "matvt",
+      "mouse",
+      "virresh"
+    ]
+  },
+  {
+    "id": "pill_matvt",
+    "name": "MATVT",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_matvt.svg",
+    "keywords": [
+      "matvt",
+      "mouse",
+      "virresh"
+    ]
+  },
+  {
+    "id": "neon_screenfilter",
+    "name": "Screen Filter",
+    "style": "neon",
+    "accent": "#6366F1",
+    "url": "/api/presets/neon_screenfilter.svg",
+    "keywords": [
+      "screenfilter",
+      "screen filter",
+      "dim"
+    ]
+  },
+  {
+    "id": "editorial_screenfilter",
+    "name": "Screen Filter",
+    "style": "editorial",
+    "accent": "#6366F1",
+    "url": "/api/presets/editorial_screenfilter.svg",
+    "keywords": [
+      "screenfilter",
+      "screen filter",
+      "dim"
+    ]
+  },
+  {
+    "id": "split_screenfilter",
+    "name": "Screen Filter",
+    "style": "split",
+    "accent": "#6366F1",
+    "url": "/api/presets/split_screenfilter.svg",
+    "keywords": [
+      "screenfilter",
+      "screen filter",
+      "dim"
+    ]
+  },
+  {
+    "id": "pill_screenfilter",
+    "name": "Screen Filter",
+    "style": "pill",
+    "accent": "#6366F1",
+    "url": "/api/presets/pill_screenfilter.svg",
+    "keywords": [
+      "screenfilter",
+      "screen filter",
+      "dim"
+    ]
+  },
+  {
+    "id": "neon_vysor",
+    "name": "Vysor",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_vysor.svg",
+    "keywords": [
+      "vysor",
+      "koushikdutta"
+    ]
+  },
+  {
+    "id": "editorial_vysor",
+    "name": "Vysor",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_vysor.svg",
+    "keywords": [
+      "vysor",
+      "koushikdutta"
+    ]
+  },
+  {
+    "id": "split_vysor",
+    "name": "Vysor",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_vysor.svg",
+    "keywords": [
+      "vysor",
+      "koushikdutta"
+    ]
+  },
+  {
+    "id": "pill_vysor",
+    "name": "Vysor",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_vysor.svg",
+    "keywords": [
+      "vysor",
+      "koushikdutta"
+    ]
+  },
+  {
+    "id": "neon_projectivy",
+    "name": "Projectivy",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_projectivy.svg",
+    "keywords": [
+      "projectivy",
+      "projengmenu",
+      "spocky"
+    ]
+  },
+  {
+    "id": "editorial_projectivy",
+    "name": "Projectivy",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_projectivy.svg",
+    "keywords": [
+      "projectivy",
+      "projengmenu",
+      "spocky"
+    ]
+  },
+  {
+    "id": "split_projectivy",
+    "name": "Projectivy",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_projectivy.svg",
+    "keywords": [
+      "projectivy",
+      "projengmenu",
+      "spocky"
+    ]
+  },
+  {
+    "id": "pill_projectivy",
+    "name": "Projectivy",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_projectivy.svg",
+    "keywords": [
+      "projectivy",
+      "projengmenu",
+      "spocky"
+    ]
+  },
+  {
+    "id": "neon_launchermanager",
+    "name": "Launcher Mgr",
+    "style": "neon",
+    "accent": "#F59E0B",
+    "url": "/api/presets/neon_launchermanager.svg",
+    "keywords": [
+      "launchermanager",
+      "wolf",
+      "lm"
+    ]
+  },
+  {
+    "id": "editorial_launchermanager",
+    "name": "Launcher Mgr",
+    "style": "editorial",
+    "accent": "#F59E0B",
+    "url": "/api/presets/editorial_launchermanager.svg",
+    "keywords": [
+      "launchermanager",
+      "wolf",
+      "lm"
+    ]
+  },
+  {
+    "id": "split_launchermanager",
+    "name": "Launcher Mgr",
+    "style": "split",
+    "accent": "#F59E0B",
+    "url": "/api/presets/split_launchermanager.svg",
+    "keywords": [
+      "launchermanager",
+      "wolf",
+      "lm"
+    ]
+  },
+  {
+    "id": "pill_launchermanager",
+    "name": "Launcher Mgr",
+    "style": "pill",
+    "accent": "#F59E0B",
+    "url": "/api/presets/pill_launchermanager.svg",
+    "keywords": [
+      "launchermanager",
+      "wolf",
+      "lm"
+    ]
+  },
+  {
+    "id": "neon_sideloadchannel",
+    "name": "Sideload Ch.",
+    "style": "neon",
+    "accent": "#10B981",
+    "url": "/api/presets/neon_sideloadchannel.svg",
+    "keywords": [
+      "sideloadchannel",
+      "dxidev"
+    ]
+  },
+  {
+    "id": "editorial_sideloadchannel",
+    "name": "Sideload Ch.",
+    "style": "editorial",
+    "accent": "#10B981",
+    "url": "/api/presets/editorial_sideloadchannel.svg",
+    "keywords": [
+      "sideloadchannel",
+      "dxidev"
+    ]
+  },
+  {
+    "id": "split_sideloadchannel",
+    "name": "Sideload Ch.",
+    "style": "split",
+    "accent": "#10B981",
+    "url": "/api/presets/split_sideloadchannel.svg",
+    "keywords": [
+      "sideloadchannel",
+      "dxidev"
+    ]
+  },
+  {
+    "id": "pill_sideloadchannel",
+    "name": "Sideload Ch.",
+    "style": "pill",
+    "accent": "#10B981",
+    "url": "/api/presets/pill_sideloadchannel.svg",
+    "keywords": [
+      "sideloadchannel",
+      "dxidev"
+    ]
+  },
+  {
+    "id": "neon_tvweb",
+    "name": "TVWeb",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_tvweb.svg",
+    "keywords": [
+      "tvweb",
+      "rarity"
+    ]
+  },
+  {
+    "id": "editorial_tvweb",
+    "name": "TVWeb",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_tvweb.svg",
+    "keywords": [
+      "tvweb",
+      "rarity"
+    ]
+  },
+  {
+    "id": "split_tvweb",
+    "name": "TVWeb",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_tvweb.svg",
+    "keywords": [
+      "tvweb",
+      "rarity"
+    ]
+  },
+  {
+    "id": "pill_tvweb",
+    "name": "TVWeb",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_tvweb.svg",
+    "keywords": [
+      "tvweb",
+      "rarity"
+    ]
+  },
+  {
+    "id": "neon_googletv",
+    "name": "Google TV",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_googletv.svg",
+    "keywords": [
+      "googletv",
+      "videos",
+      "google tv"
+    ]
+  },
+  {
+    "id": "editorial_googletv",
+    "name": "Google TV",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_googletv.svg",
+    "keywords": [
+      "googletv",
+      "videos",
+      "google tv"
+    ]
+  },
+  {
+    "id": "split_googletv",
+    "name": "Google TV",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_googletv.svg",
+    "keywords": [
+      "googletv",
+      "videos",
+      "google tv"
+    ]
+  },
+  {
+    "id": "pill_googletv",
+    "name": "Google TV",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_googletv.svg",
+    "keywords": [
+      "googletv",
+      "videos",
+      "google tv"
+    ]
+  },
+  {
+    "id": "neon_playgames",
+    "name": "Play Games",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_playgames.svg",
+    "keywords": [
+      "playgames",
+      "play games"
+    ]
+  },
+  {
+    "id": "editorial_playgames",
+    "name": "Play Games",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_playgames.svg",
+    "keywords": [
+      "playgames",
+      "play games"
+    ]
+  },
+  {
+    "id": "split_playgames",
+    "name": "Play Games",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_playgames.svg",
+    "keywords": [
+      "playgames",
+      "play games"
+    ]
+  },
+  {
+    "id": "pill_playgames",
+    "name": "Play Games",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_playgames.svg",
+    "keywords": [
+      "playgames",
+      "play games"
+    ]
+  },
+  {
+    "id": "neon_morphe_mgr",
+    "name": "Morphe Mgr",
+    "style": "neon",
+    "accent": "#A855F7",
+    "url": "/api/presets/neon_morphe_mgr.svg",
+    "keywords": [
+      "morphe.manager",
+      "morphe manager"
+    ]
+  },
+  {
+    "id": "editorial_morphe_mgr",
+    "name": "Morphe Mgr",
+    "style": "editorial",
+    "accent": "#A855F7",
+    "url": "/api/presets/editorial_morphe_mgr.svg",
+    "keywords": [
+      "morphe.manager",
+      "morphe manager"
+    ]
+  },
+  {
+    "id": "split_morphe_mgr",
+    "name": "Morphe Mgr",
+    "style": "split",
+    "accent": "#A855F7",
+    "url": "/api/presets/split_morphe_mgr.svg",
+    "keywords": [
+      "morphe.manager",
+      "morphe manager"
+    ]
+  },
+  {
+    "id": "pill_morphe_mgr",
+    "name": "Morphe Mgr",
+    "style": "pill",
+    "accent": "#A855F7",
+    "url": "/api/presets/pill_morphe_mgr.svg",
+    "keywords": [
+      "morphe.manager",
+      "morphe manager"
+    ]
+  },
+  {
+    "id": "neon_clockweather",
+    "name": "Clock Weather",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_clockweather.svg",
+    "keywords": [
+      "transparentclockweather",
+      "droid27"
+    ]
+  },
+  {
+    "id": "editorial_clockweather",
+    "name": "Clock Weather",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_clockweather.svg",
+    "keywords": [
+      "transparentclockweather",
+      "droid27"
+    ]
+  },
+  {
+    "id": "split_clockweather",
+    "name": "Clock Weather",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_clockweather.svg",
+    "keywords": [
+      "transparentclockweather",
+      "droid27"
+    ]
+  },
+  {
+    "id": "pill_clockweather",
+    "name": "Clock Weather",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_clockweather.svg",
+    "keywords": [
+      "transparentclockweather",
+      "droid27"
+    ]
+  },
+  {
+    "id": "neon_hbomax",
+    "name": "Max",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_hbomax.svg",
+    "keywords": [
+      "hbomax",
+      "hbo",
+      "max"
+    ]
+  },
+  {
+    "id": "editorial_hbomax",
+    "name": "Max",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_hbomax.svg",
+    "keywords": [
+      "hbomax",
+      "hbo",
+      "max"
+    ]
+  },
+  {
+    "id": "split_hbomax",
+    "name": "Max",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_hbomax.svg",
+    "keywords": [
+      "hbomax",
+      "hbo",
+      "max"
+    ]
+  },
+  {
+    "id": "pill_hbomax",
+    "name": "Max",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_hbomax.svg",
+    "keywords": [
+      "hbomax",
+      "hbo",
+      "max"
+    ]
+  },
+  {
+    "id": "neon_appletv",
+    "name": "Apple TV+",
+    "style": "neon",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/neon_appletv.svg",
+    "keywords": [
+      "appletv",
+      "apple tv",
+      "atve"
+    ]
+  },
+  {
+    "id": "editorial_appletv",
+    "name": "Apple TV+",
+    "style": "editorial",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/editorial_appletv.svg",
+    "keywords": [
+      "appletv",
+      "apple tv",
+      "atve"
+    ]
+  },
+  {
+    "id": "split_appletv",
+    "name": "Apple TV+",
+    "style": "split",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/split_appletv.svg",
+    "keywords": [
+      "appletv",
+      "apple tv",
+      "atve"
+    ]
+  },
+  {
+    "id": "pill_appletv",
+    "name": "Apple TV+",
+    "style": "pill",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/pill_appletv.svg",
+    "keywords": [
+      "appletv",
+      "apple tv",
+      "atve"
+    ]
+  },
+  {
+    "id": "neon_paramount",
+    "name": "Paramount+",
+    "style": "neon",
+    "accent": "#2563EB",
+    "url": "/api/presets/neon_paramount.svg",
+    "keywords": [
+      "paramount",
+      "cbs"
+    ]
+  },
+  {
+    "id": "editorial_paramount",
+    "name": "Paramount+",
+    "style": "editorial",
+    "accent": "#2563EB",
+    "url": "/api/presets/editorial_paramount.svg",
+    "keywords": [
+      "paramount",
+      "cbs"
+    ]
+  },
+  {
+    "id": "split_paramount",
+    "name": "Paramount+",
+    "style": "split",
+    "accent": "#2563EB",
+    "url": "/api/presets/split_paramount.svg",
+    "keywords": [
+      "paramount",
+      "cbs"
+    ]
+  },
+  {
+    "id": "pill_paramount",
+    "name": "Paramount+",
+    "style": "pill",
+    "accent": "#2563EB",
+    "url": "/api/presets/pill_paramount.svg",
+    "keywords": [
+      "paramount",
+      "cbs"
+    ]
+  },
+  {
+    "id": "neon_peacock",
+    "name": "Peacock",
+    "style": "neon",
+    "accent": "#FACC15",
+    "url": "/api/presets/neon_peacock.svg",
+    "keywords": [
+      "peacock",
+      "nbc"
+    ]
+  },
+  {
+    "id": "editorial_peacock",
+    "name": "Peacock",
+    "style": "editorial",
+    "accent": "#FACC15",
+    "url": "/api/presets/editorial_peacock.svg",
+    "keywords": [
+      "peacock",
+      "nbc"
+    ]
+  },
+  {
+    "id": "split_peacock",
+    "name": "Peacock",
+    "style": "split",
+    "accent": "#FACC15",
+    "url": "/api/presets/split_peacock.svg",
+    "keywords": [
+      "peacock",
+      "nbc"
+    ]
+  },
+  {
+    "id": "pill_peacock",
+    "name": "Peacock",
+    "style": "pill",
+    "accent": "#FACC15",
+    "url": "/api/presets/pill_peacock.svg",
+    "keywords": [
+      "peacock",
+      "nbc"
+    ]
+  },
+  {
+    "id": "neon_crunchyroll",
+    "name": "Crunchyroll",
+    "style": "neon",
+    "accent": "#F97316",
+    "url": "/api/presets/neon_crunchyroll.svg",
+    "keywords": [
+      "crunchyroll",
+      "anime"
+    ]
+  },
+  {
+    "id": "editorial_crunchyroll",
+    "name": "Crunchyroll",
+    "style": "editorial",
+    "accent": "#F97316",
+    "url": "/api/presets/editorial_crunchyroll.svg",
+    "keywords": [
+      "crunchyroll",
+      "anime"
+    ]
+  },
+  {
+    "id": "split_crunchyroll",
+    "name": "Crunchyroll",
+    "style": "split",
+    "accent": "#F97316",
+    "url": "/api/presets/split_crunchyroll.svg",
+    "keywords": [
+      "crunchyroll",
+      "anime"
+    ]
+  },
+  {
+    "id": "pill_crunchyroll",
+    "name": "Crunchyroll",
+    "style": "pill",
+    "accent": "#F97316",
+    "url": "/api/presets/pill_crunchyroll.svg",
+    "keywords": [
+      "crunchyroll",
+      "anime"
+    ]
+  },
+  {
+    "id": "neon_tubi",
+    "name": "Tubi",
+    "style": "neon",
+    "accent": "#F43F5E",
+    "url": "/api/presets/neon_tubi.svg",
+    "keywords": [
+      "tubi"
+    ]
+  },
+  {
+    "id": "editorial_tubi",
+    "name": "Tubi",
+    "style": "editorial",
+    "accent": "#F43F5E",
+    "url": "/api/presets/editorial_tubi.svg",
+    "keywords": [
+      "tubi"
+    ]
+  },
+  {
+    "id": "split_tubi",
+    "name": "Tubi",
+    "style": "split",
+    "accent": "#F43F5E",
+    "url": "/api/presets/split_tubi.svg",
+    "keywords": [
+      "tubi"
+    ]
+  },
+  {
+    "id": "pill_tubi",
+    "name": "Tubi",
+    "style": "pill",
+    "accent": "#F43F5E",
+    "url": "/api/presets/pill_tubi.svg",
+    "keywords": [
+      "tubi"
+    ]
+  },
+  {
+    "id": "neon_plutotv",
+    "name": "Pluto TV",
+    "style": "neon",
+    "accent": "#FACC15",
+    "url": "/api/presets/neon_plutotv.svg",
+    "keywords": [
+      "plutotv",
+      "pluto"
+    ]
+  },
+  {
+    "id": "editorial_plutotv",
+    "name": "Pluto TV",
+    "style": "editorial",
+    "accent": "#FACC15",
+    "url": "/api/presets/editorial_plutotv.svg",
+    "keywords": [
+      "plutotv",
+      "pluto"
+    ]
+  },
+  {
+    "id": "split_plutotv",
+    "name": "Pluto TV",
+    "style": "split",
+    "accent": "#FACC15",
+    "url": "/api/presets/split_plutotv.svg",
+    "keywords": [
+      "plutotv",
+      "pluto"
+    ]
+  },
+  {
+    "id": "pill_plutotv",
+    "name": "Pluto TV",
+    "style": "pill",
+    "accent": "#FACC15",
+    "url": "/api/presets/pill_plutotv.svg",
+    "keywords": [
+      "plutotv",
+      "pluto"
+    ]
+  },
+  {
+    "id": "neon_skyshowtime",
+    "name": "SkyShowtime",
+    "style": "neon",
+    "accent": "#EC4899",
+    "url": "/api/presets/neon_skyshowtime.svg",
+    "keywords": [
+      "skyshowtime",
+      "sky"
+    ]
+  },
+  {
+    "id": "editorial_skyshowtime",
+    "name": "SkyShowtime",
+    "style": "editorial",
+    "accent": "#EC4899",
+    "url": "/api/presets/editorial_skyshowtime.svg",
+    "keywords": [
+      "skyshowtime",
+      "sky"
+    ]
+  },
+  {
+    "id": "split_skyshowtime",
+    "name": "SkyShowtime",
+    "style": "split",
+    "accent": "#EC4899",
+    "url": "/api/presets/split_skyshowtime.svg",
+    "keywords": [
+      "skyshowtime",
+      "sky"
+    ]
+  },
+  {
+    "id": "pill_skyshowtime",
+    "name": "SkyShowtime",
+    "style": "pill",
+    "accent": "#EC4899",
+    "url": "/api/presets/pill_skyshowtime.svg",
+    "keywords": [
+      "skyshowtime",
+      "sky"
+    ]
+  },
+  {
+    "id": "neon_tivimate",
+    "name": "TiviMate",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_tivimate.svg",
+    "keywords": [
+      "tivimate",
+      "ar.tvplayer"
+    ]
+  },
+  {
+    "id": "editorial_tivimate",
+    "name": "TiviMate",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_tivimate.svg",
+    "keywords": [
+      "tivimate",
+      "ar.tvplayer"
+    ]
+  },
+  {
+    "id": "split_tivimate",
+    "name": "TiviMate",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_tivimate.svg",
+    "keywords": [
+      "tivimate",
+      "ar.tvplayer"
+    ]
+  },
+  {
+    "id": "pill_tivimate",
+    "name": "TiviMate",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_tivimate.svg",
+    "keywords": [
+      "tivimate",
+      "ar.tvplayer"
+    ]
+  },
+  {
+    "id": "neon_emby",
+    "name": "Emby",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_emby.svg",
+    "keywords": [
+      "emby"
+    ]
+  },
+  {
+    "id": "editorial_emby",
+    "name": "Emby",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_emby.svg",
+    "keywords": [
+      "emby"
+    ]
+  },
+  {
+    "id": "split_emby",
+    "name": "Emby",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_emby.svg",
+    "keywords": [
+      "emby"
+    ]
+  },
+  {
+    "id": "pill_emby",
+    "name": "Emby",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_emby.svg",
+    "keywords": [
+      "emby"
+    ]
+  },
+  {
+    "id": "neon_retroarch",
+    "name": "RetroArch",
+    "style": "neon",
+    "accent": "#60A5FA",
+    "url": "/api/presets/neon_retroarch.svg",
+    "keywords": [
+      "retroarch",
+      "libretro"
+    ]
+  },
+  {
+    "id": "editorial_retroarch",
+    "name": "RetroArch",
+    "style": "editorial",
+    "accent": "#60A5FA",
+    "url": "/api/presets/editorial_retroarch.svg",
+    "keywords": [
+      "retroarch",
+      "libretro"
+    ]
+  },
+  {
+    "id": "split_retroarch",
+    "name": "RetroArch",
+    "style": "split",
+    "accent": "#60A5FA",
+    "url": "/api/presets/split_retroarch.svg",
+    "keywords": [
+      "retroarch",
+      "libretro"
+    ]
+  },
+  {
+    "id": "pill_retroarch",
+    "name": "RetroArch",
+    "style": "pill",
+    "accent": "#60A5FA",
+    "url": "/api/presets/pill_retroarch.svg",
+    "keywords": [
+      "retroarch",
+      "libretro"
+    ]
+  },
+  {
+    "id": "neon_moonlight",
+    "name": "Moonlight",
+    "style": "neon",
+    "accent": "#818CF8",
+    "url": "/api/presets/neon_moonlight.svg",
+    "keywords": [
+      "moonlight",
+      "limelight"
+    ]
+  },
+  {
+    "id": "editorial_moonlight",
+    "name": "Moonlight",
+    "style": "editorial",
+    "accent": "#818CF8",
+    "url": "/api/presets/editorial_moonlight.svg",
+    "keywords": [
+      "moonlight",
+      "limelight"
+    ]
+  },
+  {
+    "id": "split_moonlight",
+    "name": "Moonlight",
+    "style": "split",
+    "accent": "#818CF8",
+    "url": "/api/presets/split_moonlight.svg",
+    "keywords": [
+      "moonlight",
+      "limelight"
+    ]
+  },
+  {
+    "id": "pill_moonlight",
+    "name": "Moonlight",
+    "style": "pill",
+    "accent": "#818CF8",
+    "url": "/api/presets/pill_moonlight.svg",
+    "keywords": [
+      "moonlight",
+      "limelight"
+    ]
+  },
+  {
+    "id": "neon_steamlink",
+    "name": "Steam Link",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_steamlink.svg",
+    "keywords": [
+      "steamlink",
+      "steam"
+    ]
+  },
+  {
+    "id": "editorial_steamlink",
+    "name": "Steam Link",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_steamlink.svg",
+    "keywords": [
+      "steamlink",
+      "steam"
+    ]
+  },
+  {
+    "id": "split_steamlink",
+    "name": "Steam Link",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_steamlink.svg",
+    "keywords": [
+      "steamlink",
+      "steam"
+    ]
+  },
+  {
+    "id": "pill_steamlink",
+    "name": "Steam Link",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_steamlink.svg",
+    "keywords": [
+      "steamlink",
+      "steam"
+    ]
+  },
+  {
+    "id": "neon_xbox",
+    "name": "Xbox",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_xbox.svg",
+    "keywords": [
+      "xbox",
+      "gamepass"
+    ]
+  },
+  {
+    "id": "editorial_xbox",
+    "name": "Xbox",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_xbox.svg",
+    "keywords": [
+      "xbox",
+      "gamepass"
+    ]
+  },
+  {
+    "id": "split_xbox",
+    "name": "Xbox",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_xbox.svg",
+    "keywords": [
+      "xbox",
+      "gamepass"
+    ]
+  },
+  {
+    "id": "pill_xbox",
+    "name": "Xbox",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_xbox.svg",
+    "keywords": [
+      "xbox",
+      "gamepass"
+    ]
+  },
+  {
+    "id": "neon_psremote",
+    "name": "PS Remote",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_psremote.svg",
+    "keywords": [
+      "chiaki",
+      "psplay",
+      "playstation",
+      "psremote"
+    ]
+  },
+  {
+    "id": "editorial_psremote",
+    "name": "PS Remote",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_psremote.svg",
+    "keywords": [
+      "chiaki",
+      "psplay",
+      "playstation",
+      "psremote"
+    ]
+  },
+  {
+    "id": "split_psremote",
+    "name": "PS Remote",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_psremote.svg",
+    "keywords": [
+      "chiaki",
+      "psplay",
+      "playstation",
+      "psremote"
+    ]
+  },
+  {
+    "id": "pill_psremote",
+    "name": "PS Remote",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_psremote.svg",
+    "keywords": [
+      "chiaki",
+      "psplay",
+      "playstation",
+      "psremote"
+    ]
+  },
+  {
+    "id": "neon_syncler",
+    "name": "Syncler",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_syncler.svg",
+    "keywords": [
+      "syncler"
+    ]
+  },
+  {
+    "id": "editorial_syncler",
+    "name": "Syncler",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_syncler.svg",
+    "keywords": [
+      "syncler"
+    ]
+  },
+  {
+    "id": "split_syncler",
+    "name": "Syncler",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_syncler.svg",
+    "keywords": [
+      "syncler"
+    ]
+  },
+  {
+    "id": "pill_syncler",
+    "name": "Syncler",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_syncler.svg",
+    "keywords": [
+      "syncler"
+    ]
+  },
+  {
+    "id": "neon_cinemahd",
+    "name": "Cinema HD",
+    "style": "neon",
+    "accent": "#F59E0B",
+    "url": "/api/presets/neon_cinemahd.svg",
+    "keywords": [
+      "cinemahd",
+      "cinema hd"
+    ]
+  },
+  {
+    "id": "editorial_cinemahd",
+    "name": "Cinema HD",
+    "style": "editorial",
+    "accent": "#F59E0B",
+    "url": "/api/presets/editorial_cinemahd.svg",
+    "keywords": [
+      "cinemahd",
+      "cinema hd"
+    ]
+  },
+  {
+    "id": "split_cinemahd",
+    "name": "Cinema HD",
+    "style": "split",
+    "accent": "#F59E0B",
+    "url": "/api/presets/split_cinemahd.svg",
+    "keywords": [
+      "cinemahd",
+      "cinema hd"
+    ]
+  },
+  {
+    "id": "pill_cinemahd",
+    "name": "Cinema HD",
+    "style": "pill",
+    "accent": "#F59E0B",
+    "url": "/api/presets/pill_cinemahd.svg",
+    "keywords": [
+      "cinemahd",
+      "cinema hd"
+    ]
+  },
+  {
+    "id": "neon_surfshark",
+    "name": "Surfshark",
+    "style": "neon",
+    "accent": "#14B8A6",
+    "url": "/api/presets/neon_surfshark.svg",
+    "keywords": [
+      "surfshark",
+      "vpn"
+    ]
+  },
+  {
+    "id": "editorial_surfshark",
+    "name": "Surfshark",
+    "style": "editorial",
+    "accent": "#14B8A6",
+    "url": "/api/presets/editorial_surfshark.svg",
+    "keywords": [
+      "surfshark",
+      "vpn"
+    ]
+  },
+  {
+    "id": "split_surfshark",
+    "name": "Surfshark",
+    "style": "split",
+    "accent": "#14B8A6",
+    "url": "/api/presets/split_surfshark.svg",
+    "keywords": [
+      "surfshark",
+      "vpn"
+    ]
+  },
+  {
+    "id": "pill_surfshark",
+    "name": "Surfshark",
+    "style": "pill",
+    "accent": "#14B8A6",
+    "url": "/api/presets/pill_surfshark.svg",
+    "keywords": [
+      "surfshark",
+      "vpn"
+    ]
+  },
+  {
+    "id": "neon_protonvpn",
+    "name": "Proton VPN",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_protonvpn.svg",
+    "keywords": [
+      "protonvpn",
+      "proton"
+    ]
+  },
+  {
+    "id": "editorial_protonvpn",
+    "name": "Proton VPN",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_protonvpn.svg",
+    "keywords": [
+      "protonvpn",
+      "proton"
+    ]
+  },
+  {
+    "id": "split_protonvpn",
+    "name": "Proton VPN",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_protonvpn.svg",
+    "keywords": [
+      "protonvpn",
+      "proton"
+    ]
+  },
+  {
+    "id": "pill_protonvpn",
+    "name": "Proton VPN",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_protonvpn.svg",
+    "keywords": [
+      "protonvpn",
+      "proton"
+    ]
+  },
+  {
+    "id": "neon_expressvpn",
+    "name": "ExpressVPN",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_expressvpn.svg",
+    "keywords": [
+      "expressvpn"
+    ]
+  },
+  {
+    "id": "editorial_expressvpn",
+    "name": "ExpressVPN",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_expressvpn.svg",
+    "keywords": [
+      "expressvpn"
+    ]
+  },
+  {
+    "id": "split_expressvpn",
+    "name": "ExpressVPN",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_expressvpn.svg",
+    "keywords": [
+      "expressvpn"
+    ]
+  },
+  {
+    "id": "pill_expressvpn",
+    "name": "ExpressVPN",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_expressvpn.svg",
+    "keywords": [
+      "expressvpn"
+    ]
+  },
+  {
+    "id": "neon_tailscale",
+    "name": "Tailscale",
+    "style": "neon",
+    "accent": "#60A5FA",
+    "url": "/api/presets/neon_tailscale.svg",
+    "keywords": [
+      "tailscale"
+    ]
+  },
+  {
+    "id": "editorial_tailscale",
+    "name": "Tailscale",
+    "style": "editorial",
+    "accent": "#60A5FA",
+    "url": "/api/presets/editorial_tailscale.svg",
+    "keywords": [
+      "tailscale"
+    ]
+  },
+  {
+    "id": "split_tailscale",
+    "name": "Tailscale",
+    "style": "split",
+    "accent": "#60A5FA",
+    "url": "/api/presets/split_tailscale.svg",
+    "keywords": [
+      "tailscale"
+    ]
+  },
+  {
+    "id": "pill_tailscale",
+    "name": "Tailscale",
+    "style": "pill",
+    "accent": "#60A5FA",
+    "url": "/api/presets/pill_tailscale.svg",
+    "keywords": [
+      "tailscale"
+    ]
+  },
+  {
+    "id": "neon_sendfiles",
+    "name": "Send Files",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_sendfiles.svg",
+    "keywords": [
+      "sendfiles",
+      "sfptt"
+    ]
+  },
+  {
+    "id": "editorial_sendfiles",
+    "name": "Send Files",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_sendfiles.svg",
+    "keywords": [
+      "sendfiles",
+      "sfptt"
+    ]
+  },
+  {
+    "id": "split_sendfiles",
+    "name": "Send Files",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_sendfiles.svg",
+    "keywords": [
+      "sendfiles",
+      "sfptt"
+    ]
+  },
+  {
+    "id": "pill_sendfiles",
+    "name": "Send Files",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_sendfiles.svg",
+    "keywords": [
+      "sendfiles",
+      "sfptt"
+    ]
+  },
+  {
+    "id": "neon_aerialviews",
+    "name": "Aerial Views",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_aerialviews.svg",
+    "keywords": [
+      "aerial",
+      "aerialviews"
+    ]
+  },
+  {
+    "id": "editorial_aerialviews",
+    "name": "Aerial Views",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_aerialviews.svg",
+    "keywords": [
+      "aerial",
+      "aerialviews"
+    ]
+  },
+  {
+    "id": "split_aerialviews",
+    "name": "Aerial Views",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_aerialviews.svg",
+    "keywords": [
+      "aerial",
+      "aerialviews"
+    ]
+  },
+  {
+    "id": "pill_aerialviews",
+    "name": "Aerial Views",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_aerialviews.svg",
+    "keywords": [
+      "aerial",
+      "aerialviews"
+    ]
+  },
+  {
+    "id": "neon_soundcloud",
+    "name": "SoundCloud",
+    "style": "neon",
+    "accent": "#F97316",
+    "url": "/api/presets/neon_soundcloud.svg",
+    "keywords": [
+      "soundcloud"
+    ]
+  },
+  {
+    "id": "editorial_soundcloud",
+    "name": "SoundCloud",
+    "style": "editorial",
+    "accent": "#F97316",
+    "url": "/api/presets/editorial_soundcloud.svg",
+    "keywords": [
+      "soundcloud"
+    ]
+  },
+  {
+    "id": "split_soundcloud",
+    "name": "SoundCloud",
+    "style": "split",
+    "accent": "#F97316",
+    "url": "/api/presets/split_soundcloud.svg",
+    "keywords": [
+      "soundcloud"
+    ]
+  },
+  {
+    "id": "pill_soundcloud",
+    "name": "SoundCloud",
+    "style": "pill",
+    "accent": "#F97316",
+    "url": "/api/presets/pill_soundcloud.svg",
+    "keywords": [
+      "soundcloud"
+    ]
+  },
+  {
+    "id": "neon_tidal",
+    "name": "TIDAL",
+    "style": "neon",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/neon_tidal.svg",
+    "keywords": [
+      "tidal"
+    ]
+  },
+  {
+    "id": "editorial_tidal",
+    "name": "TIDAL",
+    "style": "editorial",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/editorial_tidal.svg",
+    "keywords": [
+      "tidal"
+    ]
+  },
+  {
+    "id": "split_tidal",
+    "name": "TIDAL",
+    "style": "split",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/split_tidal.svg",
+    "keywords": [
+      "tidal"
+    ]
+  },
+  {
+    "id": "pill_tidal",
+    "name": "TIDAL",
+    "style": "pill",
+    "accent": "#E2E8F0",
+    "url": "/api/presets/pill_tidal.svg",
+    "keywords": [
+      "tidal"
+    ]
+  },
+  {
+    "id": "neon_deezer",
+    "name": "Deezer",
+    "style": "neon",
+    "accent": "#A855F7",
+    "url": "/api/presets/neon_deezer.svg",
+    "keywords": [
+      "deezer"
+    ]
+  },
+  {
+    "id": "editorial_deezer",
+    "name": "Deezer",
+    "style": "editorial",
+    "accent": "#A855F7",
+    "url": "/api/presets/editorial_deezer.svg",
+    "keywords": [
+      "deezer"
+    ]
+  },
+  {
+    "id": "split_deezer",
+    "name": "Deezer",
+    "style": "split",
+    "accent": "#A855F7",
+    "url": "/api/presets/split_deezer.svg",
+    "keywords": [
+      "deezer"
+    ]
+  },
+  {
+    "id": "pill_deezer",
+    "name": "Deezer",
+    "style": "pill",
+    "accent": "#A855F7",
+    "url": "/api/presets/pill_deezer.svg",
+    "keywords": [
+      "deezer"
+    ]
+  },
+  {
+    "id": "neon_bbciplayer",
+    "name": "BBC iPlayer",
+    "style": "neon",
+    "accent": "#EC4899",
+    "url": "/api/presets/neon_bbciplayer.svg",
+    "keywords": [
+      "iplayer",
+      "bbc"
+    ]
+  },
+  {
+    "id": "editorial_bbciplayer",
+    "name": "BBC iPlayer",
+    "style": "editorial",
+    "accent": "#EC4899",
+    "url": "/api/presets/editorial_bbciplayer.svg",
+    "keywords": [
+      "iplayer",
+      "bbc"
+    ]
+  },
+  {
+    "id": "split_bbciplayer",
+    "name": "BBC iPlayer",
+    "style": "split",
+    "accent": "#EC4899",
+    "url": "/api/presets/split_bbciplayer.svg",
+    "keywords": [
+      "iplayer",
+      "bbc"
+    ]
+  },
+  {
+    "id": "pill_bbciplayer",
+    "name": "BBC iPlayer",
+    "style": "pill",
+    "accent": "#EC4899",
+    "url": "/api/presets/pill_bbciplayer.svg",
+    "keywords": [
+      "iplayer",
+      "bbc"
+    ]
+  },
+  {
+    "id": "neon_mubi",
+    "name": "MUBI",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_mubi.svg",
+    "keywords": [
+      "mubi"
+    ]
+  },
+  {
+    "id": "editorial_mubi",
+    "name": "MUBI",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_mubi.svg",
+    "keywords": [
+      "mubi"
+    ]
+  },
+  {
+    "id": "split_mubi",
+    "name": "MUBI",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_mubi.svg",
+    "keywords": [
+      "mubi"
+    ]
+  },
+  {
+    "id": "pill_mubi",
+    "name": "MUBI",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_mubi.svg",
+    "keywords": [
+      "mubi"
+    ]
+  },
+  {
+    "id": "neon_curiosity",
+    "name": "Curiosity",
+    "style": "neon",
+    "accent": "#F59E0B",
+    "url": "/api/presets/neon_curiosity.svg",
+    "keywords": [
+      "curiosity",
+      "curiositystream"
+    ]
+  },
+  {
+    "id": "editorial_curiosity",
+    "name": "Curiosity",
+    "style": "editorial",
+    "accent": "#F59E0B",
+    "url": "/api/presets/editorial_curiosity.svg",
+    "keywords": [
+      "curiosity",
+      "curiositystream"
+    ]
+  },
+  {
+    "id": "split_curiosity",
+    "name": "Curiosity",
+    "style": "split",
+    "accent": "#F59E0B",
+    "url": "/api/presets/split_curiosity.svg",
+    "keywords": [
+      "curiosity",
+      "curiositystream"
+    ]
+  },
+  {
+    "id": "pill_curiosity",
+    "name": "Curiosity",
+    "style": "pill",
+    "accent": "#F59E0B",
+    "url": "/api/presets/pill_curiosity.svg",
+    "keywords": [
+      "curiosity",
+      "curiositystream"
+    ]
+  },
+  {
+    "id": "neon_nebula",
+    "name": "Nebula",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_nebula.svg",
+    "keywords": [
+      "nebula"
+    ]
+  },
+  {
+    "id": "editorial_nebula",
+    "name": "Nebula",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_nebula.svg",
+    "keywords": [
+      "nebula"
+    ]
+  },
+  {
+    "id": "split_nebula",
+    "name": "Nebula",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_nebula.svg",
+    "keywords": [
+      "nebula"
+    ]
+  },
+  {
+    "id": "pill_nebula",
+    "name": "Nebula",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_nebula.svg",
+    "keywords": [
+      "nebula"
+    ]
+  },
+  {
+    "id": "neon_f1tv",
+    "name": "F1 TV",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_f1tv.svg",
+    "keywords": [
+      "f1tv",
+      "formula1",
+      "f1"
+    ]
+  },
+  {
+    "id": "editorial_f1tv",
+    "name": "F1 TV",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_f1tv.svg",
+    "keywords": [
+      "f1tv",
+      "formula1",
+      "f1"
+    ]
+  },
+  {
+    "id": "split_f1tv",
+    "name": "F1 TV",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_f1tv.svg",
+    "keywords": [
+      "f1tv",
+      "formula1",
+      "f1"
+    ]
+  },
+  {
+    "id": "pill_f1tv",
+    "name": "F1 TV",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_f1tv.svg",
+    "keywords": [
+      "f1tv",
+      "formula1",
+      "f1"
+    ]
+  },
+  {
+    "id": "neon_nba",
+    "name": "NBA",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_nba.svg",
+    "keywords": [
+      "nba"
+    ]
+  },
+  {
+    "id": "editorial_nba",
+    "name": "NBA",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_nba.svg",
+    "keywords": [
+      "nba"
+    ]
+  },
+  {
+    "id": "split_nba",
+    "name": "NBA",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_nba.svg",
+    "keywords": [
+      "nba"
+    ]
+  },
+  {
+    "id": "pill_nba",
+    "name": "NBA",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_nba.svg",
+    "keywords": [
+      "nba"
+    ]
+  },
+  {
+    "id": "neon_ufc",
+    "name": "UFC",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_ufc.svg",
+    "keywords": [
+      "ufc",
+      "fightpass"
+    ]
+  },
+  {
+    "id": "editorial_ufc",
+    "name": "UFC",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_ufc.svg",
+    "keywords": [
+      "ufc",
+      "fightpass"
+    ]
+  },
+  {
+    "id": "split_ufc",
+    "name": "UFC",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_ufc.svg",
+    "keywords": [
+      "ufc",
+      "fightpass"
+    ]
+  },
+  {
+    "id": "pill_ufc",
+    "name": "UFC",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_ufc.svg",
+    "keywords": [
+      "ufc",
+      "fightpass"
+    ]
+  },
+  {
+    "id": "neon_tviplayer",
+    "name": "TVI Player",
+    "style": "neon",
+    "accent": "#EC4899",
+    "url": "/api/presets/neon_tviplayer.svg",
+    "keywords": [
+      "tvi",
+      "tviplayer",
+      "mediacapital"
+    ]
+  },
+  {
+    "id": "editorial_tviplayer",
+    "name": "TVI Player",
+    "style": "editorial",
+    "accent": "#EC4899",
+    "url": "/api/presets/editorial_tviplayer.svg",
+    "keywords": [
+      "tvi",
+      "tviplayer",
+      "mediacapital"
+    ]
+  },
+  {
+    "id": "split_tviplayer",
+    "name": "TVI Player",
+    "style": "split",
+    "accent": "#EC4899",
+    "url": "/api/presets/split_tviplayer.svg",
+    "keywords": [
+      "tvi",
+      "tviplayer",
+      "mediacapital"
+    ]
+  },
+  {
+    "id": "pill_tviplayer",
+    "name": "TVI Player",
+    "style": "pill",
+    "accent": "#EC4899",
+    "url": "/api/presets/pill_tviplayer.svg",
+    "keywords": [
+      "tvi",
+      "tviplayer",
+      "mediacapital"
+    ]
+  },
+  {
+    "id": "neon_sic",
+    "name": "SIC",
+    "style": "neon",
+    "accent": "#F59E0B",
+    "url": "/api/presets/neon_sic.svg",
+    "keywords": [
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "editorial_sic",
+    "name": "SIC",
+    "style": "editorial",
+    "accent": "#F59E0B",
+    "url": "/api/presets/editorial_sic.svg",
+    "keywords": [
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "split_sic",
+    "name": "SIC",
+    "style": "split",
+    "accent": "#F59E0B",
+    "url": "/api/presets/split_sic.svg",
+    "keywords": [
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "pill_sic",
+    "name": "SIC",
+    "style": "pill",
+    "accent": "#F59E0B",
+    "url": "/api/presets/pill_sic.svg",
+    "keywords": [
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "neon_sporttv",
+    "name": "Sport TV",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_sporttv.svg",
+    "keywords": [
+      "sporttv",
+      "sport tv"
+    ]
+  },
+  {
+    "id": "editorial_sporttv",
+    "name": "Sport TV",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_sporttv.svg",
+    "keywords": [
+      "sporttv",
+      "sport tv"
+    ]
+  },
+  {
+    "id": "split_sporttv",
+    "name": "Sport TV",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_sporttv.svg",
+    "keywords": [
+      "sporttv",
+      "sport tv"
+    ]
+  },
+  {
+    "id": "pill_sporttv",
+    "name": "Sport TV",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_sporttv.svg",
+    "keywords": [
+      "sporttv",
+      "sport tv"
+    ]
+  },
+  {
+    "id": "neon_elevensports",
+    "name": "Eleven",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_elevensports.svg",
+    "keywords": [
+      "eleven",
+      "elevensports"
+    ]
+  },
+  {
+    "id": "editorial_elevensports",
+    "name": "Eleven",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_elevensports.svg",
+    "keywords": [
+      "eleven",
+      "elevensports"
+    ]
+  },
+  {
+    "id": "split_elevensports",
+    "name": "Eleven",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_elevensports.svg",
+    "keywords": [
+      "eleven",
+      "elevensports"
+    ]
+  },
+  {
+    "id": "pill_elevensports",
+    "name": "Eleven",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_elevensports.svg",
+    "keywords": [
+      "eleven",
+      "elevensports"
+    ]
+  },
+  {
+    "id": "neon_meogo",
+    "name": "MEO Go",
+    "style": "neon",
+    "accent": "#06B6D4",
+    "url": "/api/presets/neon_meogo.svg",
+    "keywords": [
+      "meo",
+      "meogo"
+    ]
+  },
+  {
+    "id": "editorial_meogo",
+    "name": "MEO Go",
+    "style": "editorial",
+    "accent": "#06B6D4",
+    "url": "/api/presets/editorial_meogo.svg",
+    "keywords": [
+      "meo",
+      "meogo"
+    ]
+  },
+  {
+    "id": "split_meogo",
+    "name": "MEO Go",
+    "style": "split",
+    "accent": "#06B6D4",
+    "url": "/api/presets/split_meogo.svg",
+    "keywords": [
+      "meo",
+      "meogo"
+    ]
+  },
+  {
+    "id": "pill_meogo",
+    "name": "MEO Go",
+    "style": "pill",
+    "accent": "#06B6D4",
+    "url": "/api/presets/pill_meogo.svg",
+    "keywords": [
+      "meo",
+      "meogo"
+    ]
+  },
+  {
+    "id": "neon_vodafonetv",
+    "name": "Vodafone TV",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_vodafonetv.svg",
+    "keywords": [
+      "vodafone",
+      "vodafonetv"
+    ]
+  },
+  {
+    "id": "editorial_vodafonetv",
+    "name": "Vodafone TV",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_vodafonetv.svg",
+    "keywords": [
+      "vodafone",
+      "vodafonetv"
+    ]
+  },
+  {
+    "id": "split_vodafonetv",
+    "name": "Vodafone TV",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_vodafonetv.svg",
+    "keywords": [
+      "vodafone",
+      "vodafonetv"
+    ]
+  },
+  {
+    "id": "pill_vodafonetv",
+    "name": "Vodafone TV",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_vodafonetv.svg",
+    "keywords": [
+      "vodafone",
+      "vodafonetv"
+    ]
+  },
+  {
+    "id": "neon_filmin",
+    "name": "Filmin",
+    "style": "neon",
+    "accent": "#10B981",
+    "url": "/api/presets/neon_filmin.svg",
+    "keywords": [
+      "filmin"
+    ]
+  },
+  {
+    "id": "editorial_filmin",
+    "name": "Filmin",
+    "style": "editorial",
+    "accent": "#10B981",
+    "url": "/api/presets/editorial_filmin.svg",
+    "keywords": [
+      "filmin"
+    ]
+  },
+  {
+    "id": "split_filmin",
+    "name": "Filmin",
+    "style": "split",
+    "accent": "#10B981",
+    "url": "/api/presets/split_filmin.svg",
+    "keywords": [
+      "filmin"
+    ]
+  },
+  {
+    "id": "pill_filmin",
+    "name": "Filmin",
+    "style": "pill",
+    "accent": "#10B981",
+    "url": "/api/presets/pill_filmin.svg",
+    "keywords": [
+      "filmin"
+    ]
+  },
+  {
+    "id": "neon_boosteroid",
+    "name": "Boosteroid",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_boosteroid.svg",
+    "keywords": [
+      "boosteroid"
+    ]
+  },
+  {
+    "id": "editorial_boosteroid",
+    "name": "Boosteroid",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_boosteroid.svg",
+    "keywords": [
+      "boosteroid"
+    ]
+  },
+  {
+    "id": "split_boosteroid",
+    "name": "Boosteroid",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_boosteroid.svg",
+    "keywords": [
+      "boosteroid"
+    ]
+  },
+  {
+    "id": "pill_boosteroid",
+    "name": "Boosteroid",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_boosteroid.svg",
+    "keywords": [
+      "boosteroid"
+    ]
+  },
+  {
+    "id": "neon_parsec",
+    "name": "Parsec",
+    "style": "neon",
+    "accent": "#EC4899",
+    "url": "/api/presets/neon_parsec.svg",
+    "keywords": [
+      "parsec"
+    ]
+  },
+  {
+    "id": "editorial_parsec",
+    "name": "Parsec",
+    "style": "editorial",
+    "accent": "#EC4899",
+    "url": "/api/presets/editorial_parsec.svg",
+    "keywords": [
+      "parsec"
+    ]
+  },
+  {
+    "id": "split_parsec",
+    "name": "Parsec",
+    "style": "split",
+    "accent": "#EC4899",
+    "url": "/api/presets/split_parsec.svg",
+    "keywords": [
+      "parsec"
+    ]
+  },
+  {
+    "id": "pill_parsec",
+    "name": "Parsec",
+    "style": "pill",
+    "accent": "#EC4899",
+    "url": "/api/presets/pill_parsec.svg",
+    "keywords": [
+      "parsec"
+    ]
+  },
+  {
+    "id": "neon_shadowpc",
+    "name": "Shadow PC",
+    "style": "neon",
+    "accent": "#818CF8",
+    "url": "/api/presets/neon_shadowpc.svg",
+    "keywords": [
+      "shadow",
+      "shadowpc"
+    ]
+  },
+  {
+    "id": "editorial_shadowpc",
+    "name": "Shadow PC",
+    "style": "editorial",
+    "accent": "#818CF8",
+    "url": "/api/presets/editorial_shadowpc.svg",
+    "keywords": [
+      "shadow",
+      "shadowpc"
+    ]
+  },
+  {
+    "id": "split_shadowpc",
+    "name": "Shadow PC",
+    "style": "split",
+    "accent": "#818CF8",
+    "url": "/api/presets/split_shadowpc.svg",
+    "keywords": [
+      "shadow",
+      "shadowpc"
+    ]
+  },
+  {
+    "id": "pill_shadowpc",
+    "name": "Shadow PC",
+    "style": "pill",
+    "accent": "#818CF8",
+    "url": "/api/presets/pill_shadowpc.svg",
+    "keywords": [
+      "shadow",
+      "shadowpc"
+    ]
+  },
+  {
+    "id": "neon_vita3k",
+    "name": "Vita3K",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_vita3k.svg",
+    "keywords": [
+      "vita3k",
+      "psvita"
+    ]
+  },
+  {
+    "id": "editorial_vita3k",
+    "name": "Vita3K",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_vita3k.svg",
+    "keywords": [
+      "vita3k",
+      "psvita"
+    ]
+  },
+  {
+    "id": "split_vita3k",
+    "name": "Vita3K",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_vita3k.svg",
+    "keywords": [
+      "vita3k",
+      "psvita"
+    ]
+  },
+  {
+    "id": "pill_vita3k",
+    "name": "Vita3K",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_vita3k.svg",
+    "keywords": [
+      "vita3k",
+      "psvita"
+    ]
+  },
+  {
+    "id": "neon_m64plus",
+    "name": "M64Plus FZ",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_m64plus.svg",
+    "keywords": [
+      "m64plus",
+      "mupen",
+      "n64"
+    ]
+  },
+  {
+    "id": "editorial_m64plus",
+    "name": "M64Plus FZ",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_m64plus.svg",
+    "keywords": [
+      "m64plus",
+      "mupen",
+      "n64"
+    ]
+  },
+  {
+    "id": "split_m64plus",
+    "name": "M64Plus FZ",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_m64plus.svg",
+    "keywords": [
+      "m64plus",
+      "mupen",
+      "n64"
+    ]
+  },
+  {
+    "id": "pill_m64plus",
+    "name": "M64Plus FZ",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_m64plus.svg",
+    "keywords": [
+      "m64plus",
+      "mupen",
+      "n64"
+    ]
+  },
+  {
+    "id": "neon_drastic",
+    "name": "DraStic",
+    "style": "neon",
+    "accent": "#A855F7",
+    "url": "/api/presets/neon_drastic.svg",
+    "keywords": [
+      "drastic",
+      "nds"
+    ]
+  },
+  {
+    "id": "editorial_drastic",
+    "name": "DraStic",
+    "style": "editorial",
+    "accent": "#A855F7",
+    "url": "/api/presets/editorial_drastic.svg",
+    "keywords": [
+      "drastic",
+      "nds"
+    ]
+  },
+  {
+    "id": "split_drastic",
+    "name": "DraStic",
+    "style": "split",
+    "accent": "#A855F7",
+    "url": "/api/presets/split_drastic.svg",
+    "keywords": [
+      "drastic",
+      "nds"
+    ]
+  },
+  {
+    "id": "pill_drastic",
+    "name": "DraStic",
+    "style": "pill",
+    "accent": "#A855F7",
+    "url": "/api/presets/pill_drastic.svg",
+    "keywords": [
+      "drastic",
+      "nds"
+    ]
+  },
+  {
+    "id": "neon_flycast",
+    "name": "Flycast",
+    "style": "neon",
+    "accent": "#F97316",
+    "url": "/api/presets/neon_flycast.svg",
+    "keywords": [
+      "flycast",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "editorial_flycast",
+    "name": "Flycast",
+    "style": "editorial",
+    "accent": "#F97316",
+    "url": "/api/presets/editorial_flycast.svg",
+    "keywords": [
+      "flycast",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "split_flycast",
+    "name": "Flycast",
+    "style": "split",
+    "accent": "#F97316",
+    "url": "/api/presets/split_flycast.svg",
+    "keywords": [
+      "flycast",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "pill_flycast",
+    "name": "Flycast",
+    "style": "pill",
+    "accent": "#F97316",
+    "url": "/api/presets/pill_flycast.svg",
+    "keywords": [
+      "flycast",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "neon_scummvm",
+    "name": "ScummVM",
+    "style": "neon",
+    "accent": "#22C55E",
+    "url": "/api/presets/neon_scummvm.svg",
+    "keywords": [
+      "scummvm"
+    ]
+  },
+  {
+    "id": "editorial_scummvm",
+    "name": "ScummVM",
+    "style": "editorial",
+    "accent": "#22C55E",
+    "url": "/api/presets/editorial_scummvm.svg",
+    "keywords": [
+      "scummvm"
+    ]
+  },
+  {
+    "id": "split_scummvm",
+    "name": "ScummVM",
+    "style": "split",
+    "accent": "#22C55E",
+    "url": "/api/presets/split_scummvm.svg",
+    "keywords": [
+      "scummvm"
+    ]
+  },
+  {
+    "id": "pill_scummvm",
+    "name": "ScummVM",
+    "style": "pill",
+    "accent": "#22C55E",
+    "url": "/api/presets/pill_scummvm.svg",
+    "keywords": [
+      "scummvm"
+    ]
+  },
+  {
+    "id": "neon_wireguard",
+    "name": "WireGuard",
+    "style": "neon",
+    "accent": "#EF4444",
+    "url": "/api/presets/neon_wireguard.svg",
+    "keywords": [
+      "wireguard"
+    ]
+  },
+  {
+    "id": "editorial_wireguard",
+    "name": "WireGuard",
+    "style": "editorial",
+    "accent": "#EF4444",
+    "url": "/api/presets/editorial_wireguard.svg",
+    "keywords": [
+      "wireguard"
+    ]
+  },
+  {
+    "id": "split_wireguard",
+    "name": "WireGuard",
+    "style": "split",
+    "accent": "#EF4444",
+    "url": "/api/presets/split_wireguard.svg",
+    "keywords": [
+      "wireguard"
+    ]
+  },
+  {
+    "id": "pill_wireguard",
+    "name": "WireGuard",
+    "style": "pill",
+    "accent": "#EF4444",
+    "url": "/api/presets/pill_wireguard.svg",
+    "keywords": [
+      "wireguard"
+    ]
+  },
+  {
+    "id": "neon_nextdns",
+    "name": "NextDNS",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_nextdns.svg",
+    "keywords": [
+      "nextdns",
+      "dns"
+    ]
+  },
+  {
+    "id": "editorial_nextdns",
+    "name": "NextDNS",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_nextdns.svg",
+    "keywords": [
+      "nextdns",
+      "dns"
+    ]
+  },
+  {
+    "id": "split_nextdns",
+    "name": "NextDNS",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_nextdns.svg",
+    "keywords": [
+      "nextdns",
+      "dns"
+    ]
+  },
+  {
+    "id": "pill_nextdns",
+    "name": "NextDNS",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_nextdns.svg",
+    "keywords": [
+      "nextdns",
+      "dns"
+    ]
+  },
+  {
+    "id": "neon_adguard",
+    "name": "AdGuard",
+    "style": "neon",
+    "accent": "#10B981",
+    "url": "/api/presets/neon_adguard.svg",
+    "keywords": [
+      "adguard"
+    ]
+  },
+  {
+    "id": "editorial_adguard",
+    "name": "AdGuard",
+    "style": "editorial",
+    "accent": "#10B981",
+    "url": "/api/presets/editorial_adguard.svg",
+    "keywords": [
+      "adguard"
+    ]
+  },
+  {
+    "id": "split_adguard",
+    "name": "AdGuard",
+    "style": "split",
+    "accent": "#10B981",
+    "url": "/api/presets/split_adguard.svg",
+    "keywords": [
+      "adguard"
+    ]
+  },
+  {
+    "id": "pill_adguard",
+    "name": "AdGuard",
+    "style": "pill",
+    "accent": "#10B981",
+    "url": "/api/presets/pill_adguard.svg",
+    "keywords": [
+      "adguard"
+    ]
+  },
+  {
+    "id": "neon_airscreen",
+    "name": "AirScreen",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_airscreen.svg",
+    "keywords": [
+      "airscreen",
+      "airplay",
+      "cast"
+    ]
+  },
+  {
+    "id": "editorial_airscreen",
+    "name": "AirScreen",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_airscreen.svg",
+    "keywords": [
+      "airscreen",
+      "airplay",
+      "cast"
+    ]
+  },
+  {
+    "id": "split_airscreen",
+    "name": "AirScreen",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_airscreen.svg",
+    "keywords": [
+      "airscreen",
+      "airplay",
+      "cast"
+    ]
+  },
+  {
+    "id": "pill_airscreen",
+    "name": "AirScreen",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_airscreen.svg",
+    "keywords": [
+      "airscreen",
+      "airplay",
+      "cast"
+    ]
+  },
+  {
+    "id": "neon_analiti",
+    "name": "Analiti",
+    "style": "neon",
+    "accent": "#06B6D4",
+    "url": "/api/presets/neon_analiti.svg",
+    "keywords": [
+      "analiti",
+      "speedtest"
+    ]
+  },
+  {
+    "id": "editorial_analiti",
+    "name": "Analiti",
+    "style": "editorial",
+    "accent": "#06B6D4",
+    "url": "/api/presets/editorial_analiti.svg",
+    "keywords": [
+      "analiti",
+      "speedtest"
+    ]
+  },
+  {
+    "id": "split_analiti",
+    "name": "Analiti",
+    "style": "split",
+    "accent": "#06B6D4",
+    "url": "/api/presets/split_analiti.svg",
+    "keywords": [
+      "analiti",
+      "speedtest"
+    ]
+  },
+  {
+    "id": "pill_analiti",
+    "name": "Analiti",
+    "style": "pill",
+    "accent": "#06B6D4",
+    "url": "/api/presets/pill_analiti.svg",
+    "keywords": [
+      "analiti",
+      "speedtest"
+    ]
+  },
+  {
+    "id": "neon_jellyseerr",
+    "name": "Jellyseerr",
+    "style": "neon",
+    "accent": "#818CF8",
+    "url": "/api/presets/neon_jellyseerr.svg",
+    "keywords": [
+      "jellyseerr",
+      "overseerr"
+    ]
+  },
+  {
+    "id": "editorial_jellyseerr",
+    "name": "Jellyseerr",
+    "style": "editorial",
+    "accent": "#818CF8",
+    "url": "/api/presets/editorial_jellyseerr.svg",
+    "keywords": [
+      "jellyseerr",
+      "overseerr"
+    ]
+  },
+  {
+    "id": "split_jellyseerr",
+    "name": "Jellyseerr",
+    "style": "split",
+    "accent": "#818CF8",
+    "url": "/api/presets/split_jellyseerr.svg",
+    "keywords": [
+      "jellyseerr",
+      "overseerr"
+    ]
+  },
+  {
+    "id": "pill_jellyseerr",
+    "name": "Jellyseerr",
+    "style": "pill",
+    "accent": "#818CF8",
+    "url": "/api/presets/pill_jellyseerr.svg",
+    "keywords": [
+      "jellyseerr",
+      "overseerr"
+    ]
+  },
+  {
+    "id": "neon_hdmi1",
+    "name": "HDMI 1",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_hdmi1.svg",
+    "keywords": [
+      "hdmi1",
+      "hdmi 1"
+    ]
+  },
+  {
+    "id": "editorial_hdmi1",
+    "name": "HDMI 1",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_hdmi1.svg",
+    "keywords": [
+      "hdmi1",
+      "hdmi 1"
+    ]
+  },
+  {
+    "id": "split_hdmi1",
+    "name": "HDMI 1",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_hdmi1.svg",
+    "keywords": [
+      "hdmi1",
+      "hdmi 1"
+    ]
+  },
+  {
+    "id": "pill_hdmi1",
+    "name": "HDMI 1",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_hdmi1.svg",
+    "keywords": [
+      "hdmi1",
+      "hdmi 1"
+    ]
+  },
+  {
+    "id": "neon_hdmi2",
+    "name": "HDMI 2",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_hdmi2.svg",
+    "keywords": [
+      "hdmi2",
+      "hdmi 2"
+    ]
+  },
+  {
+    "id": "editorial_hdmi2",
+    "name": "HDMI 2",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_hdmi2.svg",
+    "keywords": [
+      "hdmi2",
+      "hdmi 2"
+    ]
+  },
+  {
+    "id": "split_hdmi2",
+    "name": "HDMI 2",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_hdmi2.svg",
+    "keywords": [
+      "hdmi2",
+      "hdmi 2"
+    ]
+  },
+  {
+    "id": "pill_hdmi2",
+    "name": "HDMI 2",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_hdmi2.svg",
+    "keywords": [
+      "hdmi2",
+      "hdmi 2"
+    ]
+  },
+  {
+    "id": "neon_hdmi3",
+    "name": "HDMI 3",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_hdmi3.svg",
+    "keywords": [
+      "hdmi3",
+      "hdmi 3"
+    ]
+  },
+  {
+    "id": "editorial_hdmi3",
+    "name": "HDMI 3",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_hdmi3.svg",
+    "keywords": [
+      "hdmi3",
+      "hdmi 3"
+    ]
+  },
+  {
+    "id": "split_hdmi3",
+    "name": "HDMI 3",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_hdmi3.svg",
+    "keywords": [
+      "hdmi3",
+      "hdmi 3"
+    ]
+  },
+  {
+    "id": "pill_hdmi3",
+    "name": "HDMI 3",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_hdmi3.svg",
+    "keywords": [
+      "hdmi3",
+      "hdmi 3"
+    ]
+  },
+  {
+    "id": "neon_wifi",
+    "name": "Wi-Fi",
+    "style": "neon",
+    "accent": "#38BDF8",
+    "url": "/api/presets/neon_wifi.svg",
+    "keywords": [
+      "wifi",
+      "network"
+    ]
+  },
+  {
+    "id": "editorial_wifi",
+    "name": "Wi-Fi",
+    "style": "editorial",
+    "accent": "#38BDF8",
+    "url": "/api/presets/editorial_wifi.svg",
+    "keywords": [
+      "wifi",
+      "network"
+    ]
+  },
+  {
+    "id": "split_wifi",
+    "name": "Wi-Fi",
+    "style": "split",
+    "accent": "#38BDF8",
+    "url": "/api/presets/split_wifi.svg",
+    "keywords": [
+      "wifi",
+      "network"
+    ]
+  },
+  {
+    "id": "pill_wifi",
+    "name": "Wi-Fi",
+    "style": "pill",
+    "accent": "#38BDF8",
+    "url": "/api/presets/pill_wifi.svg",
+    "keywords": [
+      "wifi",
+      "network"
+    ]
+  },
+  {
+    "id": "neon_bluetooth",
+    "name": "Bluetooth",
+    "style": "neon",
+    "accent": "#3B82F6",
+    "url": "/api/presets/neon_bluetooth.svg",
+    "keywords": [
+      "bluetooth"
+    ]
+  },
+  {
+    "id": "editorial_bluetooth",
+    "name": "Bluetooth",
+    "style": "editorial",
+    "accent": "#3B82F6",
+    "url": "/api/presets/editorial_bluetooth.svg",
+    "keywords": [
+      "bluetooth"
+    ]
+  },
+  {
+    "id": "split_bluetooth",
+    "name": "Bluetooth",
+    "style": "split",
+    "accent": "#3B82F6",
+    "url": "/api/presets/split_bluetooth.svg",
+    "keywords": [
+      "bluetooth"
+    ]
+  },
+  {
+    "id": "pill_bluetooth",
+    "name": "Bluetooth",
+    "style": "pill",
+    "accent": "#3B82F6",
+    "url": "/api/presets/pill_bluetooth.svg",
+    "keywords": [
+      "bluetooth"
+    ]
+  },
+  {
+    "id": "neon_speedtest",
+    "name": "Speedtest",
+    "style": "neon",
+    "accent": "#06B6D4",
+    "url": "/api/presets/neon_speedtest.svg",
+    "keywords": [
+      "speedtest",
+      "ookla"
+    ]
+  },
+  {
+    "id": "editorial_speedtest",
+    "name": "Speedtest",
+    "style": "editorial",
+    "accent": "#06B6D4",
+    "url": "/api/presets/editorial_speedtest.svg",
+    "keywords": [
+      "speedtest",
+      "ookla"
+    ]
+  },
+  {
+    "id": "split_speedtest",
+    "name": "Speedtest",
+    "style": "split",
+    "accent": "#06B6D4",
+    "url": "/api/presets/split_speedtest.svg",
+    "keywords": [
+      "speedtest",
+      "ookla"
+    ]
+  },
+  {
+    "id": "pill_speedtest",
+    "name": "Speedtest",
+    "style": "pill",
+    "accent": "#06B6D4",
+    "url": "/api/presets/pill_speedtest.svg",
+    "keywords": [
+      "speedtest",
+      "ookla"
+    ]
   }
 ]

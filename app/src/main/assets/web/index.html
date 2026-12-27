@@ -1221,8 +1221,12 @@
     </label>
     <label>Choose Banner Style &amp; Color
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px;margin-bottom:6px;">
-        <button type="button" class="sm" id="pTab-badge" onclick="setPresetTab('badge')">Badge Style</button>
+        <button type="button" class="sm" id="pTab-badge" onclick="setPresetTab('badge')">Badge</button>
         <button type="button" class="sm" id="pTab-minimal" onclick="setPresetTab('minimal')">Minimal</button>
+        <button type="button" class="sm" id="pTab-neon" onclick="setPresetTab('neon')">Neon Glass</button>
+        <button type="button" class="sm" id="pTab-editorial" onclick="setPresetTab('editorial')">Editorial</button>
+        <button type="button" class="sm" id="pTab-split" onclick="setPresetTab('split')">Split</button>
+        <button type="button" class="sm" id="pTab-pill" onclick="setPresetTab('pill')">Frosted Pill</button>
         <button type="button" class="sm" id="pTab-stock" onclick="setPresetTab('stock')">Stock &amp; Library</button>
         <div id="presetTintBar" style="display:flex;gap:5px;align-items:center;margin-left:auto;"></div>
       </div>
@@ -2524,7 +2528,7 @@ function renderDialogPresets(tile, appLabel) {
   if (!box) return;
   box.innerHTML = '';
 
-  ['badge', 'minimal', 'stock'].forEach(t => {
+  ['badge', 'minimal', 'neon', 'editorial', 'split', 'pill', 'stock'].forEach(t => {
     const btn = document.getElementById('pTab-' + t);
     if (btn) btn.className = 'sm' + (activePresetTab === t ? ' primary' : '');
   });

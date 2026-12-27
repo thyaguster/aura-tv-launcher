@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <radialGradient id="glow" cx="25%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#06090F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="#06090F"/>
+  <rect width="320" height="180" fill="url(#glow)"/>
+  <rect x="85" y="64" width="150" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.4"/>
+  <g transform="translate(103,77) scale(1.08)"><path d="M6 4h12v4a6 6 0 0 1-12 0V4Z" fill="none" stroke="#EF4444" stroke-width="2.1" stroke-linejoin="round"/><path d="M6 6H3a2 2 0 0 0 0 4h3M18 6h3a2 2 0 0 1 0 4h-3M12 14v5M8 19h8" fill="none" stroke="#EF4444" stroke-width="2.1" stroke-linecap="round"/></g>
+  <text x="139" y="97" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="-0.3" fill="#F8FAFC">UFC</text>
+</svg>

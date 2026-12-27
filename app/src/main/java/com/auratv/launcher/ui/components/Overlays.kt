@@ -619,7 +619,9 @@ fun BannerPickerDialog(
                 val obj = arr.getJSONObject(i)
                 val kws = obj.optJSONArray("keywords")
                 val kwList = if (kws != null) (0 until kws.length()).map { kws.optString(it) } else emptyList()
-                Triple(obj.optString("name"), obj.optString("url"), kwList.any { hay.contains(it.lowercase()) })
+                val style = obj.optString("style").replaceFirstChar { it.uppercase() }
+                val label = if (style.isNotBlank()) "${obj.optString("name")} · $style" else obj.optString("name")
+                Triple(label, obj.optString("url"), kwList.any { hay.contains(it.lowercase()) })
             }.sortedByDescending { it.third }
         }.getOrDefault(emptyList())
         libItems + parsed
