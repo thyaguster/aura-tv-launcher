@@ -28,6 +28,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var appWidgetHost: AppWidgetHost
 
     private val quickMenuSignal = mutableIntStateOf(0)
+    private val allAppsSignal = mutableIntStateOf(0)
     private val backPressSignal = mutableIntStateOf(0)
     private val homeIntentSignal = mutableIntStateOf(0)
     private val windowFocusSignal = mutableIntStateOf(0)
@@ -110,6 +111,7 @@ class MainActivity : ComponentActivity() {
                 voiceSearchResult = voiceQueryResult.value,
                 onVoiceResultConsumed = { voiceQueryResult.value = null },
                 showQuickMenuSignal = quickMenuSignal.intValue,
+                showAllAppsSignal = allAppsSignal.intValue,
                 backPressSignal = backPressSignal.intValue,
                 homeIntentSignal = homeIntentSignal.intValue,
                 windowFocusSignal = windowFocusSignal.intValue
@@ -120,7 +122,11 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        homeIntentSignal.intValue++
+        when (intent.getStringExtra(com.auratv.launcher.service.HomeRedirectAccessibilityService.EXTRA_AURATV_ACTION)) {
+            com.auratv.launcher.service.HomeRedirectAccessibilityService.ACTION_ALL_APPS -> allAppsSignal.intValue++
+            com.auratv.launcher.service.HomeRedirectAccessibilityService.ACTION_QUICK_MENU -> quickMenuSignal.intValue++
+            else -> homeIntentSignal.intValue++
+        }
     }
 
     override fun onResume() {
@@ -152,6 +158,11 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        com.auratv.launcher.service.HomeRedirectAccessibilityService.recordKey(keyCode)
+        if (com.auratv.launcher.service.HomeRedirectAccessibilityService.captureNextKeyForRemap) {
+            com.auratv.launcher.service.HomeRedirectAccessibilityService.captureNextKeyForRemap = false
+            return true
+        }
         if (keyCode == KeyEvent.KEYCODE_MENU || keyCode == KeyEvent.KEYCODE_SETTINGS) {
             quickMenuSignal.intValue++
             return true

@@ -3,6 +3,7 @@ package com.auratv.launcher
 import android.app.Application
 import coil.ImageLoader
 import coil.ImageLoaderFactory
+import coil.decode.ImageDecoderDecoder
 import coil.decode.SvgDecoder
 import com.auratv.launcher.data.AppDiscovery
 import com.auratv.launcher.data.ConfigRepository
@@ -55,6 +56,7 @@ class AuraLauncherApp : Application(), ImageLoaderFactory {
         return ImageLoader.Builder(this)
             .components {
                 add(SvgDecoder.Factory())
+                add(ImageDecoderDecoder.Factory())
             }
             .crossfade(true)
             .build()

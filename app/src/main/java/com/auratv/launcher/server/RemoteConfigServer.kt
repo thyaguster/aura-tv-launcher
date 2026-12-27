@@ -5,6 +5,7 @@ import android.content.Intent
 import com.auratv.launcher.data.AppDiscovery
 import com.auratv.launcher.data.ConfigRepository
 import com.auratv.launcher.data.model.LauncherConfig
+import com.auratv.launcher.service.HomeRedirectAccessibilityService
 import com.auratv.launcher.util.DeviceInfoHelper
 import fi.iki.elonen.NanoHTTPD
 import kotlinx.serialization.encodeToString
@@ -84,9 +85,18 @@ class RemoteConfigServer(
                 }
                 method == Method.POST && uri == "/api/sync/push" -> serveSyncPush(session)
                 method == Method.GET && uri == "/api/status" -> serveStatus()
+                method == Method.GET && uri == "/api/last-key" -> serveLastKey()
+                method == Method.POST && uri == "/api/last-key/capture" -> {
+                    HomeRedirectAccessibilityService.captureNextKeyForRemap = true
+                    jsonOk("""{"ok":true}""")
+                }
                 method == Method.POST && uri == "/api/action/launch" -> serveLaunchApp(session)
                 method == Method.POST && uri == "/api/action/refresh-widgets" -> {
                     onRefreshWidgets()
+                    jsonOk("""{"ok":true}""")
+                }
+                method == Method.POST && uri == "/api/action/open-stock-home" -> {
+                    HomeRedirectAccessibilityService.openStockLauncherTemporarily(context)
                     jsonOk("""{"ok":true}""")
                 }
                 else -> newFixedLengthResponse(
@@ -358,6 +368,19 @@ class RemoteConfigServer(
             put("uptimeFormatted", snap.uptimeFormatted)
             put("port", port)
             put("panelUrl", "http://${snap.ipAddress}:$port")
+            put("accessibilityServiceEnabled", HomeRedirectAccessibilityService.isServiceEnabled(context))
+            put("overlayPermissionGranted", HomeRedirectAccessibilityService.canDrawOverlays(context))
+            put("accessibilityComponent", HomeRedirectAccessibilityService.componentName(context))
+        }
+        return jsonOk(json.encodeToString(obj))
+    }
+
+    private fun serveLastKey(): Response {
+        val obj = buildJsonObject {
+            put("keyCode", HomeRedirectAccessibilityService.lastKeyCode)
+            put("keyLabel", HomeRedirectAccessibilityService.lastKeyLabel)
+            put("timestampMs", HomeRedirectAccessibilityService.lastKeyTimestampMs)
+            put("capturing", HomeRedirectAccessibilityService.captureNextKeyForRemap)
         }
         return jsonOk(json.encodeToString(obj))
     }

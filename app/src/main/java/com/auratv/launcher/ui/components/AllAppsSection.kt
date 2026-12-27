@@ -1,8 +1,10 @@
 package com.auratv.launcher.ui.components
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -32,6 +34,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -44,9 +47,37 @@ import com.auratv.launcher.data.model.ThemeConfig
 
 enum class AppDrawerFilter(val label: String) {
     ALL("All"),
+    RECENT("Recent"),
     TV("TV Apps"),
     SIDELOADED("Sideloaded"),
-    UNPINNED("Unpinned")
+    UNPINNED("Unpinned"),
+    HIDDEN("Hidden")
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun rememberTvBringIntoViewSpec(): BringIntoViewSpec {
+    val density = LocalDensity.current
+    val topMarginPx = with(density) { 14.dp.toPx() }
+    val bottomMarginPx = with(density) { 36.dp.toPx() }
+    return remember(topMarginPx, bottomMarginPx) {
+        object : BringIntoViewSpec {
+            override fun calculateScrollDistance(
+                offset: Float,
+                size: Float,
+                containerSize: Float
+            ): Float {
+                val leading = offset
+                val trailing = offset + size
+                val safeEnd = (containerSize - bottomMarginPx).coerceAtLeast(topMarginPx + size)
+                return when {
+                    leading < topMarginPx -> leading - topMarginPx
+                    trailing > safeEnd -> trailing - safeEnd
+                    else -> 0f
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -62,7 +93,7 @@ fun AllAppsHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 18.dp, bottom = 6.dp),
+            .padding(top = 6.dp, bottom = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Row(

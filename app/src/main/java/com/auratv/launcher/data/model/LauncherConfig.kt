@@ -121,6 +121,17 @@ data class ThemeConfig(
     val showPanelBadge: Boolean = true,
     val focusLockApps: Boolean = true,
     val showAllAppsBelowDock: Boolean = true,
+    val overrideStockHome: Boolean = false,
+    val customStockLauncherPackages: List<String> = emptyList(),
+    val keyRemaps: Map<Int, String> = emptyMap(),
+    val otaRepo: String = "",
+    val hiddenAllAppsPackages: List<String> = emptyList(),
+    val recentLaunchedPackages: List<String> = emptyList(),
+    val wallpaperBlurDp: Int = 0,
+    val bootLaunchPackage: String? = null,
+    val pinCode: String? = null,
+    val lockSettingsWithPin: Boolean = false,
+    val lockedPackages: List<String> = emptyList(),
     val uiScale: Float = 1.0f,
     val safeMarginDp: Int = 0
 )

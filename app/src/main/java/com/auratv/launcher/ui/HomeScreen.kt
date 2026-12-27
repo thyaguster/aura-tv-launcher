@@ -6,9 +6,11 @@ import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -104,6 +106,7 @@ fun HomeScreen(
     voiceSearchResult: String? = null,
     onVoiceResultConsumed: () -> Unit = {},
     showQuickMenuSignal: Int,
+    showAllAppsSignal: Int = 0,
     backPressSignal: Int = 0,
     homeIntentSignal: Int = 0,
     windowFocusSignal: Int = 0
@@ -167,19 +170,33 @@ fun HomeScreen(
     val pinnedPackages = remember(config.rows) {
         config.rows.flatMap { r -> r.items.filterNot { it.hidden }.map { it.packageName } }.toSet()
     }
-    val filteredDrawerApps = remember(installedApps, drawerQuery, drawerFilter, pinnedPackages) {
+    val hiddenSet = remember(config.theme.hiddenAllAppsPackages) {
+        config.theme.hiddenAllAppsPackages.toSet()
+    }
+    val recentOrder = remember(config.theme.recentLaunchedPackages) {
+        config.theme.recentLaunchedPackages.withIndex().associate { it.value to it.index }
+    }
+    val filteredDrawerApps = remember(installedApps, drawerQuery, drawerFilter, pinnedPackages, hiddenSet, recentOrder) {
         val q = drawerQuery.trim().lowercase()
-        installedApps.filter { info ->
+        val base = installedApps.filter { info ->
+            val isHidden = info.packageName in hiddenSet
             val matchFilter = when (drawerFilter) {
-                com.auratv.launcher.ui.components.AppDrawerFilter.ALL -> true
-                com.auratv.launcher.ui.components.AppDrawerFilter.TV -> info.isLeanback
-                com.auratv.launcher.ui.components.AppDrawerFilter.SIDELOADED -> !info.isLeanback
-                com.auratv.launcher.ui.components.AppDrawerFilter.UNPINNED -> info.packageName !in pinnedPackages
+                com.auratv.launcher.ui.components.AppDrawerFilter.ALL -> !isHidden
+                com.auratv.launcher.ui.components.AppDrawerFilter.RECENT -> !isHidden && info.packageName in recentOrder
+                com.auratv.launcher.ui.components.AppDrawerFilter.TV -> !isHidden && info.isLeanback
+                com.auratv.launcher.ui.components.AppDrawerFilter.SIDELOADED -> !isHidden && !info.isLeanback
+                com.auratv.launcher.ui.components.AppDrawerFilter.UNPINNED -> !isHidden && info.packageName !in pinnedPackages
+                com.auratv.launcher.ui.components.AppDrawerFilter.HIDDEN -> isHidden
             }
             val matchQuery = q.isEmpty() ||
                 info.label.lowercase().contains(q) ||
                 info.packageName.lowercase().contains(q)
             matchFilter && matchQuery
+        }
+        if (drawerFilter == com.auratv.launcher.ui.components.AppDrawerFilter.RECENT) {
+            base.sortedBy { recentOrder[it.packageName] ?: Int.MAX_VALUE }
+        } else {
+            base
         }
     }
 
@@ -258,6 +275,10 @@ fun HomeScreen(
         if (showQuickMenuSignal > 0) showQuickMenu = true
     }
 
+    LaunchedEffect(showAllAppsSignal) {
+        if (showAllAppsSignal > 0) showAllAppsSheet = true
+    }
+
     LaunchedEffect(backPressSignal) {
         if (backPressSignal > 0) {
             when {
@@ -276,11 +297,40 @@ fun HomeScreen(
 
     val panelIp = remember(refreshSignal) { DeviceInfoHelper.getLocalIpAddress() }
     val panelUrl = "http://$panelIp:${config.serverPort}"
+    val showLockedDeviceHint = remember(config.theme.overrideStockHome, windowFocusSignal) {
+        !config.theme.overrideStockHome &&
+            com.auratv.launcher.service.HomeRedirectAccessibilityService.isKnownLockedBrand() &&
+            !com.auratv.launcher.service.HomeRedirectAccessibilityService.isDefaultHome(context)
+    }
+
+    var pendingPinAction by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
 
     fun launchApp(pkg: String) {
-        val intent = app.appDiscovery.getLaunchIntent(pkg) ?: return
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        runCatching { context.startActivity(intent) }
+        val doLaunch = {
+            if (pkg.startsWith("http://", ignoreCase = true) || pkg.startsWith("https://", ignoreCase = true)) {
+                val urlIntent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(pkg)).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                runCatching { context.startActivity(urlIntent) }
+            } else {
+                val intent = app.appDiscovery.getLaunchIntent(pkg)
+                if (intent != null) {
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    app.configRepository.updateConfig { cfg ->
+                        val updated = (listOf(pkg) + cfg.theme.recentLaunchedPackages.filterNot { it == pkg }).take(30)
+                        cfg.copy(theme = cfg.theme.copy(recentLaunchedPackages = updated))
+                    }
+                    runCatching { context.startActivity(intent) }
+                }
+            }
+        }
+        val pin = config.theme.pinCode?.takeIf { it.isNotBlank() }
+        if (pin != null && pkg in config.theme.lockedPackages) {
+            val label = appLabelMap[pkg] ?: pkg
+            pendingPinAction = "Enter PIN to open $label" to { doLaunch() }
+        } else {
+            doLaunch()
+        }
     }
 
     val baseDensity = LocalDensity.current
@@ -617,64 +667,103 @@ fun HomeScreen(
                 enter = slideInVertically(initialOffsetY = { it }),
                 exit = slideOutVertically(targetOffsetY = { it })
             ) {
-                Box(
+                @OptIn(ExperimentalFoundationApi::class)
+                val tvBringIntoViewSpec = com.auratv.launcher.ui.components.rememberTvBringIntoViewSpec()
+                Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(Color(0xFF06090F).copy(alpha = 0.96f))
                         .padding(
-                            horizontal = (44.dp + safeMargin),
-                            vertical = (20.dp + safeMargin)
+                            horizontal = (36.dp + safeMargin),
+                            vertical = (16.dp + safeMargin)
                         )
                 ) {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = 24.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        item(key = "sheet_header") {
-                            com.auratv.launcher.ui.components.AllAppsHeader(
-                                totalCount = filteredDrawerApps.size,
-                                query = drawerQuery,
-                                activeFilter = drawerFilter,
-                                accentColor = accentColor,
-                                onQueryChange = { drawerQuery = it },
-                                onFilterChange = { drawerFilter = it },
-                                onVoiceSearch = onStartVoiceSearch
-                            )
-                        }
-                        val chunks = filteredDrawerApps.chunked(6)
-                        if (chunks.isEmpty()) {
-                            item(key = "sheet_empty") {
-                                Text(
-                                    text = "No apps match your search/filter.",
-                                    color = Color.White.copy(alpha = 0.55f),
-                                    fontSize = 14.sp,
-                                    modifier = Modifier.padding(vertical = 24.dp)
-                                )
-                            }
-                        } else {
-                            itemsIndexed(chunks, key = { idx, _ -> "sheet_row_$idx" }) { rowIdx, chunk ->
-                                com.auratv.launcher.ui.components.AllAppsGridRow(
-                                    appsChunk = chunk,
-                                    columns = 6,
-                                    app = app,
-                                    theme = config.theme,
-                                    accentColor = accentColor,
-                                    imageVersion = imageVersion,
-                                    firstTileFocusRequester = if (rowIdx == 0) allAppsFirstFocus else null,
-                                    onLaunch = { pkg ->
-                                        showAllAppsSheet = false
-                                        launchApp(pkg)
-                                    },
-                                    onPinToFirstRow = { pkg ->
-                                        val label = appLabelMap[pkg] ?: pkg
-                                        allAppsContextTarget = pkg to label
-                                    }
-                                )
+                    Box(modifier = Modifier.padding(horizontal = 8.dp)) {
+                        com.auratv.launcher.ui.components.AllAppsHeader(
+                            totalCount = filteredDrawerApps.size,
+                            query = drawerQuery,
+                            activeFilter = drawerFilter,
+                            accentColor = accentColor,
+                            onQueryChange = { drawerQuery = it },
+                            onFilterChange = { drawerFilter = it },
+                            onVoiceSearch = onStartVoiceSearch
+                        )
+                    }
+                    @OptIn(ExperimentalFoundationApi::class)
+                    CompositionLocalProvider(LocalBringIntoViewSpec provides tvBringIntoViewSpec) {
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f),
+                            contentPadding = PaddingValues(top = 10.dp, bottom = 28.dp, start = 8.dp, end = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            val chunks = filteredDrawerApps.chunked(6)
+                            if (chunks.isEmpty()) {
+                                item(key = "sheet_empty") {
+                                    Text(
+                                        text = "No apps match your search/filter.",
+                                        color = Color.White.copy(alpha = 0.55f),
+                                        fontSize = 14.sp,
+                                        modifier = Modifier.padding(vertical = 24.dp)
+                                    )
+                                }
+                            } else {
+                                itemsIndexed(chunks, key = { idx, _ -> "sheet_row_$idx" }) { rowIdx, chunk ->
+                                    com.auratv.launcher.ui.components.AllAppsGridRow(
+                                        appsChunk = chunk,
+                                        columns = 6,
+                                        app = app,
+                                        theme = config.theme,
+                                        accentColor = accentColor,
+                                        imageVersion = imageVersion,
+                                        firstTileFocusRequester = if (rowIdx == 0) allAppsFirstFocus else null,
+                                        onLaunch = { pkg ->
+                                            showAllAppsSheet = false
+                                            launchApp(pkg)
+                                        },
+                                        onPinToFirstRow = { pkg ->
+                                            val label = appLabelMap[pkg] ?: pkg
+                                            allAppsContextTarget = pkg to label
+                                        }
+                                    )
+                                }
                             }
                         }
                     }
                 }
+            }
+
+            if (showLockedDeviceHint && !showAllAppsSheet && !showQuickMenu && !showLocalSettings) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 12.dp + safeMargin, end = 44.dp + safeMargin)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(Color(0xFF0F172A).copy(alpha = 0.85f))
+                        .border(1.dp, Color(0xFFFBBF24).copy(alpha = 0.55f), RoundedCornerShape(999.dp))
+                        .padding(horizontal = 12.dp, vertical = 5.dp)
+                ) {
+                    Text(
+                        text = "Not Default Home • Press Menu → Settings → Remote & Health",
+                        color = Color(0xFFFDE68A),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+            }
+
+            pendingPinAction?.let { (pinTitle, action) ->
+                com.auratv.launcher.ui.components.PinPromptDialog(
+                    title = pinTitle,
+                    expectedPin = config.theme.pinCode.orEmpty(),
+                    accentColor = accentColor,
+                    onSuccess = {
+                        pendingPinAction = null
+                        action()
+                    },
+                    onDismiss = { pendingPinAction = null }
+                )
             }
 
             if (showQuickMenu) {
@@ -693,8 +782,16 @@ fun HomeScreen(
                     onPickAndroidWidget = onPickAndroidWidget,
                     onRefreshWidgets = { app.triggerWidgetRefresh() },
                     onOpenLocalSettings = {
-                        settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.CLOCK
-                        showLocalSettings = true
+                        val pin = config.theme.pinCode?.takeIf { it.isNotBlank() }
+                        if (pin != null && config.theme.lockSettingsWithPin) {
+                            pendingPinAction = "Enter PIN for Settings" to {
+                                settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.CLOCK
+                                showLocalSettings = true
+                            }
+                        } else {
+                            settingsInitialTab = com.auratv.launcher.ui.components.SettingsTab.CLOCK
+                            showLocalSettings = true
+                        }
                     }
                 )
             }
@@ -772,6 +869,24 @@ fun HomeScreen(
                     },
                     onHide = {
                         app.configRepository.setTileHidden(target.tile.packageName, true)
+                    },
+                    showPinLockOption = !config.theme.pinCode.isNullOrBlank(),
+                    isPinLocked = target.tile.packageName in config.theme.lockedPackages,
+                    onTogglePinLock = {
+                        val pkg = target.tile.packageName
+                        val locked = pkg in config.theme.lockedPackages
+                        val toggle = {
+                            app.configRepository.updateConfig { cfg ->
+                                val cur = cfg.theme.lockedPackages
+                                val next = if (pkg in cur) cur - pkg else cur + pkg
+                                cfg.copy(theme = cfg.theme.copy(lockedPackages = next))
+                            }
+                        }
+                        if (locked) {
+                            pendingPinAction = "Enter PIN to unlock ${target.label}" to toggle
+                        } else {
+                            toggle()
+                        }
                     }
                 )
             }
@@ -781,6 +896,9 @@ fun HomeScreen(
                     appLabel = label,
                     packageName = pkg,
                     rows = config.rows,
+                    isHiddenInAllApps = pkg in hiddenSet,
+                    showPinLockOption = !config.theme.pinCode.isNullOrBlank(),
+                    isPinLocked = pkg in config.theme.lockedPackages,
                     accentColor = accentColor,
                     onDismiss = { allAppsContextTarget = null },
                     onLaunch = {
@@ -789,6 +907,28 @@ fun HomeScreen(
                     },
                     onAddToRow = { rowId ->
                         app.configRepository.moveTileToRow(pkg, rowId)
+                    },
+                    onToggleHiddenInAllApps = {
+                        app.configRepository.updateConfig { cfg ->
+                            val cur = cfg.theme.hiddenAllAppsPackages
+                            val next = if (pkg in cur) cur - pkg else cur + pkg
+                            cfg.copy(theme = cfg.theme.copy(hiddenAllAppsPackages = next))
+                        }
+                    },
+                    onTogglePinLock = {
+                        val locked = pkg in config.theme.lockedPackages
+                        val toggle = {
+                            app.configRepository.updateConfig { cfg ->
+                                val cur = cfg.theme.lockedPackages
+                                val next = if (pkg in cur) cur - pkg else cur + pkg
+                                cfg.copy(theme = cfg.theme.copy(lockedPackages = next))
+                            }
+                        }
+                        if (locked) {
+                            pendingPinAction = "Enter PIN to unlock $label" to toggle
+                        } else {
+                            toggle()
+                        }
                     }
                 )
             }

@@ -3,10 +3,12 @@ package com.auratv.launcher.ui.components
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +38,7 @@ import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -80,6 +83,8 @@ fun QuickMenuDialog(
 ) {
     val context = LocalContext.current
     var showDefaultHomeGuide by remember { mutableStateOf(false) }
+    var showTvInputsDialog by remember { mutableStateOf(false) }
+    val tvInputs = remember { com.auratv.launcher.util.TvInputHelper.getAvailableInputs(context) }
     val qrBitmap = remember(panelUrl) {
         if (panelUrl.startsWith("http://") && !panelUrl.contains("Offline")) {
             QrCodeHelper.generate(panelUrl, 240)?.asImageBitmap()
@@ -185,6 +190,24 @@ fun QuickMenuDialog(
                         onClick = { showDefaultHomeGuide = true }
                     )
                     ActionPillButton(
+                        icon = Icons.Rounded.Home,
+                        label = "Open Stock Home (15s)",
+                        accentColor = Color(0xFFFBBF24),
+                        onClick = {
+                            onDismiss()
+                            com.auratv.launcher.service.HomeRedirectAccessibilityService
+                                .openStockLauncherTemporarily(context)
+                        }
+                    )
+                    if (tvInputs.isNotEmpty()) {
+                        ActionPillButton(
+                            icon = Icons.Rounded.Widgets,
+                            label = "TV / HDMI Inputs (${tvInputs.size})",
+                            accentColor = accentColor,
+                            onClick = { showTvInputsDialog = true }
+                        )
+                    }
+                    ActionPillButton(
                         icon = Icons.Rounded.Settings,
                         label = "TV System Settings",
                         accentColor = accentColor,
@@ -214,9 +237,13 @@ fun QuickMenuDialog(
                         fontSize = 13.sp,
                         modifier = Modifier.padding(bottom = 10.dp)
                     )
+                    @OptIn(ExperimentalFoundationApi::class)
+                    val tvBringIntoViewSpec = rememberTvBringIntoViewSpec()
+                    @OptIn(ExperimentalFoundationApi::class)
+                    CompositionLocalProvider(LocalBringIntoViewSpec provides tvBringIntoViewSpec) {
                     LazyVerticalGrid(
                         columns = GridCells.Adaptive(minSize = 148.dp),
-                        contentPadding = PaddingValues(bottom = 16.dp),
+                        contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp, start = 6.dp, end = 6.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.fillMaxSize()
@@ -243,6 +270,7 @@ fun QuickMenuDialog(
                             )
                         }
                     }
+                    }
                 }
             }
         }
@@ -253,6 +281,32 @@ fun QuickMenuDialog(
             accentColor = accentColor,
             onDismiss = { showDefaultHomeGuide = false }
         )
+    }
+
+    if (showTvInputsDialog) {
+        Dialog(onDismissRequest = { showTvInputsDialog = false }) {
+            Column(
+                modifier = Modifier
+                    .width(420.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(Color(0xFF0C1220).copy(alpha = 0.98f))
+                    .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(22.dp))
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Switch TV / HDMI Input", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                tvInputs.forEach { input ->
+                    SimpleModalItem(input.label, accentColor) {
+                        showTvInputsDialog = false
+                        onDismiss()
+                        com.auratv.launcher.util.TvInputHelper.launchInput(context, input.id)
+                    }
+                }
+                SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f)) {
+                    showTvInputsDialog = false
+                }
+            }
+        }
     }
 }
 
@@ -364,7 +418,10 @@ fun TileContextDialog(
     onMoveToRow: (String) -> Unit,
     onChangeBanner: () -> Unit,
     onRemove: () -> Unit,
-    onHide: () -> Unit
+    onHide: () -> Unit,
+    showPinLockOption: Boolean = false,
+    isPinLocked: Boolean = false,
+    onTogglePinLock: () -> Unit = {}
 ) {
     val context = LocalContext.current
     // Ignore leftover repeated KeyDown / final KeyUp from the long-press OK that opened this dialog.
@@ -426,6 +483,15 @@ fun TileContextDialog(
             SimpleModalItem("Change / Reset Banner", accentColor) { onChangeBanner(); onDismiss() }
             SimpleModalItem("Remove from Row", Color(0xFFF87171)) { onRemove(); onDismiss() }
             SimpleModalItem("Hide from Home", Color(0xFFF59E0B)) { onHide(); onDismiss() }
+            if (showPinLockOption) {
+                SimpleModalItem(
+                    if (isPinLocked) "Unlock App (PIN)" else "Lock App with PIN",
+                    Color(0xFFFBBF24)
+                ) {
+                    onTogglePinLock()
+                    onDismiss()
+                }
+            }
             SimpleModalItem("App Info", accentColor) {
                 onDismiss()
                 runCatching {
@@ -446,10 +512,15 @@ fun AllAppsContextDialog(
     appLabel: String,
     packageName: String,
     rows: List<RowConfig>,
+    isHiddenInAllApps: Boolean = false,
+    showPinLockOption: Boolean = false,
+    isPinLocked: Boolean = false,
     accentColor: Color,
     onDismiss: () -> Unit,
     onLaunch: () -> Unit,
-    onAddToRow: (String) -> Unit
+    onAddToRow: (String) -> Unit,
+    onToggleHiddenInAllApps: () -> Unit = {},
+    onTogglePinLock: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var hasSeenFreshOkDown by remember { mutableStateOf(false) }
@@ -490,6 +561,22 @@ fun AllAppsContextDialog(
                 val label = if (alreadyIn) "In ${row.title} ✓" else "Add to ${row.title}"
                 SimpleModalItem(label, accentColor) {
                     if (!alreadyIn) onAddToRow(row.id)
+                    onDismiss()
+                }
+            }
+            SimpleModalItem(
+                if (isHiddenInAllApps) "Unhide in All Apps" else "Hide from All Apps",
+                Color(0xFFF59E0B)
+            ) {
+                onToggleHiddenInAllApps()
+                onDismiss()
+            }
+            if (showPinLockOption) {
+                SimpleModalItem(
+                    if (isPinLocked) "Unlock App (PIN)" else "Lock App with PIN",
+                    Color(0xFFFBBF24)
+                ) {
+                    onTogglePinLock()
                     onDismiss()
                 }
             }
@@ -679,5 +766,81 @@ private fun SimpleModalItem(
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         Text(text, color = Color.White, fontSize = 14.sp, fontWeight = if (focused) FontWeight.SemiBold else FontWeight.Normal)
+    }
+}
+
+@Composable
+fun PinPromptDialog(
+    title: String,
+    expectedPin: String,
+    accentColor: Color,
+    onSuccess: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    var entered by remember { mutableStateOf("") }
+    var errorMsg by remember { mutableStateOf<String?>(null) }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(340.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .background(Color(0xFF0C1220).copy(alpha = 0.98f))
+                .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(22.dp))
+                .padding(22.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text(
+                text = if (entered.isEmpty()) "• • • •" else entered.map { "●" }.joinToString(" "),
+                color = accentColor,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold
+            )
+            if (errorMsg != null) {
+                Text(errorMsg!!, color = Color(0xFFF87171), fontSize = 12.sp)
+            }
+            val rows = listOf(
+                listOf("1", "2", "3"),
+                listOf("4", "5", "6"),
+                listOf("7", "8", "9"),
+                listOf("⌫", "0", "Cancel")
+            )
+            rows.forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    row.forEach { key ->
+                        Box(modifier = Modifier.weight(1f)) {
+                            SimpleModalItem(key, accentColor) {
+                                when (key) {
+                                    "Cancel" -> onDismiss()
+                                    "⌫" -> {
+                                        if (entered.isNotEmpty()) entered = entered.dropLast(1)
+                                        errorMsg = null
+                                    }
+                                    else -> {
+                                        errorMsg = null
+                                        val next = entered + key
+                                        if (next.length >= expectedPin.length) {
+                                            if (next == expectedPin) {
+                                                onSuccess()
+                                            } else {
+                                                entered = ""
+                                                errorMsg = "Incorrect PIN"
+                                            }
+                                        } else {
+                                            entered = next
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

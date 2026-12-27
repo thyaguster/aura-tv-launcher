@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">AuraTV Launcher</string>
+    <string name="accessibility_service_label">AuraTV Home Override</string>
+    <string name="accessibility_service_description">Redirects the stock Fire TV or Google TV home screen back to AuraTV Launcher on locked-down devices.</string>
 </resources>

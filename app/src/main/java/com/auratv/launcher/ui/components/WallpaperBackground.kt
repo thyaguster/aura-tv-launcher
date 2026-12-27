@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.auratv.launcher.data.model.ThemeConfig
 import com.auratv.launcher.data.model.WallpaperMode
@@ -23,7 +25,13 @@ fun WallpaperBackground(
     imageVersion: Long,
     modifier: Modifier = Modifier
 ) {
+    val blurMod = if (theme.wallpaperBlurDp > 0) {
+        Modifier.fillMaxSize().blur(theme.wallpaperBlurDp.coerceIn(0, 24).dp)
+    } else {
+        Modifier.fillMaxSize()
+    }
     Box(modifier = modifier.fillMaxSize().background(Color(0xFF06090F))) {
+        Box(modifier = blurMod) {
         when (theme.wallpaperMode) {
             WallpaperMode.CUSTOM_UPLOAD -> {
                 if (uploadedWallpaperFile.exists()) {
@@ -87,6 +95,7 @@ fun WallpaperBackground(
                 modifier = Modifier.fillMaxSize()
             )
             WallpaperMode.DARK_AURORA -> DarkAuroraCanvas(accentColor)
+        }
         }
 
         // Configurable dim scrim so text & glass cards always pop on TV

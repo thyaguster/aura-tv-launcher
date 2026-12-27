@@ -384,6 +384,7 @@ fun AppTileCard(
                 text = displayLabel,
                 color = if (isFocused) Color.White else Color.White.copy(alpha = 0.72f),
                 fontSize = 13.sp,
+                lineHeight = 16.sp,
                 fontWeight = if (isFocused) FontWeight.SemiBold else FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

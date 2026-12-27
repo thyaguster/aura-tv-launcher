@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AuraTV Launcher — Setup &amp; Locked Device Guide</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --surface: rgba(15, 23, 42, 0.82);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #34d399;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.15), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 32px 18px 72px;
+  }
+  main { max-width: 920px; margin: 0 auto; }
+  header { margin-bottom: 28px; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.5px; }
+  p.lead { margin: 0; color: var(--muted); font-size: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    backdrop-filter: blur(12px);
+  }
+  h2 { margin: 0 0 10px; font-size: 19px; color: #fff; }
+  h3 { margin: 14px 0 6px; font-size: 15px; color: var(--accent); }
+  p, li { color: #cbd5e1; font-size: 14px; }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  .cmd-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0;
+  }
+  code {
+    flex: 1;
+    background: #05080f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  button.copy {
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button.copy:hover { background: var(--accent); color: #061019; }
+  .note {
+    background: rgba(251, 191, 36, 0.10);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #fde68a;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="badge">AuraTV Launcher</span>
+    <h1>Setup Guide for Fire TV Stick, Google TV &amp; Locked Devices</h1>
+    <p class="lead">How to use AuraTV Launcher as your Home screen on devices that restrict changing the default launcher.</p>
+  </header>
+
+  <section class="card">
+    <h2>0. Download &amp; Sideload</h2>
+    <p>Download the latest APK from <strong>GitHub Releases</strong> (once published) or sideload directly on Fire TV / Android TV using the <strong>Downloader</strong> app by typing your GitHub Release APK URL or this page's URL.</p>
+    <p style="margin-bottom:0;color:var(--muted);font-size:13px;">Tip: On Fire TV Stick, enable <em>Developer Options &rarr; Install unknown apps</em> for Downloader first.</p>
+  </section>
+
+  <section class="card">
+    <h2>1. Enable In-App Home Override</h2>
+    <p>AuraTV Launcher includes a built-in <strong>Accessibility Home Redirect</strong> service and <strong>Boot Overlay</strong> support so it can automatically replace the stock launcher whenever Home is pressed or the device boots.</p>
+    <ol>
+      <li>Open <strong>AuraTV Launcher &rarr; Menu &rarr; Launcher Settings &rarr; Remote &amp; Health</strong> (or open the <strong>Web Panel &rarr; Health &amp; Sync</strong>).</li>
+      <li>Turn on <strong>Override Stock Home (Accessibility)</strong>.</li>
+      <li>Follow the device-specific steps below to grant Accessibility &amp; Boot Overlay permissions.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>2. Amazon Fire TV Stick (Fire OS 7 &amp; 8)</h2>
+    <p>Amazon intercepts <code>KEYCODE_HOME</code> at the firmware level and hides the Accessibility toggle on newer Fire OS builds. After enabling <strong>ADB Debugging</strong> in <em>My Fire TV &rarr; Developer Options</em>, connect via ADB and run:</p>
+    <div class="cmd-row">
+      <code>adb connect &lt;FIRESTICK_IP&gt;:5555</code>
+      <button class="copy" onclick="copyText(this)">Copy</button>
+    </div>
+    <div class="cmd-row">
+      <code>adb shell settings put secure enabled_accessibility_services com.auratv.launcher/.service.HomeRedirectAccessibilityService</code>
+      <button class="copy" onclick="copyText(this)">Copy</button>
+    </div>
+    <div class="cmd-row">
+      <code>adb shell settings put secure accessibility_enabled 1</code>
+      <button class="copy" onclick="copyText(this)">Copy</button>
+    </div>
+    <div class="note">
+      <strong>Vega OS Limitation:</strong> Newer Amazon hardware running Amazon's proprietary <strong>Vega OS</strong> (instead of Fire OS) does not support Android APKs or custom launchers at all.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Google TV / Android TV 13+ ("Restricted setting")</h2>
+    <p>Android 13+ blocks sideloaded apps from enabling Accessibility Services with a <em>"Restricted setting"</em> message. Either tap <strong>Allow restricted settings</strong> in <em>Settings &rarr; Apps &rarr; AuraTV Launcher</em>, or allow it via ADB:</p>
+    <div class="cmd-row">
+      <code>adb shell appops set com.auratv.launcher ACCESS_RESTRICTED_SETTINGS allow</code>
+      <button class="copy" onclick="copyText(this)">Copy</button>
+    </div>
+    <p>Then enable <strong>AuraTV Home Override</strong> in <em>Settings &rarr; Accessibility</em>.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. NVIDIA Shield TV &amp; Classic Android TV</h2>
+    <p>On devices that allow changing the default Home app natively, you can set AuraTV directly without Accessibility:</p>
+    <div class="cmd-row">
+      <code>adb shell cmd package set-home-activity com.auratv.launcher/.ui.MainActivity</code>
+      <button class="copy" onclick="copyText(this)">Copy</button>
+    </div>
+    <h3>Boot Auto-Start &amp; OEM Task Killers (TCL, Philips, etc.)</h3>
+    <ul>
+      <li>Grant <strong>Display over other apps</strong> to AuraTV Launcher (in TV Settings or inside AuraTV Settings &rarr; Remote &amp; Health) so it can launch reliably on boot on Android 10+.</li>
+      <li>Exclude AuraTV Launcher from any built-in TV <em>Eco Mode</em>, <em>RAM Cleaner</em>, or <em>Battery/App Optimizer</em> so the Accessibility Service stays active after sleep.</li>
+    </ul>
+  </section>
+</main>
+<script>
+function copyText(btn) {
+  const code = btn.previousElementSibling.textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = prev, 1400);
+  });
+}
+</script>
+</body>
+</html>

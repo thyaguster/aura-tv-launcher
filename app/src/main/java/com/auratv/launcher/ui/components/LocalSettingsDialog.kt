@@ -37,7 +37,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,6 +63,7 @@ import com.auratv.launcher.data.model.WallpaperMode
 import com.auratv.launcher.data.model.WidgetSlot
 import com.auratv.launcher.data.model.WidgetType
 import com.auratv.launcher.data.model.defaultWidgets
+import com.auratv.launcher.service.HomeRedirectAccessibilityService
 import com.auratv.launcher.ui.theme.parseColorHex
 import com.auratv.launcher.util.DeviceInfoHelper
 import com.auratv.launcher.util.QrCodeHelper
@@ -897,6 +900,179 @@ fun LocalSettingsDialog(
                                     }
                                     SmallChipButton("Reset Widgets to Default", false, Color(0xFFF59E0B)) {
                                         onUpdateConfig { c -> c.copy(widgets = defaultWidgets()) }
+                                    }
+                                }
+                            }
+                            item {
+                                val a11yEnabled = HomeRedirectAccessibilityService.isServiceEnabled(context)
+                                val overlayGranted = HomeRedirectAccessibilityService.canDrawOverlays(context)
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(Color.White.copy(alpha = 0.05f))
+                                        .border(1.dp, Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp))
+                                        .padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Text(
+                                        "Locked Devices (Fire TV Stick / Google TV)",
+                                        color = accentColor,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        "If this device blocks changing the default Home app, enable Accessibility Override so AuraTV automatically replaces the stock launcher when Home is pressed.",
+                                        color = Color.White.copy(alpha = 0.72f),
+                                        fontSize = 11.sp
+                                    )
+                                    ToggleSettingRow(
+                                        title = "Override Stock Home (Accessibility)",
+                                        checked = config.theme.overrideStockHome,
+                                        accentColor = accentColor,
+                                        onToggle = {
+                                            onUpdateConfig { c ->
+                                                c.copy(theme = c.theme.copy(overrideStockHome = !c.theme.overrideStockHome))
+                                            }
+                                        }
+                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        InfoMiniCard(
+                                            label = "Accessibility Service",
+                                            value = if (a11yEnabled) "Enabled ✓" else "Not Enabled",
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        InfoMiniCard(
+                                            label = "Boot Overlay Permission",
+                                            value = if (overlayGranted) "Granted ✓" else "Not Granted",
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        SmallChipButton("Accessibility Settings", a11yEnabled, accentColor) {
+                                            runCatching {
+                                                context.startActivity(
+                                                    android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                                                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                )
+                                            }
+                                        }
+                                        SmallChipButton("Allow Display Over Apps", overlayGranted, accentColor) {
+                                            runCatching {
+                                                context.startActivity(
+                                                    android.content.Intent(
+                                                        android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                                        android.net.Uri.parse("package:${context.packageName}")
+                                                    ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                )
+                                            }
+                                        }
+                                    }
+                                    Text(
+                                        "Open the Web Panel ($panelUrl) → Health & Sync for copyable ADB commands for Fire OS 7/8 & Android 13+.",
+                                        color = Color.White.copy(alpha = 0.55f),
+                                        fontSize = 11.sp
+                                    )
+                                }
+                            }
+                            item {
+                                val scope = rememberCoroutineScope()
+                                var otaStatus by remember { mutableStateOf<String?>(null) }
+                                var otaApkUrl by remember { mutableStateOf<String?>(null) }
+                                var otaReleaseUrl by remember { mutableStateOf<String?>(null) }
+                                var otaChecking by remember { mutableStateOf(false) }
+                                var otaDownloading by remember { mutableStateOf(false) }
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(Color.White.copy(alpha = 0.05f))
+                                        .border(1.dp, Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp))
+                                        .padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        "Updates (GitHub Releases OTA)",
+                                        color = Color.White,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        "Current version: v${com.auratv.launcher.BuildConfig.VERSION_NAME} • Repo: ${config.theme.otaRepo.ifBlank { "Not configured (set in Web Panel)" }}",
+                                        color = Color.White.copy(alpha = 0.65f),
+                                        fontSize = 11.sp
+                                    )
+                                    if (otaStatus != null) {
+                                        Text(
+                                            otaStatus!!,
+                                            color = if (otaApkUrl != null || otaReleaseUrl != null) Color(0xFF34D399) else Color.White.copy(alpha = 0.8f),
+                                            fontSize = 12.sp
+                                        )
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        SmallChipButton(
+                                            text = if (otaChecking) "Checking..." else "Check for Updates",
+                                            highlighted = true,
+                                            accentColor = accentColor,
+                                            onClick = {
+                                                if (otaChecking || otaDownloading) return@SmallChipButton
+                                                otaChecking = true
+                                                scope.launch {
+                                                    val res = com.auratv.launcher.util.OtaUpdateHelper.checkGitHubRelease(
+                                                        config.theme.otaRepo,
+                                                        com.auratv.launcher.BuildConfig.VERSION_NAME
+                                                    )
+                                                    otaChecking = false
+                                                    if (res.error != null) {
+                                                        otaStatus = res.error
+                                                        otaApkUrl = null
+                                                        otaReleaseUrl = null
+                                                    } else if (res.updateAvailable) {
+                                                        otaStatus = "Update available: v${res.latestTag}"
+                                                        otaApkUrl = res.apkDownloadUrl
+                                                        otaReleaseUrl = res.releaseUrl
+                                                    } else {
+                                                        otaStatus = "Up to date (v${res.latestTag ?: res.currentVersion})"
+                                                        otaApkUrl = null
+                                                        otaReleaseUrl = null
+                                                    }
+                                                }
+                                            }
+                                        )
+                                        if (otaApkUrl != null) {
+                                            SmallChipButton(
+                                                text = if (otaDownloading) "Downloading..." else "Download & Install",
+                                                highlighted = true,
+                                                accentColor = Color(0xFF34D399),
+                                                onClick = {
+                                                    if (otaDownloading) return@SmallChipButton
+                                                    otaDownloading = true
+                                                    otaStatus = "Downloading APK..."
+                                                    scope.launch {
+                                                        val err = com.auratv.launcher.util.OtaUpdateHelper.downloadAndInstallApk(
+                                                            context,
+                                                            otaApkUrl!!
+                                                        ) { pct -> otaStatus = "Downloading APK... $pct%" }
+                                                        otaDownloading = false
+                                                        otaStatus = err ?: "Installer launched ✓"
+                                                    }
+                                                }
+                                            )
+                                        } else if (otaReleaseUrl != null) {
+                                            SmallChipButton("Open Release Page", false, Color(0xFF34D399)) {
+                                                runCatching {
+                                                    context.startActivity(
+                                                        android.content.Intent(
+                                                            android.content.Intent.ACTION_VIEW,
+                                                            android.net.Uri.parse(otaReleaseUrl)
+                                                        ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                    )
+                                                }
+                                            }
+                                        }
                                     }
                                 }
                             }

@@ -913,6 +913,9 @@
           <label><span class="lbl-row"><span>Background Dim</span><strong id="dimVal">35%</strong></span>
             <input type="range" id="thDim" min="0" max="0.85" step="0.05" oninput="config.theme.dimOpacity=+this.value;document.getElementById('dimVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
           </label>
+          <label><span class="lbl-row"><span>Wallpaper Blur</span><strong id="blurVal">0dp</strong></span>
+            <input type="range" id="thBlur" min="0" max="24" step="2" oninput="config.theme.wallpaperBlurDp=+this.value;document.getElementById('blurVal').textContent=this.value+'dp';" />
+          </label>
           <label><span class="lbl-row"><span>Glass Opacity</span><strong id="glassVal">14%</strong></span>
             <input type="range" id="thGlass" min="0" max="0.5" step="0.02" oninput="config.theme.glassOpacity=+this.value;document.getElementById('glassVal').textContent=Math.round(this.value*100)+'%';renderThemePreview();" />
           </label>
@@ -1065,6 +1068,94 @@
       </div>
       <div class="donut-grid" id="donutGrid"></div>
       <div class="stat-grid" id="statusGrid"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Locked Devices &amp; Launcher Compatibility</h2>
+          <small style="color:var(--muted);">For Fire TV Stick (Fire OS 7/8), Google TV (Android 13+), and OEM TVs that block changing the default Home app.</small>
+        </div>
+        <label class="toggle-row" style="margin:0;">
+          <input type="checkbox" id="thOverrideStockHome" onchange="config.theme.overrideStockHome=this.checked" />
+          <strong>Override Stock Home (Accessibility)</strong>
+        </label>
+      </div>
+      <div id="compatStatusRow" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="sm" onclick="openStockHome()">Open Stock Home (15s)</button>
+        <button class="sm primary" onclick="downloadSetupScript('ps1')">Download Windows ADB Script (.ps1)</button>
+        <button class="sm" onclick="downloadSetupScript('sh')">Download Mac/Linux ADB Script (.sh)</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:12px;">
+          <strong style="color:var(--accent);font-size:13px;">Fire TV Stick (Fire OS 7 &amp; 8)</strong>
+          <p style="font-size:12px;color:var(--muted);margin:6px 0 8px;line-height:1.45;">
+            Amazon intercepts the Home button at firmware level and hides the Accessibility menu on newer builds. Enable <em>Override Stock Home</em> above, turn on ADB Debugging on the Firestick, and run:
+          </p>
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+            <code style="flex:1;font-size:11px;background:#05080f;padding:7px 9px;border-radius:8px;border:1px solid var(--border);overflow-x:auto;white-space:nowrap;">adb shell settings put secure enabled_accessibility_services com.auratv.launcher/.service.HomeRedirectAccessibilityService</code>
+            <button class="sm" onclick="copyCmd(this, 'adb shell settings put secure enabled_accessibility_services com.auratv.launcher/.service.HomeRedirectAccessibilityService')">Copy</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <code style="flex:1;font-size:11px;background:#05080f;padding:7px 9px;border-radius:8px;border:1px solid var(--border);overflow-x:auto;white-space:nowrap;">adb shell settings put secure accessibility_enabled 1</code>
+            <button class="sm" onclick="copyCmd(this, 'adb shell settings put secure accessibility_enabled 1')">Copy</button>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin:8px 0 0;">Note: Newer Amazon hardware running <strong>Vega OS</strong> is not Android and cannot run APKs.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:12px;">
+          <strong style="color:var(--accent);font-size:13px;">Google TV / Android TV 13+ ("Restricted setting")</strong>
+          <p style="font-size:12px;color:var(--muted);margin:6px 0 8px;line-height:1.45;">
+            Android 13+ blocks Accessibility for sideloaded APKs. Either tap <em>Allow restricted settings</em> in <em>Settings &gt; Apps &gt; AuraTV Launcher</em>, or run once via ADB:
+          </p>
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+            <code style="flex:1;font-size:11px;background:#05080f;padding:7px 9px;border-radius:8px;border:1px solid var(--border);overflow-x:auto;white-space:nowrap;">adb shell appops set com.auratv.launcher ACCESS_RESTRICTED_SETTINGS allow</code>
+            <button class="sm" onclick="copyCmd(this, 'adb shell appops set com.auratv.launcher ACCESS_RESTRICTED_SETTINGS allow')">Copy</button>
+          </div>
+          <strong style="color:var(--accent);font-size:13px;display:block;margin-top:8px;">Shield TV / Classic Android TV</strong>
+          <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
+            <code style="flex:1;font-size:11px;background:#05080f;padding:7px 9px;border-radius:8px;border:1px solid var(--border);overflow-x:auto;white-space:nowrap;">adb shell cmd package set-home-activity com.auratv.launcher/.ui.MainActivity</code>
+            <button class="sm" onclick="copyCmd(this, 'adb shell cmd package set-home-activity com.auratv.launcher/.ui.MainActivity')">Copy</button>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin:8px 0 0;">On TCL/Philips TVs, exclude AuraTV from Eco Mode / RAM cleaner and grant <em>Display over other apps</em> in TV Settings for reliable boot launch.</p>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+        <label>Extra Stock Launcher Packages to Override (comma-separated, optional)
+          <input type="text" id="thCustomStockPackages" placeholder="e.g. com.oem.launcher, com.box.home" oninput="config.theme.customStockLauncherPackages=this.value.split(',').map(s=>s.trim()).filter(Boolean)" />
+        </label>
+        <label>GitHub OTA Repo (optional, owner/repo)
+          <input type="text" id="thOtaRepo" placeholder="e.g. yourname/aura-tv-launcher" oninput="config.theme.otaRepo=this.value.trim()" />
+        </label>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:13px;">Remote Button Remapping (Accessibility)</strong>
+            <div style="font-size:11px;color:var(--muted);">Remap hardware buttons (e.g. Guide=172, TV Input=178, Red=183, Green=184, Yellow=185, Blue=186, Button1=188) to any app or AuraTV action.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="sm primary" id="detectKeyBtn" onclick="detectRemoteKey()">Detect Remote Button</button>
+            <button class="sm" onclick="addKeyRemapRow()">+ Add Button Remap</button>
+          </div>
+        </div>
+        <div id="keyRemapsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+        <label>Boot Directly Into App (requires Boot Overlay Permission)
+          <select id="thBootPkg" onchange="config.theme.bootLaunchPackage=this.value||null"></select>
+        </label>
+        <label>Parental PIN Code (4 digits, blank = disabled)
+          <input type="text" id="thPinCode" maxlength="6" placeholder="e.g. 1234" oninput="config.theme.pinCode=this.value.trim()||null" />
+        </label>
+        <label class="toggle-row" style="align-self:end;">
+          <input type="checkbox" id="thLockSettings" onchange="config.theme.lockSettingsWithPin=this.checked" />
+          Lock Settings with PIN
+        </label>
+      </div>
+      <div style="margin-top:12px;">
+        <small style="color:var(--muted);display:block;margin-bottom:6px;">PIN-Locked Apps (click to toggle)</small>
+        <div id="pinLockedAppsList" class="chips"></div>
+      </div>
     </div>
     <div class="card">
       <div class="card-head"><h2>Full Backup &amp; Multi-TV Sync</h2></div>
@@ -1298,6 +1389,159 @@ function renderStatus(st) {
     ['IP / Panel', st.panelUrl],
     ['Uptime', st.uptimeFormatted]
   ].map(([k,v]) => `<div class="stat"><small>${k}</small><strong>${v}</strong></div>`).join('');
+
+  const compatEl = document.getElementById('compatStatusRow');
+  if (compatEl) {
+    const a11yOk = !!st.accessibilityServiceEnabled;
+    const overlayOk = !!st.overlayPermissionGranted;
+    compatEl.innerHTML = `
+      <span class="health-pill" style="background:${a11yOk ? 'rgba(52,211,153,0.16)' : 'rgba(255,255,255,0.06)'};color:${a11yOk ? '#34d399' : 'var(--muted)'};border:1px solid ${a11yOk ? 'rgba(52,211,153,0.45)' : 'var(--border)'};">Accessibility Service: ${a11yOk ? 'Enabled ✓' : 'Not Enabled'}</span>
+      <span class="health-pill" style="background:${overlayOk ? 'rgba(52,211,153,0.16)' : 'rgba(255,255,255,0.06)'};color:${overlayOk ? '#34d399' : 'var(--muted)'};border:1px solid ${overlayOk ? 'rgba(52,211,153,0.45)' : 'var(--border)'};">Boot Overlay Permission: ${overlayOk ? 'Granted ✓' : 'Not Granted'}</span>
+    `;
+  }
+}
+
+function copyCmd(btn, text) {
+  navigator.clipboard?.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = orig, 1400);
+    toast('Command copied');
+  }).catch(() => toast('Copy failed — select manually', true));
+}
+
+function renderKeyRemaps() {
+  const el = document.getElementById('keyRemapsList');
+  if (!el || !config) return;
+  const remaps = config.theme.keyRemaps || {};
+  const entries = Object.entries(remaps);
+  if (entries.length === 0) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--muted);">No button remaps configured yet.</div>';
+    return;
+  }
+  el.innerHTML = entries.map(([code, target]) => `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <input type="number" value="${code}" style="width:110px;" onchange="updateKeyRemapCode(${code}, this.value)" title="Android KeyCode" />
+      <select style="flex:1;min-width:200px;" onchange="config.theme.keyRemaps[${code}]=this.value">
+        <option value="action:all_apps" ${target==='action:all_apps'?'selected':''}>AuraTV: Open All Apps</option>
+        <option value="action:quick_menu" ${target==='action:quick_menu'?'selected':''}>AuraTV: Open Quick Menu</option>
+        <option value="action:stock_home" ${target==='action:stock_home'?'selected':''}>System: Open Stock Home (15s)</option>
+        ${apps.map(a => `<option value="${a.packageName}" ${target===a.packageName?'selected':''}>App: ${a.label}</option>`).join('')}
+      </select>
+      <button class="danger sm" onclick="delete config.theme.keyRemaps[${code}];renderKeyRemaps()">Remove</button>
+    </div>
+  `).join('');
+}
+
+function addKeyRemapRow() {
+  if (!config.theme.keyRemaps) config.theme.keyRemaps = {};
+  const common = [172, 178, 183, 184, 185, 186, 188, 189];
+  const next = common.find(k => !(k in config.theme.keyRemaps)) || 172;
+  config.theme.keyRemaps[next] = 'action:all_apps';
+  renderKeyRemaps();
+}
+
+function renderPinLockedApps() {
+  const el = document.getElementById('pinLockedAppsList');
+  if (!el || !config) return;
+  const locked = new Set(config.theme.lockedPackages || []);
+  el.innerHTML = apps.map(a => {
+    const active = locked.has(a.packageName);
+    return `<button type="button" class="sm ${active ? 'primary' : ''}" onclick="togglePinLockedApp('${a.packageName}')">${active ? '🔒 ' : ''}${a.label}</button>`;
+  }).join('');
+}
+
+function togglePinLockedApp(pkg) {
+  const cur = new Set(config.theme.lockedPackages || []);
+  if (cur.has(pkg)) cur.delete(pkg); else cur.add(pkg);
+  config.theme.lockedPackages = Array.from(cur);
+  renderPinLockedApps();
+}
+
+function updateKeyRemapCode(oldCode, newVal) {
+  const newCode = parseInt(newVal, 10);
+  if (!newCode || newCode === oldCode) return;
+  const val = config.theme.keyRemaps[oldCode];
+  delete config.theme.keyRemaps[oldCode];
+  config.theme.keyRemaps[newCode] = val;
+  renderKeyRemaps();
+}
+
+async function detectRemoteKey() {
+  const btn = document.getElementById('detectKeyBtn');
+  if (!btn) return;
+  btn.textContent = 'Press button on TV remote...';
+  btn.disabled = true;
+  try {
+    const prev = await (await fetch('/api/last-key')).json();
+    const startTs = prev.timestampMs || 0;
+    await fetch('/api/last-key/capture', { method: 'POST' });
+    const deadline = Date.now() + 10000;
+    while (Date.now() < deadline) {
+      await new Promise(r => setTimeout(r, 350));
+      const cur = await (await fetch('/api/last-key')).json();
+      if (cur.keyCode && cur.timestampMs > startTs) {
+        if (!config.theme.keyRemaps) config.theme.keyRemaps = {};
+        if (!(cur.keyCode in config.theme.keyRemaps)) {
+          config.theme.keyRemaps[cur.keyCode] = 'action:all_apps';
+        }
+        renderKeyRemaps();
+        toast(`Detected ${cur.keyLabel || 'Key'} (${cur.keyCode})`);
+        return;
+      }
+    }
+    toast('No key detected within 10s', true);
+  } catch (e) {
+    toast('Could not detect key', true);
+  } finally {
+    btn.textContent = 'Detect Remote Button';
+    btn.disabled = false;
+  }
+}
+
+async function openStockHome() {
+  try {
+    await fetch('/api/action/open-stock-home', { method: 'POST' });
+    toast('Stock Home opened (override paused for 15s)');
+  } catch (e) {
+    toast('Could not open Stock Home', true);
+  }
+}
+
+function downloadSetupScript(kind) {
+  const ip = (lastStatusSnap && lastStatusSnap.ipAddress) ? lastStatusSnap.ipAddress : '<TV_IP>';
+  let content = '';
+  let filename = '';
+  if (kind === 'ps1') {
+    filename = 'auratv-adb-setup.ps1';
+    content = `# AuraTV Launcher — One-Click ADB Setup (Windows PowerShell)\r\n` +
+      `$TvIp = "${ip}"\r\n` +
+      `adb connect "$TvIp:5555"\r\n` +
+      `adb -s "$TvIp:5555" shell appops set com.auratv.launcher ACCESS_RESTRICTED_SETTINGS allow\r\n` +
+      `adb -s "$TvIp:5555" shell appops set com.auratv.launcher SYSTEM_ALERT_WINDOW allow\r\n` +
+      `adb -s "$TvIp:5555" shell settings put secure enabled_accessibility_services com.auratv.launcher/.service.HomeRedirectAccessibilityService\r\n` +
+      `adb -s "$TvIp:5555" shell settings put secure accessibility_enabled 1\r\n` +
+      `adb -s "$TvIp:5555" shell cmd package set-home-activity com.auratv.launcher/.ui.MainActivity 2>$null\r\n` +
+      `Write-Host "AuraTV setup complete for $TvIp" -ForegroundColor Green\r\n`;
+  } else {
+    filename = 'auratv-adb-setup.sh';
+    content = `#!/usr/bin/env bash\n` +
+      `TV_IP="${ip}"\n` +
+      `adb connect "$TV_IP:5555"\n` +
+      `adb -s "$TV_IP:5555" shell appops set com.auratv.launcher ACCESS_RESTRICTED_SETTINGS allow\n` +
+      `adb -s "$TV_IP:5555" shell appops set com.auratv.launcher SYSTEM_ALERT_WINDOW allow\n` +
+      `adb -s "$TV_IP:5555" shell settings put secure enabled_accessibility_services com.auratv.launcher/.service.HomeRedirectAccessibilityService\n` +
+      `adb -s "$TV_IP:5555" shell settings put secure accessibility_enabled 1\n` +
+      `adb -s "$TV_IP:5555" shell cmd package set-home-activity com.auratv.launcher/.ui.MainActivity 2>/dev/null || true\n` +
+      `echo "AuraTV setup complete for $TV_IP"\n`;
+  }
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast(`Downloaded ${filename}`);
 }
 
 function renderAll() {
@@ -2091,6 +2335,28 @@ function renderTheme() {
   document.getElementById('thPanelBadge').checked = t.showPanelBadge;
   document.getElementById('thFocusLockApps').checked = t.focusLockApps !== false;
   document.getElementById('thAllAppsBelow').checked = t.showAllAppsBelowDock !== false;
+  const overrideEl = document.getElementById('thOverrideStockHome');
+  if (overrideEl) overrideEl.checked = !!t.overrideStockHome;
+  const customPkgEl = document.getElementById('thCustomStockPackages');
+  if (customPkgEl) customPkgEl.value = (t.customStockLauncherPackages || []).join(', ');
+  const otaRepoEl = document.getElementById('thOtaRepo');
+  if (otaRepoEl) otaRepoEl.value = t.otaRepo || '';
+  const blurEl = document.getElementById('thBlur');
+  if (blurEl) {
+    blurEl.value = t.wallpaperBlurDp || 0;
+    document.getElementById('blurVal').textContent = (t.wallpaperBlurDp || 0) + 'dp';
+  }
+  const bootEl = document.getElementById('thBootPkg');
+  if (bootEl) {
+    bootEl.innerHTML = `<option value="">Stay on AuraTV Home (Default)</option>` +
+      apps.map(a => `<option value="${a.packageName}" ${t.bootLaunchPackage===a.packageName?'selected':''}>${a.label}</option>`).join('');
+  }
+  const pinEl = document.getElementById('thPinCode');
+  if (pinEl) pinEl.value = t.pinCode || '';
+  const lockSetEl = document.getElementById('thLockSettings');
+  if (lockSetEl) lockSetEl.checked = !!t.lockSettingsWithPin;
+  renderKeyRemaps();
+  renderPinLockedApps();
   document.getElementById('thUiScale').value = t.uiScale ?? 1.0;
   document.getElementById('uiScaleVal').textContent = Math.round((t.uiScale ?? 1.0) * 100) + '%';
   document.getElementById('thSafeMargin').value = t.safeMarginDp ?? 0;
