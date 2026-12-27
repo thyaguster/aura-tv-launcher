@@ -98,11 +98,20 @@ fun WallpaperBackground(
         }
         }
 
-        // Configurable dim scrim so text & glass cards always pop on TV
+        // Configurable dim scrim (with optional Auto Night Dimming) so text & glass cards always pop on TV
+        val effectiveDim = if (theme.autoNightDim) {
+            val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+            val s = theme.nightStartHour.coerceIn(0, 23)
+            val e = theme.nightEndHour.coerceIn(0, 23)
+            val isNight = if (s <= e) hour in s until e else (hour >= s || hour < e)
+            if (isNight) maxOf(theme.dimOpacity, theme.nightDimOpacity) else theme.dimOpacity
+        } else {
+            theme.dimOpacity
+        }.coerceIn(0f, 0.9f)
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = theme.dimOpacity.coerceIn(0f, 0.9f)))
+                .background(Color.Black.copy(alpha = effectiveDim))
         )
 
         // Subtle bottom vignette for dock contrast

@@ -785,6 +785,21 @@
 
   <!-- TAB 1: LAYOUT -->
   <section id="tab-layout" class="panel active">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <strong>Bulk Apply Tile Style</strong>
+        <div style="font-size:12px;color:var(--muted);">Switch all matching apps across your Home rows to one cohesive preset style in 1 click.</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="sm" onclick="bulkApplyTileStyle('badge')">Badge</button>
+        <button class="sm" onclick="bulkApplyTileStyle('minimal')">Minimal</button>
+        <button class="sm" onclick="bulkApplyTileStyle('neon')">Neon Glass</button>
+        <button class="sm" onclick="bulkApplyTileStyle('editorial')">Editorial</button>
+        <button class="sm" onclick="bulkApplyTileStyle('split')">Split</button>
+        <button class="sm" onclick="bulkApplyTileStyle('pill')">Frosted Pill</button>
+        <button class="sm danger" onclick="bulkApplyTileStyle('stock')">Stock Default</button>
+      </div>
+    </div>
     <div id="rowsContainer"></div>
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
       <div>
@@ -961,6 +976,7 @@
           <label class="toggle-row"><input type="checkbox" id="thPanelBadge" onchange="config.theme.showPanelBadge=this.checked;renderThemePreview();" /> Show Panel IP on TV</label>
           <label class="toggle-row"><input type="checkbox" id="thFocusLockApps" onchange="config.theme.focusLockApps=this.checked" /> Lock D-Pad to Apps (Back unlocks top bar)</label>
           <label class="toggle-row"><input type="checkbox" id="thAllAppsBelow" onchange="config.theme.showAllAppsBelowDock=this.checked" /> Show All Apps Below Dock</label>
+          <label class="toggle-row"><input type="checkbox" id="thAutoNightDim" onchange="config.theme.autoNightDim=this.checked" /> Auto Night Dim (23:00–07:00)</label>
           <label class="toggle-row"><input type="checkbox" id="thAdvancedToggle" onchange="document.getElementById('advancedThemeBox').style.display=this.checked?'block':'none'" /> <strong>Show Advanced Card &amp; Focus Options</strong></label>
         </div>
         <div id="advancedThemeBox" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
@@ -1460,6 +1476,31 @@ function togglePinLockedApp(pkg) {
   if (cur.has(pkg)) cur.delete(pkg); else cur.add(pkg);
   config.theme.lockedPackages = Array.from(cur);
   renderPinLockedApps();
+}
+
+function bulkApplyTileStyle(style) {
+  if (!config || !config.rows) return;
+  let updated = 0;
+  config.rows.forEach(row => {
+    (row.items || []).forEach(tile => {
+      if (style === 'stock') {
+        tile.customBannerUrl = null;
+        updated++;
+        return;
+      }
+      const info = appMap[tile.packageName];
+      const hay = `${tile.packageName} ${(info && info.label) || ''} ${tile.customLabel || ''}`.toLowerCase();
+      const match = presetBanners.find(p =>
+        p.style === style && (p.keywords || []).some(k => hay.includes(k.toLowerCase()))
+      );
+      if (match) {
+        tile.customBannerUrl = match.url;
+        updated++;
+      }
+    });
+  });
+  renderRows();
+  toast(style === 'stock' ? `Reset ${updated} tiles to Stock` : `Applied "${style}" style to ${updated} matching tiles`);
 }
 
 function updateKeyRemapCode(oldCode, newVal) {
@@ -2338,7 +2379,10 @@ function renderTheme() {
   document.getElementById('thShowDate').checked = t.showDate !== false;
   document.getElementById('thPanelBadge').checked = t.showPanelBadge;
   document.getElementById('thFocusLockApps').checked = t.focusLockApps !== false;
-  document.getElementById('thAllAppsBelow').checked = t.showAllAppsBelowDock !== false;
+  const allAppsEl = document.getElementById('thAllAppsBelow');
+  if (allAppsEl) allAppsEl.checked = t.showAllAppsBelowDock !== false;
+  const nightDimEl = document.getElementById('thAutoNightDim');
+  if (nightDimEl) nightDimEl.checked = !!t.autoNightDim;
   const overrideEl = document.getElementById('thOverrideStockHome');
   if (overrideEl) overrideEl.checked = !!t.overrideStockHome;
   const customPkgEl = document.getElementById('thCustomStockPackages');

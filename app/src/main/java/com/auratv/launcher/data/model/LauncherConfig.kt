@@ -132,6 +132,10 @@ data class ThemeConfig(
     val pinCode: String? = null,
     val lockSettingsWithPin: Boolean = false,
     val lockedPackages: List<String> = emptyList(),
+    val autoNightDim: Boolean = false,
+    val nightDimOpacity: Float = 0.65f,
+    val nightStartHour: Int = 23,
+    val nightEndHour: Int = 7,
     val uiScale: Float = 1.0f,
     val safeMarginDp: Int = 0
 )

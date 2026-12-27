@@ -79,11 +79,15 @@ fun QuickMenuDialog(
     onPickAndroidWidget: () -> Unit,
     onRefreshWidgets: () -> Unit,
     onOpenLocalSettings: () -> Unit,
-    rows: List<RowConfig>
+    rows: List<RowConfig>,
+    savedPresets: List<com.auratv.launcher.data.model.SavedThemePreset> = emptyList(),
+    onApplyPreset: (com.auratv.launcher.data.model.SavedThemePreset) -> Unit = {}
 ) {
     val context = LocalContext.current
     var showDefaultHomeGuide by remember { mutableStateOf(false) }
     var showTvInputsDialog by remember { mutableStateOf(false) }
+    var showProfilesDialog by remember { mutableStateOf(false) }
+    var showCalibrationDialog by remember { mutableStateOf(false) }
     val tvInputs = remember { com.auratv.launcher.util.TvInputHelper.getAvailableInputs(context) }
     val qrBitmap = remember(panelUrl) {
         if (panelUrl.startsWith("http://") && !panelUrl.contains("Offline")) {
@@ -207,6 +211,20 @@ fun QuickMenuDialog(
                             onClick = { showTvInputsDialog = true }
                         )
                     }
+                    if (savedPresets.isNotEmpty()) {
+                        ActionPillButton(
+                            icon = Icons.Rounded.Apps,
+                            label = "Switch Profile (${savedPresets.size})",
+                            accentColor = accentColor,
+                            onClick = { showProfilesDialog = true }
+                        )
+                    }
+                    ActionPillButton(
+                        icon = Icons.Rounded.Settings,
+                        label = "TV Screen Calibration",
+                        accentColor = accentColor,
+                        onClick = { showCalibrationDialog = true }
+                    )
                     ActionPillButton(
                         icon = Icons.Rounded.Settings,
                         label = "TV System Settings",
@@ -305,6 +323,133 @@ fun QuickMenuDialog(
                 SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f)) {
                     showTvInputsDialog = false
                 }
+            }
+        }
+    }
+
+    if (showProfilesDialog) {
+        Dialog(onDismissRequest = { showProfilesDialog = false }) {
+            Column(
+                modifier = Modifier
+                    .width(420.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(Color(0xFF0C1220).copy(alpha = 0.98f))
+                    .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(22.dp))
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Switch Theme / Profile", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                savedPresets.forEach { preset ->
+                    SimpleModalItem(preset.name, accentColor) {
+                        onApplyPreset(preset)
+                        showProfilesDialog = false
+                        onDismiss()
+                    }
+                }
+                SimpleModalItem("Cancel", Color.White.copy(alpha = 0.7f)) {
+                    showProfilesDialog = false
+                }
+            }
+        }
+    }
+
+    if (showCalibrationDialog) {
+        CalibrationDialog(
+            accentColor = accentColor,
+            onDismiss = { showCalibrationDialog = false }
+        )
+    }
+}
+
+@Composable
+private fun CalibrationDialog(
+    accentColor: Color,
+    onDismiss: () -> Unit
+) {
+    var mode by remember { mutableStateOf(0) } // 0 = Overscan, 1 = Color & Grayscale, 2 = 4K Grid
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black)
+                .onPreviewKeyEvent { ev ->
+                    if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                    when (ev.key) {
+                        Key.DirectionRight -> { mode = (mode + 1) % 3; true }
+                        Key.DirectionLeft -> { mode = (mode + 2) % 3; true }
+                        Key.DirectionCenter, Key.Enter, Key.Back, Key.Escape -> { onDismiss(); true }
+                        else -> false
+                    }
+                }
+        ) {
+            when (mode) {
+                0 -> {
+                    // Overscan & Safe Margin Check
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .border(4.dp, Color(0xFFEF4444))
+                            .padding(24.dp)
+                            .border(2.dp, accentColor)
+                            .padding(24.dp)
+                            .border(1.dp, Color.White.copy(alpha = 0.4f))
+                    )
+                }
+                1 -> {
+                    // Color & Grayscale Bars
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            listOf(
+                                Color.White, Color.Yellow, Color.Cyan, Color.Green,
+                                Color.Magenta, Color.Red, Color.Blue, Color.Black
+                            ).forEach { c ->
+                                Box(modifier = Modifier.weight(1f).fillMaxHeight().background(c))
+                            }
+                        }
+                        Row(modifier = Modifier.weight(0.4f).fillMaxWidth()) {
+                            (0..10).forEach { i ->
+                                val v = i / 10f
+                                Box(modifier = Modifier.weight(1f).fillMaxHeight().background(Color(v, v, v)))
+                            }
+                        }
+                    }
+                }
+                else -> {
+                    // Sharpness & Alignment Grid
+                    androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+                        val step = 64.dp.toPx()
+                        var x = 0f
+                        while (x <= size.width) {
+                            drawLine(Color.White.copy(alpha = 0.25f), androidx.compose.ui.geometry.Offset(x, 0f), androidx.compose.ui.geometry.Offset(x, size.height), 1f)
+                            x += step
+                        }
+                        var y = 0f
+                        while (y <= size.height) {
+                            drawLine(Color.White.copy(alpha = 0.25f), androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), 1f)
+                            y += step
+                        }
+                    }
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 28.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Color.Black.copy(alpha = 0.78f))
+                    .border(1.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(999.dp))
+                    .padding(horizontal = 18.dp, vertical = 8.dp)
+            ) {
+                val names = listOf("Overscan & Safe Margin", "Color & Grayscale Bars", "Alignment Grid")
+                Text(
+                    text = "${names[mode]}  •  ◄ ► Switch Pattern  •  OK / Back to Close",
+                    color = Color.White,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
     }

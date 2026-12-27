@@ -774,6 +774,10 @@ fun HomeScreen(
                     appDiscovery = app.appDiscovery,
                     imageVersion = imageVersion,
                     rows = config.rows,
+                    savedPresets = config.savedPresets,
+                    onApplyPreset = { preset ->
+                        app.configRepository.updateConfig { it.copy(theme = preset.theme) }
+                    },
                     onDismiss = { showQuickMenu = false },
                     onLaunchApp = ::launchApp,
                     onPinToRow = { pkg, rowId ->
