@@ -1992,5 +1992,591 @@
       "ufc",
       "fightpass"
     ]
+  },
+  {
+    "id": "badge_tviplayer",
+    "name": "TVI Player",
+    "style": "badge",
+    "accent": "#EC4899",
+    "url": "/api/presets/badge_tviplayer.svg",
+    "keywords": [
+      "tvi",
+      "tviplayer",
+      "mediacapital"
+    ]
+  },
+  {
+    "id": "min_tviplayer",
+    "name": "TVI Player",
+    "style": "minimal",
+    "accent": "#EC4899",
+    "url": "/api/presets/min_tviplayer.svg",
+    "keywords": [
+      "tvi",
+      "tviplayer",
+      "mediacapital"
+    ]
+  },
+  {
+    "id": "badge_sic",
+    "name": "SIC",
+    "style": "badge",
+    "accent": "#F59E0B",
+    "url": "/api/presets/badge_sic.svg",
+    "keywords": [
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "min_sic",
+    "name": "SIC",
+    "style": "minimal",
+    "accent": "#F59E0B",
+    "url": "/api/presets/min_sic.svg",
+    "keywords": [
+      "sic",
+      "impresa"
+    ]
+  },
+  {
+    "id": "badge_sporttv",
+    "name": "Sport TV",
+    "style": "badge",
+    "accent": "#22C55E",
+    "url": "/api/presets/badge_sporttv.svg",
+    "keywords": [
+      "sporttv",
+      "sport tv"
+    ]
+  },
+  {
+    "id": "min_sporttv",
+    "name": "Sport TV",
+    "style": "minimal",
+    "accent": "#22C55E",
+    "url": "/api/presets/min_sporttv.svg",
+    "keywords": [
+      "sporttv",
+      "sport tv"
+    ]
+  },
+  {
+    "id": "badge_elevensports",
+    "name": "Eleven",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_elevensports.svg",
+    "keywords": [
+      "eleven",
+      "elevensports"
+    ]
+  },
+  {
+    "id": "min_elevensports",
+    "name": "Eleven",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_elevensports.svg",
+    "keywords": [
+      "eleven",
+      "elevensports"
+    ]
+  },
+  {
+    "id": "badge_meogo",
+    "name": "MEO Go",
+    "style": "badge",
+    "accent": "#06B6D4",
+    "url": "/api/presets/badge_meogo.svg",
+    "keywords": [
+      "meo",
+      "meogo"
+    ]
+  },
+  {
+    "id": "min_meogo",
+    "name": "MEO Go",
+    "style": "minimal",
+    "accent": "#06B6D4",
+    "url": "/api/presets/min_meogo.svg",
+    "keywords": [
+      "meo",
+      "meogo"
+    ]
+  },
+  {
+    "id": "badge_vodafonetv",
+    "name": "Vodafone TV",
+    "style": "badge",
+    "accent": "#EF4444",
+    "url": "/api/presets/badge_vodafonetv.svg",
+    "keywords": [
+      "vodafone",
+      "vodafonetv"
+    ]
+  },
+  {
+    "id": "min_vodafonetv",
+    "name": "Vodafone TV",
+    "style": "minimal",
+    "accent": "#EF4444",
+    "url": "/api/presets/min_vodafonetv.svg",
+    "keywords": [
+      "vodafone",
+      "vodafonetv"
+    ]
+  },
+  {
+    "id": "badge_filmin",
+    "name": "Filmin",
+    "style": "badge",
+    "accent": "#10B981",
+    "url": "/api/presets/badge_filmin.svg",
+    "keywords": [
+      "filmin"
+    ]
+  },
+  {
+    "id": "min_filmin",
+    "name": "Filmin",
+    "style": "minimal",
+    "accent": "#10B981",
+    "url": "/api/presets/min_filmin.svg",
+    "keywords": [
+      "filmin"
+    ]
+  },
+  {
+    "id": "badge_boosteroid",
+    "name": "Boosteroid",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_boosteroid.svg",
+    "keywords": [
+      "boosteroid"
+    ]
+  },
+  {
+    "id": "min_boosteroid",
+    "name": "Boosteroid",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_boosteroid.svg",
+    "keywords": [
+      "boosteroid"
+    ]
+  },
+  {
+    "id": "badge_parsec",
+    "name": "Parsec",
+    "style": "badge",
+    "accent": "#EC4899",
+    "url": "/api/presets/badge_parsec.svg",
+    "keywords": [
+      "parsec"
+    ]
+  },
+  {
+    "id": "min_parsec",
+    "name": "Parsec",
+    "style": "minimal",
+    "accent": "#EC4899",
+    "url": "/api/presets/min_parsec.svg",
+    "keywords": [
+      "parsec"
+    ]
+  },
+  {
+    "id": "badge_shadowpc",
+    "name": "Shadow PC",
+    "style": "badge",
+    "accent": "#818CF8",
+    "url": "/api/presets/badge_shadowpc.svg",
+    "keywords": [
+      "shadow",
+      "shadowpc"
+    ]
+  },
+  {
+    "id": "min_shadowpc",
+    "name": "Shadow PC",
+    "style": "minimal",
+    "accent": "#818CF8",
+    "url": "/api/presets/min_shadowpc.svg",
+    "keywords": [
+      "shadow",
+      "shadowpc"
+    ]
+  },
+  {
+    "id": "badge_vita3k",
+    "name": "Vita3K",
+    "style": "badge",
+    "accent": "#3B82F6",
+    "url": "/api/presets/badge_vita3k.svg",
+    "keywords": [
+      "vita3k",
+      "psvita"
+    ]
+  },
+  {
+    "id": "min_vita3k",
+    "name": "Vita3K",
+    "style": "minimal",
+    "accent": "#3B82F6",
+    "url": "/api/presets/min_vita3k.svg",
+    "keywords": [
+      "vita3k",
+      "psvita"
+    ]
+  },
+  {
+    "id": "badge_m64plus",
+    "name": "M64Plus FZ",
+    "style": "badge",
+    "accent": "#22C55E",
+    "url": "/api/presets/badge_m64plus.svg",
+    "keywords": [
+      "m64plus",
+      "mupen",
+      "n64"
+    ]
+  },
+  {
+    "id": "min_m64plus",
+    "name": "M64Plus FZ",
+    "style": "minimal",
+    "accent": "#22C55E",
+    "url": "/api/presets/min_m64plus.svg",
+    "keywords": [
+      "m64plus",
+      "mupen",
+      "n64"
+    ]
+  },
+  {
+    "id": "badge_drastic",
+    "name": "DraStic",
+    "style": "badge",
+    "accent": "#A855F7",
+    "url": "/api/presets/badge_drastic.svg",
+    "keywords": [
+      "drastic",
+      "nds"
+    ]
+  },
+  {
+    "id": "min_drastic",
+    "name": "DraStic",
+    "style": "minimal",
+    "accent": "#A855F7",
+    "url": "/api/presets/min_drastic.svg",
+    "keywords": [
+      "drastic",
+      "nds"
+    ]
+  },
+  {
+    "id": "badge_flycast",
+    "name": "Flycast",
+    "style": "badge",
+    "accent": "#F97316",
+    "url": "/api/presets/badge_flycast.svg",
+    "keywords": [
+      "flycast",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "min_flycast",
+    "name": "Flycast",
+    "style": "minimal",
+    "accent": "#F97316",
+    "url": "/api/presets/min_flycast.svg",
+    "keywords": [
+      "flycast",
+      "dreamcast"
+    ]
+  },
+  {
+    "id": "badge_scummvm",
+    "name": "ScummVM",
+    "style": "badge",
+    "accent": "#22C55E",
+    "url": "/api/presets/badge_scummvm.svg",
+    "keywords": [
+      "scummvm"
+    ]
+  },
+  {
+    "id": "min_scummvm",
+    "name": "ScummVM",
+    "style": "minimal",
+    "accent": "#22C55E",
+    "url": "/api/presets/min_scummvm.svg",
+    "keywords": [
+      "scummvm"
+    ]
+  },
+  {
+    "id": "badge_wireguard",
+    "name": "WireGuard",
+    "style": "badge",
+    "accent": "#EF4444",
+    "url": "/api/presets/badge_wireguard.svg",
+    "keywords": [
+      "wireguard"
+    ]
+  },
+  {
+    "id": "min_wireguard",
+    "name": "WireGuard",
+    "style": "minimal",
+    "accent": "#EF4444",
+    "url": "/api/presets/min_wireguard.svg",
+    "keywords": [
+      "wireguard"
+    ]
+  },
+  {
+    "id": "badge_nextdns",
+    "name": "NextDNS",
+    "style": "badge",
+    "accent": "#3B82F6",
+    "url": "/api/presets/badge_nextdns.svg",
+    "keywords": [
+      "nextdns",
+      "dns"
+    ]
+  },
+  {
+    "id": "min_nextdns",
+    "name": "NextDNS",
+    "style": "minimal",
+    "accent": "#3B82F6",
+    "url": "/api/presets/min_nextdns.svg",
+    "keywords": [
+      "nextdns",
+      "dns"
+    ]
+  },
+  {
+    "id": "badge_adguard",
+    "name": "AdGuard",
+    "style": "badge",
+    "accent": "#10B981",
+    "url": "/api/presets/badge_adguard.svg",
+    "keywords": [
+      "adguard"
+    ]
+  },
+  {
+    "id": "min_adguard",
+    "name": "AdGuard",
+    "style": "minimal",
+    "accent": "#10B981",
+    "url": "/api/presets/min_adguard.svg",
+    "keywords": [
+      "adguard"
+    ]
+  },
+  {
+    "id": "badge_airscreen",
+    "name": "AirScreen",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_airscreen.svg",
+    "keywords": [
+      "airscreen",
+      "airplay",
+      "cast"
+    ]
+  },
+  {
+    "id": "min_airscreen",
+    "name": "AirScreen",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_airscreen.svg",
+    "keywords": [
+      "airscreen",
+      "airplay",
+      "cast"
+    ]
+  },
+  {
+    "id": "badge_analiti",
+    "name": "Analiti",
+    "style": "badge",
+    "accent": "#06B6D4",
+    "url": "/api/presets/badge_analiti.svg",
+    "keywords": [
+      "analiti",
+      "speedtest"
+    ]
+  },
+  {
+    "id": "min_analiti",
+    "name": "Analiti",
+    "style": "minimal",
+    "accent": "#06B6D4",
+    "url": "/api/presets/min_analiti.svg",
+    "keywords": [
+      "analiti",
+      "speedtest"
+    ]
+  },
+  {
+    "id": "badge_jellyseerr",
+    "name": "Jellyseerr",
+    "style": "badge",
+    "accent": "#818CF8",
+    "url": "/api/presets/badge_jellyseerr.svg",
+    "keywords": [
+      "jellyseerr",
+      "overseerr"
+    ]
+  },
+  {
+    "id": "min_jellyseerr",
+    "name": "Jellyseerr",
+    "style": "minimal",
+    "accent": "#818CF8",
+    "url": "/api/presets/min_jellyseerr.svg",
+    "keywords": [
+      "jellyseerr",
+      "overseerr"
+    ]
+  },
+  {
+    "id": "badge_hdmi1",
+    "name": "HDMI 1",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_hdmi1.svg",
+    "keywords": [
+      "hdmi1",
+      "hdmi 1"
+    ]
+  },
+  {
+    "id": "min_hdmi1",
+    "name": "HDMI 1",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_hdmi1.svg",
+    "keywords": [
+      "hdmi1",
+      "hdmi 1"
+    ]
+  },
+  {
+    "id": "badge_hdmi2",
+    "name": "HDMI 2",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_hdmi2.svg",
+    "keywords": [
+      "hdmi2",
+      "hdmi 2"
+    ]
+  },
+  {
+    "id": "min_hdmi2",
+    "name": "HDMI 2",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_hdmi2.svg",
+    "keywords": [
+      "hdmi2",
+      "hdmi 2"
+    ]
+  },
+  {
+    "id": "badge_hdmi3",
+    "name": "HDMI 3",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_hdmi3.svg",
+    "keywords": [
+      "hdmi3",
+      "hdmi 3"
+    ]
+  },
+  {
+    "id": "min_hdmi3",
+    "name": "HDMI 3",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_hdmi3.svg",
+    "keywords": [
+      "hdmi3",
+      "hdmi 3"
+    ]
+  },
+  {
+    "id": "badge_wifi",
+    "name": "Wi-Fi",
+    "style": "badge",
+    "accent": "#38BDF8",
+    "url": "/api/presets/badge_wifi.svg",
+    "keywords": [
+      "wifi",
+      "network"
+    ]
+  },
+  {
+    "id": "min_wifi",
+    "name": "Wi-Fi",
+    "style": "minimal",
+    "accent": "#38BDF8",
+    "url": "/api/presets/min_wifi.svg",
+    "keywords": [
+      "wifi",
+      "network"
+    ]
+  },
+  {
+    "id": "badge_bluetooth",
+    "name": "Bluetooth",
+    "style": "badge",
+    "accent": "#3B82F6",
+    "url": "/api/presets/badge_bluetooth.svg",
+    "keywords": [
+      "bluetooth"
+    ]
+  },
+  {
+    "id": "min_bluetooth",
+    "name": "Bluetooth",
+    "style": "minimal",
+    "accent": "#3B82F6",
+    "url": "/api/presets/min_bluetooth.svg",
+    "keywords": [
+      "bluetooth"
+    ]
+  },
+  {
+    "id": "badge_speedtest",
+    "name": "Speedtest",
+    "style": "badge",
+    "accent": "#06B6D4",
+    "url": "/api/presets/badge_speedtest.svg",
+    "keywords": [
+      "speedtest",
+      "ookla"
+    ]
+  },
+  {
+    "id": "min_speedtest",
+    "name": "Speedtest",
+    "style": "minimal",
+    "accent": "#06B6D4",
+    "url": "/api/presets/min_speedtest.svg",
+    "keywords": [
+      "speedtest",
+      "ookla"
+    ]
   }
 ]
