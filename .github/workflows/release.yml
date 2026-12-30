@@ -2,7 +2,7 @@ name: Build Release & Deploy Docs
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
     paths: ['docs/**']
     tags: ['v*']
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
           files: app/build/outputs/apk/release/AuraTV-Launcher-release.apk
 
   deploy-pages:
-    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

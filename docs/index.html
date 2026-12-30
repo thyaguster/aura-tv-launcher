@@ -3,166 +3,291 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AuraTV Launcher — Setup &amp; Locked Device Guide</title>
+<title>AuraTV Launcher — Ad-free Android TV, Shield &amp; Firestick Launcher</title>
 <style>
   :root {
-    --bg: #070a10;
-    --surface: rgba(15, 23, 42, 0.82);
-    --border: rgba(255, 255, 255, 0.12);
+    --bg: #06090f;
+    --surface: rgba(15, 23, 42, 0.78);
+    --border: rgba(255, 255, 255, 0.11);
     --text: #f8fafc;
     --muted: #94a3b8;
     --accent: #38bdf8;
+    --accent-2: #818cf8;
     --ok: #34d399;
     --warn: #fbbf24;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     background:
-      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
-      radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.15), transparent 40%),
+      radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.16), transparent 42%),
+      radial-gradient(circle at 85% 18%, rgba(129, 140, 248, 0.16), transparent 42%),
       var(--bg);
     color: var(--text);
     line-height: 1.55;
-    padding: 32px 18px 72px;
   }
-  main { max-width: 920px; margin: 0 auto; }
-  header { margin-bottom: 28px; }
-  .badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    background: rgba(56, 189, 248, 0.14);
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  header {
+    position: sticky; top: 0; z-index: 30;
+    backdrop-filter: blur(18px);
+    background: rgba(6, 9, 15, 0.82);
+    border-bottom: 1px solid var(--border);
+  }
+  .head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; height: 64px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--text); font-size: 17px; font-weight: 700;
+  }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 900; color: #05080f;
+  }
+  nav { display: flex; gap: 20px; align-items: center; }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+    transition: color 0.15s ease;
+  }
+  nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 12px;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.3); }
+  .btn.primary { background: var(--accent); color: #050a12; border-color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center;
+    padding: 56px 0 48px;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
+    color: var(--accent); background: rgba(56, 189, 248, 0.12);
     border: 1px solid rgba(56, 189, 248, 0.35);
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
   }
-  h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.5px; }
-  p.lead { margin: 0; color: var(--muted); font-size: 16px; }
+  h1 { margin: 0 0 14px; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.08; letter-spacing: -1px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 52ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .trust { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* TV Mockup Stage */
+  .tv-frame {
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    border: 2px solid rgba(255,255,255,0.16);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(56,189,248,0.22), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(129,140,248,0.22), transparent 50%),
+      #070b14;
+    padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .tv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .tv-clock { font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; }
+  .tv-date { font-size: 11px; color: #cbd5e1; margin-top: 4px; }
+  .tv-widget {
+    background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 10px 12px; font-size: 11px; min-width: 48%;
+  }
+  .tv-widget-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; color: #e2e8f0; }
+  .tv-rows { display: flex; flex-direction: column; gap: 10px; }
+  .tv-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tv-tile {
+    aspect-ratio: 16 / 9; border-radius: 10px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .tv-tile.focus {
+    transform: scale(1.06);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 18px rgba(56,189,248,0.35);
+    background: rgba(56,189,248,0.14);
+  }
+
+  /* Sections */
+  section { padding: 36px 0; }
+  h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.4px; }
+  .sub { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .features {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+  }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 18px;
-    backdrop-filter: blur(12px);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; backdrop-filter: blur(12px);
   }
-  h2 { margin: 0 0 10px; font-size: 19px; color: #fff; }
-  h3 { margin: 14px 0 6px; font-size: 15px; color: var(--accent); }
-  p, li { color: #cbd5e1; font-size: 14px; }
-  ul, ol { padding-left: 20px; margin: 8px 0; }
-  .cmd-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin: 8px 0;
-  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .cmd-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
   code {
-    flex: 1;
-    background: #05080f;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
+    flex: 1; background: #04070d; border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12.5px;
-    color: #e2e8f0;
-    overflow-x: auto;
-    white-space: nowrap;
+    font-size: 12px; color: #e2e8f0; overflow-x: auto; white-space: nowrap;
   }
   button.copy {
-    background: rgba(56, 189, 248, 0.16);
-    color: var(--accent);
+    background: rgba(56, 189, 248, 0.15); color: var(--accent);
     border: 1px solid rgba(56, 189, 248, 0.4);
-    border-radius: 10px;
-    padding: 9px 14px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
+    border-radius: 10px; padding: 8px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  button.copy:hover { background: var(--accent); color: #061019; }
+  button.copy:hover { background: var(--accent); color: #050a12; }
   .note {
-    background: rgba(251, 191, 36, 0.10);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 13px;
-    color: #fde68a;
-    margin-top: 12px;
+    background: rgba(251, 191, 36, 0.10); border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #fde68a; margin-top: 12px;
+  }
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0 48px;
+    color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 32px; }
+    nav { display: none; }
   }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <span class="badge">AuraTV Launcher</span>
-    <h1>Setup Guide for Fire TV Stick, Google TV &amp; Locked Devices</h1>
-    <p class="lead">How to use AuraTV Launcher as your Home screen on devices that restrict changing the default launcher.</p>
-  </header>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#"><div class="logo">A</div>AuraTV <strong>Launcher</strong></a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="tile-styles-mockup.html">Tile Styles</a>
+      <a href="#setup">Firestick &amp; Google TV</a>
+      <a href="https://github.com/thyaguster/aura-tv-launcher" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn primary" href="https://github.com/thyaguster/aura-tv-launcher/releases/latest">Download APK</a>
+  </div>
+</header>
 
-  <section class="card">
-    <h2>0. Download &amp; Sideload</h2>
-    <p>Download the latest APK from <strong>GitHub Releases</strong> (once published) or sideload directly on Fire TV / Android TV using the <strong>Downloader</strong> app by typing your GitHub Release APK URL or this page's URL.</p>
-    <p style="margin-bottom:0;color:var(--muted);font-size:13px;">Tip: On Fire TV Stick, enable <em>Developer Options &rarr; Install unknown apps</em> for Downloader first.</p>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">Ad-free • Android TV • Shield • Firestick</div>
+      <h1>Your TV home.<br><em>Zero ads. Total control.</em></h1>
+      <p class="lead">A sleek, 60fps Jetpack Compose launcher for Nvidia Shield TV, Google TV, and Amazon Fire TV Stick — with a built-in Phone/PC Web Panel, 702 themed tile presets, live widgets, and Accessibility Home Override.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/thyaguster/aura-tv-launcher/releases/latest">Download Latest APK</a>
+        <a class="btn" href="tile-styles-mockup.html">Preview Tile Styles</a>
+        <a class="btn" href="#setup">Locked Device Setup</a>
+      </div>
+      <div class="trust">
+        <span>No ads or tracking</span> · <span>LAN Web Control Panel</span> · <span>Full .zip Backups</span>
+      </div>
+    </div>
+
+    <div class="tv-frame" aria-hidden="true">
+      <div class="tv-top">
+        <div>
+          <div class="tv-clock">21:45</div>
+          <div class="tv-date">Sun, 27 December • 16°C Clear</div>
+        </div>
+        <div class="tv-widget">
+          <div class="tv-widget-row"><strong>Live Fixtures</strong><span style="color:var(--accent)">Today</span></div>
+          <div class="tv-widget-row"><span>Benfica vs Porto</span><span>20:30</span></div>
+          <div class="tv-widget-row"><span>Arsenal vs Chelsea</span><span>2 - 1</span></div>
+        </div>
+      </div>
+      <div class="tv-rows">
+        <div class="tv-row">
+          <div class="tv-tile focus" style="color:#E50914">Netflix</div>
+          <div class="tv-tile" style="color:#818CF8">Stremio</div>
+          <div class="tv-tile" style="color:#22C55E">Sport TV</div>
+          <div class="tv-tile" style="color:#E5A00D">Plex</div>
+        </div>
+        <div class="tv-row">
+          <div class="tv-tile">YouTube</div>
+          <div class="tv-tile">Kodi</div>
+          <div class="tv-tile">TiviMate</div>
+          <div class="tv-tile">RetroArch</div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>1. Enable In-App Home Override</h2>
-    <p>AuraTV Launcher includes a built-in <strong>Accessibility Home Redirect</strong> service and <strong>Boot Overlay</strong> support so it can automatically replace the stock launcher whenever Home is pressed or the device boots.</p>
-    <ol>
-      <li>Open <strong>AuraTV Launcher &rarr; Menu &rarr; Launcher Settings &rarr; Remote &amp; Health</strong> (or open the <strong>Web Panel &rarr; Health &amp; Sync</strong>).</li>
-      <li>Turn on <strong>Override Stock Home (Accessibility)</strong>.</li>
-      <li>Follow the device-specific steps below to grant Accessibility &amp; Boot Overlay permissions.</li>
-    </ol>
-  </section>
-
-  <section class="card">
-    <h2>2. Amazon Fire TV Stick (Fire OS 7 &amp; 8)</h2>
-    <p>Amazon intercepts <code>KEYCODE_HOME</code> at the firmware level and hides the Accessibility toggle on newer Fire OS builds. After enabling <strong>ADB Debugging</strong> in <em>My Fire TV &rarr; Developer Options</em>, connect via ADB and run:</p>
-    <div class="cmd-row">
-      <code>adb connect &lt;FIRESTICK_IP&gt;:5555</code>
-      <button class="copy" onclick="copyText(this)">Copy</button>
-    </div>
-    <div class="cmd-row">
-      <code>adb shell settings put secure enabled_accessibility_services com.auratv.launcher/.service.HomeRedirectAccessibilityService</code>
-      <button class="copy" onclick="copyText(this)">Copy</button>
-    </div>
-    <div class="cmd-row">
-      <code>adb shell settings put secure accessibility_enabled 1</code>
-      <button class="copy" onclick="copyText(this)">Copy</button>
-    </div>
-    <div class="note">
-      <strong>Vega OS Limitation:</strong> Newer Amazon hardware running Amazon's proprietary <strong>Vega OS</strong> (instead of Fire OS) does not support Android APKs or custom launchers at all.
+  <section id="features">
+    <h2>Built for living-room speed</h2>
+    <p class="sub">Everything runs locally on your TV — no cloud accounts, no subscriptions.</p>
+    <div class="features">
+      <div class="card">
+        <h3>Phone &amp; PC Web Panel</h3>
+        <p>Scan the QR code to arrange rows on a 16:9 Drawingboard, bulk-apply tile styles, upload wallpapers, or export full <code>.zip</code> backups.</p>
+      </div>
+      <div class="card">
+        <h3>702 Themed Tile Presets</h3>
+        <p>6 cohesive styles (Badge, Minimal, Neon Glass, Editorial, Split, Frosted Pill) with clean vector icons and dynamic accent tinting.</p>
+      </div>
+      <div class="card">
+        <h3>Firestick &amp; Google TV Ready</h3>
+        <p>Built-in Accessibility Home Override, hardware button remapper with live keycode detector, and 15-second Stock Home escape hatch.</p>
+      </div>
+      <div class="card">
+        <h3>Widgets, PIN &amp; Calibration</h3>
+        <p>Clock, Open-Meteo weather + 5-day forecast, ESPN football fixtures, Auto Night Dim, parental PIN lock, DreamService screensaver, and HDMI input switcher.</p>
+      </div>
     </div>
   </section>
 
-  <section class="card">
-    <h2>3. Google TV / Android TV 13+ ("Restricted setting")</h2>
-    <p>Android 13+ blocks sideloaded apps from enabling Accessibility Services with a <em>"Restricted setting"</em> message. Either tap <strong>Allow restricted settings</strong> in <em>Settings &rarr; Apps &rarr; AuraTV Launcher</em>, or allow it via ADB:</p>
-    <div class="cmd-row">
-      <code>adb shell appops set com.auratv.launcher ACCESS_RESTRICTED_SETTINGS allow</code>
-      <button class="copy" onclick="copyText(this)">Copy</button>
+  <section id="setup">
+    <h2>Locked Device Setup (Fire TV Stick &amp; Google TV)</h2>
+    <p class="sub">Install the APK via <strong>Downloader</strong> or ADB, enable <em>Override Stock Home (Accessibility)</em> in AuraTV Settings, and run the one-time command for your device.</p>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Amazon Fire TV Stick (Fire OS 7 &amp; 8)</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">Turn on <em>ADB Debugging</em> in <em>My Fire TV &rarr; Developer Options</em>, then run:</p>
+      <div class="cmd-row">
+        <code>adb connect &lt;FIRESTICK_IP&gt;:5555</code>
+        <button class="copy" onclick="copyText(this)">Copy</button>
+      </div>
+      <div class="cmd-row">
+        <code>adb shell settings put secure enabled_accessibility_services com.auratv.launcher/.service.HomeRedirectAccessibilityService</code>
+        <button class="copy" onclick="copyText(this)">Copy</button>
+      </div>
+      <div class="cmd-row">
+        <code>adb shell settings put secure accessibility_enabled 1</code>
+        <button class="copy" onclick="copyText(this)">Copy</button>
+      </div>
+      <div class="note">
+        <strong>Vega OS Limitation:</strong> Newer Amazon hardware running <strong>Vega OS</strong> (instead of Fire OS) does not support Android APKs or custom launchers.
+      </div>
     </div>
-    <p>Then enable <strong>AuraTV Home Override</strong> in <em>Settings &rarr; Accessibility</em>.</p>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Google TV / Android TV 13+ ("Restricted setting")</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">Unlock Accessibility for sideloaded APKs via <em>App Info &rarr; Allow restricted settings</em> or via ADB:</p>
+      <div class="cmd-row">
+        <code>adb shell appops set com.auratv.launcher ACCESS_RESTRICTED_SETTINGS allow</code>
+        <button class="copy" onclick="copyText(this)">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>NVIDIA Shield TV &amp; Classic Android TV</h3>
+      <div class="cmd-row">
+        <code>adb shell cmd package set-home-activity com.auratv.launcher/.ui.MainActivity</code>
+        <button class="copy" onclick="copyText(this)">Copy</button>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>4. NVIDIA Shield TV &amp; Classic Android TV</h2>
-    <p>On devices that allow changing the default Home app natively, you can set AuraTV directly without Accessibility:</p>
-    <div class="cmd-row">
-      <code>adb shell cmd package set-home-activity com.auratv.launcher/.ui.MainActivity</code>
-      <button class="copy" onclick="copyText(this)">Copy</button>
-    </div>
-    <h3>Boot Auto-Start &amp; OEM Task Killers (TCL, Philips, etc.)</h3>
-    <ul>
-      <li>Grant <strong>Display over other apps</strong> to AuraTV Launcher (in TV Settings or inside AuraTV Settings &rarr; Remote &amp; Health) so it can launch reliably on boot on Android 10+.</li>
-      <li>Exclude AuraTV Launcher from any built-in TV <em>Eco Mode</em>, <em>RAM Cleaner</em>, or <em>Battery/App Optimizer</em> so the Accessibility Service stays active after sleep.</li>
-    </ul>
-  </section>
+  <footer>
+    <span>AuraTV Launcher — Open Source for Android TV</span>
+    <span><a href="https://github.com/thyaguster/aura-tv-launcher" style="color:var(--accent);text-decoration:none;">github.com/thyaguster/aura-tv-launcher</a></span>
+  </footer>
 </main>
+
 <script>
 function copyText(btn) {
   const code = btn.previousElementSibling.textContent;
