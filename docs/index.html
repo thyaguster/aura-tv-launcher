@@ -194,9 +194,10 @@
     <a class="brand" href="#"><div class="logo">A</div>AuraTV <strong>Launcher</strong></a>
     <nav>
       <a href="#tour">Screenshots</a>
-      <a href="#features">Features</a>
+      <a href="#controls">Controls</a>
+      <a href="#webserver">Web Panel</a>
       <a href="#styles">Tile Styles</a>
-      <a href="#setup">Firestick &amp; Google TV</a>
+      <a href="#setup">Setup &amp; FAQ</a>
       <a href="https://github.com/thyaguster/aura-tv-launcher" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <div class="head-actions">
@@ -276,25 +277,48 @@
     </div>
   </section>
 
+  <section id="controls">
+    <h2>TV Remote Controls &amp; Widgets</h2>
+    <p class="sub">Designed for effortless D-pad navigation without accidental cursor jumps.</p>
+    <div class="features">
+      <div class="card">
+        <h3>D-Pad &amp; Focus Lock</h3>
+        <p>Navigation stays locked to your app rows so you never stray onto widgets by accident. Press <strong>Back</strong> once to unlock the top bar/Menu, and <strong>Down</strong> past the Dock to open <strong>All Apps</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>Hold OK Context Menu</h3>
+        <p>Long-press <strong>OK / Select</strong> on any tile to reorder it, move it between rows, pick from 702 banner presets, hide it, or toggle per-app <strong>PIN Lock</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>Live Weather &amp; 5-Day Forecast</h3>
+        <p>Powered by Open-Meteo (no API key needed). Shows current conditions on Home and opens a full 5-day forecast with °C/°F toggle on click.</p>
+      </div>
+      <div class="card">
+        <h3>Live Football Fixtures</h3>
+        <p>Tracks upcoming and live scores across major leagues (Liga Portugal, Premier League, Champions League, La Liga, etc.) with favorite-team filtering.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="webserver">
     <h2>Built-in LAN Web Server (<code>http://&lt;TV_IP&gt;:8080</code>)</h2>
     <p class="sub">AuraTV runs an embedded NanoHTTPD web server directly on your TV — scan the QR code or open the URL from any phone or PC on your Wi-Fi to configure everything without typing on a TV remote.</p>
     <div class="features">
       <div class="card">
-        <h3>Home Layout &amp; Bulk Styling</h3>
+        <h3>1. Home Layout &amp; Bulk Styling</h3>
         <p>Create, reorder, or hide Hero/Dock/Grid rows, drag-and-drop tiles, launch apps remotely, and bulk-apply any of the 6 preset styles in 1 click.</p>
       </div>
       <div class="card">
-        <h3>16:9 Drawingboard</h3>
+        <h3>2. 16:9 Drawingboard</h3>
         <p>Free-form percentage canvas to drag and resize widgets and app rows anywhere on screen across 720p, 1080p, and 4K TVs.</p>
       </div>
       <div class="card">
-        <h3>Theme, Wallpapers &amp; Library</h3>
-        <p>Live 16:9 TV preview, custom image/GIF wallpaper uploads, wallpaper blur, Auto Night Dim, accent color picker, and batch banner library.</p>
+        <h3>3. Widgets &amp; Theme</h3>
+        <p>Live 16:9 TV preview, custom image/GIF wallpaper uploads, wallpaper blur, Auto Night Dim (23:00–07:00), accent color picker, and batch banner library.</p>
       </div>
       <div class="card">
-        <h3>Health, Backups &amp; ADB Scripts</h3>
-        <p>Live RAM/storage stats, full <code>.zip</code> backup &amp; restore, Multi-TV LAN Push, live remote keycode detector, PIN lock, and one-click <code>.ps1</code>/<code>.sh</code> ADB setup script generator.</p>
+        <h3>4. Health, Backups &amp; ADB Scripts</h3>
+        <p>Live RAM/storage stats, full <code>.zip</code> backup &amp; restore, Multi-TV LAN Push, live remote keycode detector, PIN lock, and one-click <code>.ps1</code>/<code>.sh</code> ADB setup script generator (plus <code>scripts/auratv-setup.ps1</code>).</p>
       </div>
     </div>
   </section>
@@ -348,6 +372,29 @@
       <div class="cmd-row">
         <code>adb shell cmd package set-home-activity com.auratv.launcher/.ui.MainActivity</code>
         <button class="copy" onclick="copyText(this)">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ &amp; Troubleshooting</h2>
+    <p class="sub">Quick answers for Fire TV, Google TV, and multi-TV setups.</p>
+    <div class="features">
+      <div class="card">
+        <h3>"Restricted setting" on Android 13+?</h3>
+        <p>Android blocks Accessibility for sideloaded APKs by default. Open <em>Settings &rarr; Apps &rarr; AuraTV Launcher &rarr; Allow restricted settings</em> or run the <code>appops set ... ACCESS_RESTRICTED_SETTINGS allow</code> command above once.</p>
+      </div>
+      <div class="card">
+        <h3>How do I reach the stock Home screen?</h3>
+        <p>Open <strong>Menu &amp; All Apps</strong> (or the Web Panel) and click <strong>Open Stock Home (15s)</strong>. AuraTV pauses its redirect for 15 seconds so you can use the stock interface without turning off your settings.</p>
+      </div>
+      <div class="card">
+        <h3>How do I copy my layout to another TV?</h3>
+        <p>In the Web Panel under <strong>Health &amp; Sync</strong>, either download a <strong>Full Backup (.zip)</strong> or add your second TV's IP to <strong>Multi-TV Push</strong> to sync layout, banners, and wallpaper in 1 click.</p>
+      </div>
+      <div class="card">
+        <h3>How do OTA updates work?</h3>
+        <p>Set <code>thyaguster/aura-tv-launcher</code> (or your own Gitea/GitHub repo) under <strong>OTA Repo</strong> in the Web Panel, then use <strong>Settings &rarr; Remote &amp; Health &rarr; Check for Updates</strong> on the TV to download &amp; install directly.</p>
       </div>
     </div>
   </section>
