@@ -7,7 +7,8 @@
 <style>
   :root {
     --bg: #06090f;
-    --surface: rgba(15, 23, 42, 0.78);
+    --surface: rgba(15, 23, 42, 0.80);
+    --surface-2: rgba(30, 41, 59, 0.55);
     --border: rgba(255, 255, 255, 0.11);
     --text: #f8fafc;
     --muted: #94a3b8;
@@ -22,17 +23,17 @@
     margin: 0;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     background:
-      radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.16), transparent 42%),
-      radial-gradient(circle at 85% 18%, rgba(129, 140, 248, 0.16), transparent 42%),
+      radial-gradient(circle at 14% 6%, rgba(56, 189, 248, 0.18), transparent 40%),
+      radial-gradient(circle at 86% 16%, rgba(129, 140, 248, 0.16), transparent 40%),
       var(--bg);
     color: var(--text);
     line-height: 1.55;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
   header {
-    position: sticky; top: 0; z-index: 30;
+    position: sticky; top: 0; z-index: 40;
     backdrop-filter: blur(18px);
-    background: rgba(6, 9, 15, 0.82);
+    background: rgba(6, 9, 15, 0.84);
     border-bottom: 1px solid var(--border);
   }
   .head {
@@ -48,26 +49,28 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     display: grid; place-items: center; font-weight: 900; color: #05080f;
   }
-  nav { display: flex; gap: 20px; align-items: center; }
+  nav { display: flex; gap: 22px; align-items: center; }
   nav a {
     color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
     transition: color 0.15s ease;
   }
   nav a:hover { color: var(--text); }
-  .btn {
+  .head-actions { display: flex; gap: 10px; align-items: center; }
+  .btn, button.btn {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 10px 18px; border-radius: 12px;
     font-size: 14px; font-weight: 700; text-decoration: none;
     border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text);
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
   }
   .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.3); }
   .btn.primary { background: var(--accent); color: #050a12; border-color: var(--accent); }
+  .btn.sm { padding: 7px 13px; font-size: 13px; border-radius: 10px; }
 
   /* Hero */
   .hero {
-    display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center;
-    padding: 56px 0 48px;
+    display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 36px; align-items: center;
+    padding: 52px 0 44px;
   }
   .kicker {
     display: inline-flex; align-items: center; gap: 8px;
@@ -76,54 +79,57 @@
     border: 1px solid rgba(56, 189, 248, 0.35);
     padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
   }
-  h1 { margin: 0 0 14px; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.08; letter-spacing: -1px; }
+  h1 { margin: 0 0 14px; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.07; letter-spacing: -1px; }
   h1 em { font-style: normal; color: var(--accent); }
-  .lead { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 52ch; }
+  .lead { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 50ch; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-  .trust { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+  .trust { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-  /* TV Mockup Stage */
-  .tv-frame {
-    aspect-ratio: 16 / 9;
+  .stage {
+    position: relative;
     border-radius: 18px;
-    border: 2px solid rgba(255,255,255,0.16);
-    background:
-      radial-gradient(circle at 20% 20%, rgba(56,189,248,0.22), transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(129,140,248,0.22), transparent 50%),
-      #070b14;
-    padding: 18px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    padding: 8px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03));
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 50px rgba(56, 189, 248, 0.14);
   }
-  .tv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .tv-clock { font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; }
-  .tv-date { font-size: 11px; color: #cbd5e1; margin-top: 4px; }
-  .tv-widget {
-    background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 12px; padding: 10px 12px; font-size: 11px; min-width: 48%;
+  .stage img {
+    display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    border-radius: 12px; cursor: zoom-in;
   }
-  .tv-widget-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; color: #e2e8f0; }
-  .tv-rows { display: flex; flex-direction: column; gap: 10px; }
-  .tv-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .tv-tile {
-    aspect-ratio: 16 / 9; border-radius: 10px;
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 800; transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-  .tv-tile.focus {
-    transform: scale(1.06);
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 18px rgba(56,189,248,0.35);
-    background: rgba(56,189,248,0.14);
+  .stage-caption {
+    position: absolute; left: 18px; bottom: 18px;
+    background: rgba(6, 9, 15, 0.82); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; font-size: 11.5px; font-weight: 600; color: #e2e8f0;
   }
 
   /* Sections */
-  section { padding: 36px 0; }
-  h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.4px; }
-  .sub { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  section { padding: 40px 0; }
+  h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.5px; }
+  .sub { margin: 0 0 22px; color: var(--muted); font-size: 14.5px; }
+
+  /* Tour / Screenshots */
+  .tour-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tour-tab {
+    padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer; transition: all 0.15s ease;
+  }
+  .tour-tab.active {
+    background: rgba(56, 189, 248, 0.18); border-color: var(--accent); color: var(--text);
+  }
+  .tour-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: center;
+  }
+  .shot-frame {
+    border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+    background: #04070d; box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+  }
+  .shot-frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; cursor: zoom-in; }
+
+  /* Features */
   .features {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;
   }
   .card {
     background: var(--surface); border: 1px solid var(--border);
@@ -131,6 +137,21 @@
   }
   .card h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
   .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  /* Style Strip */
+  .style-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+  }
+  .style-card {
+    aspect-ratio: 16 / 9; border-radius: 14px; padding: 14px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    border: 1px solid var(--border); transition: transform 0.15s ease;
+  }
+  .style-card:hover { transform: translateY(-3px); }
+  .style-card strong { font-size: 14px; }
+  .style-card span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.4px; }
+
+  /* ADB Setup */
   .cmd-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
   code {
     flex: 1; background: #04070d; border: 1px solid var(--border);
@@ -148,12 +169,21 @@
     background: rgba(251, 191, 36, 0.10); border: 1px solid rgba(251, 191, 36, 0.35);
     border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #fde68a; margin-top: 12px;
   }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 90; display: none; place-items: center;
+    background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); padding: 24px;
+  }
+  .lightbox.open { display: grid; }
+  .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 14px; border: 1px solid var(--border); }
+
   footer {
     border-top: 1px solid var(--border); padding: 28px 0 48px;
     color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 32px; }
+  @media (max-width: 900px) {
+    .hero, .tour-grid { grid-template-columns: 1fr; }
     nav { display: none; }
   }
 </style>
@@ -163,90 +193,107 @@
   <div class="wrap head">
     <a class="brand" href="#"><div class="logo">A</div>AuraTV <strong>Launcher</strong></a>
     <nav>
+      <a href="#tour">Screenshots</a>
       <a href="#features">Features</a>
-      <a href="tile-styles-mockup.html">Tile Styles</a>
+      <a href="#styles">Tile Styles</a>
       <a href="#setup">Firestick &amp; Google TV</a>
       <a href="https://github.com/thyaguster/aura-tv-launcher" target="_blank" rel="noopener">GitHub</a>
     </nav>
-    <a class="btn primary" href="https://github.com/thyaguster/aura-tv-launcher/releases/latest">Download APK</a>
+    <div class="head-actions">
+      <button type="button" class="btn sm" onclick="sharePage()">Share</button>
+      <a class="btn primary sm" href="https://github.com/thyaguster/aura-tv-launcher/releases/latest">Download APK</a>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
     <div>
-      <div class="kicker">Ad-free • Android TV • Shield • Firestick</div>
+      <div class="kicker">Ad-free • Nvidia Shield • Google TV • Firestick</div>
       <h1>Your TV home.<br><em>Zero ads. Total control.</em></h1>
-      <p class="lead">A sleek, 60fps Jetpack Compose launcher for Nvidia Shield TV, Google TV, and Amazon Fire TV Stick — with a built-in Phone/PC Web Panel, 702 themed tile presets, live widgets, and Accessibility Home Override.</p>
+      <p class="lead">A 60fps Jetpack Compose launcher built for living-room TVs. Comes with a Phone/PC Web Control Panel, 702 themed tile presets, live weather &amp; football fixtures, and built-in Accessibility Home Override for locked devices.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/thyaguster/aura-tv-launcher/releases/latest">Download Latest APK</a>
-        <a class="btn" href="tile-styles-mockup.html">Preview Tile Styles</a>
-        <a class="btn" href="#setup">Locked Device Setup</a>
+        <a class="btn primary" href="https://github.com/thyaguster/aura-tv-launcher/releases/latest">Download v1.1.0 APK</a>
+        <a class="btn" href="#tour">View Screenshots</a>
+        <a class="btn" href="#setup">Setup Guide</a>
       </div>
       <div class="trust">
-        <span>No ads or tracking</span> · <span>LAN Web Control Panel</span> · <span>Full .zip Backups</span>
+        <span>No ads or telemetry</span> · <span>LAN Web Panel</span> · <span>Full .zip Backups</span>
       </div>
     </div>
 
-    <div class="tv-frame" aria-hidden="true">
-      <div class="tv-top">
-        <div>
-          <div class="tv-clock">21:45</div>
-          <div class="tv-date">Sun, 27 December • 16°C Clear</div>
-        </div>
-        <div class="tv-widget">
-          <div class="tv-widget-row"><strong>Live Fixtures</strong><span style="color:var(--accent)">Today</span></div>
-          <div class="tv-widget-row"><span>Benfica vs Porto</span><span>20:30</span></div>
-          <div class="tv-widget-row"><span>Arsenal vs Chelsea</span><span>2 - 1</span></div>
-        </div>
+    <div class="stage">
+      <img src="screenshots/tv-home.png" alt="AuraTV Launcher Home Screen running on Nvidia Shield TV" onclick="openLightbox(this.src)" />
+      <div class="stage-caption">Running live on Nvidia Shield TV (1080p/4K)</div>
+    </div>
+  </section>
+
+  <section id="tour">
+    <h2>See it on a real TV</h2>
+    <p class="sub">Actual screenshots captured directly from an Nvidia Shield TV — click any screenshot to zoom.</p>
+
+    <div class="tour-tabs">
+      <button type="button" class="tour-tab active" onclick="selectShot('home', this)">1. Home Screen &amp; Live Widgets</button>
+      <button type="button" class="tour-tab" onclick="selectShot('allapps', this)">2. All Apps Drawer &amp; Filters</button>
+    </div>
+
+    <div class="tour-grid">
+      <div class="shot-frame">
+        <img id="tourImg" src="screenshots/tv-home.png" alt="AuraTV Launcher Screenshot" onclick="openLightbox(this.src)" />
       </div>
-      <div class="tv-rows">
-        <div class="tv-row">
-          <div class="tv-tile focus" style="color:#E50914">Netflix</div>
-          <div class="tv-tile" style="color:#818CF8">Stremio</div>
-          <div class="tv-tile" style="color:#22C55E">Sport TV</div>
-          <div class="tv-tile" style="color:#E5A00D">Plex</div>
-        </div>
-        <div class="tv-row">
-          <div class="tv-tile">YouTube</div>
-          <div class="tv-tile">Kodi</div>
-          <div class="tv-tile">TiviMate</div>
-          <div class="tv-tile">RetroArch</div>
+      <div class="card">
+        <h3 id="tourTitle">Clean Home with Live Clock, Weather &amp; Fixtures</h3>
+        <p id="tourDesc" style="margin-bottom:14px;">Hero and Dock rows snap to exact whole-tile widths with zero edge clipping. Live Open-Meteo weather (with 5-day forecast) and ESPN football fixtures sit cleanly alongside your clock and local Web Panel IP.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn sm primary" href="https://github.com/thyaguster/aura-tv-launcher/releases/latest">Download APK</a>
+          <a class="btn sm" href="tile-styles-mockup.html">Explore 702 Tile Presets</a>
         </div>
       </div>
     </div>
   </section>
 
   <section id="features">
-    <h2>Built for living-room speed</h2>
-    <p class="sub">Everything runs locally on your TV — no cloud accounts, no subscriptions.</p>
+    <h2>Everything built in</h2>
+    <p class="sub">No external helper apps or paid pro unlocks required.</p>
     <div class="features">
       <div class="card">
-        <h3>Phone &amp; PC Web Panel</h3>
-        <p>Scan the QR code to arrange rows on a 16:9 Drawingboard, bulk-apply tile styles, upload wallpapers, or export full <code>.zip</code> backups.</p>
+        <h3>Phone &amp; PC Web Control Panel</h3>
+        <p>Open <code>http://&lt;TV_IP&gt;:8080</code> from any browser to drag-and-drop on a 16:9 Drawingboard, bulk-apply tile styles, upload banners, or push configs across multiple TVs.</p>
       </div>
       <div class="card">
-        <h3>702 Themed Tile Presets</h3>
-        <p>6 cohesive styles (Badge, Minimal, Neon Glass, Editorial, Split, Frosted Pill) with clean vector icons and dynamic accent tinting.</p>
+        <h3>Firestick &amp; Google TV Override</h3>
+        <p>Built-in Accessibility Home Redirect, hardware remote button remapper with live keycode detector, and a 15-second Stock Home escape hatch.</p>
       </div>
       <div class="card">
-        <h3>Firestick &amp; Google TV Ready</h3>
-        <p>Built-in Accessibility Home Override, hardware button remapper with live keycode detector, and 15-second Stock Home escape hatch.</p>
+        <h3>Themes, PIN Lock &amp; Screensaver</h3>
+        <p>4K low-poly &amp; animated GIF wallpapers, wallpaper blur, Auto Night Dim, parental PIN lock per app/settings, DreamService screensaver, and TV calibration patterns.</p>
       </div>
       <div class="card">
-        <h3>Widgets, PIN &amp; Calibration</h3>
-        <p>Clock, Open-Meteo weather + 5-day forecast, ESPN football fixtures, Auto Night Dim, parental PIN lock, DreamService screensaver, and HDMI input switcher.</p>
+        <h3>Full .zip Backups &amp; OTA</h3>
+        <p>Download complete <code>.zip</code> backups (layout + custom banners + wallpaper) to your PC and check for GitHub or Gitea Releases directly from TV Settings.</p>
       </div>
     </div>
   </section>
 
+  <section id="styles">
+    <h2>6 Cohesive Tile Styles (702 Presets)</h2>
+    <p class="sub">Every style uses clean vector icons grouped by theme (Streaming, Sports, Live TV, Gaming, Music, Network) and supports live accent tinting. <a href="tile-styles-mockup.html" style="color:var(--accent);">Open full interactive style mockup &rarr;</a></p>
+    <div class="style-grid">
+      <div class="style-card" style="background:linear-gradient(135deg,#0d1b2e,#07090f);"><strong>Badge</strong><span>Left Icon + Pill</span></div>
+      <div class="style-card" style="background:linear-gradient(135deg,#181226,#06080d);border-bottom:2px solid #818cf8;"><strong>Minimal</strong><span>Centered + Line</span></div>
+      <div class="style-card" style="background:radial-gradient(circle at 50% 40%,rgba(56,189,248,0.22),#070b14);border-color:rgba(56,189,248,0.6);"><strong>Neon Glass</strong><span>Glowing Frame</span></div>
+      <div class="style-card" style="background:linear-gradient(135deg,#111827,#05070c);border-left:3px solid #22c55e;"><strong>Editorial</strong><span>Watermark Icon</span></div>
+      <div class="style-card" style="background:linear-gradient(90deg,rgba(249,115,22,0.75) 36%,#090e19 36%);"><strong>Split</strong><span>Duotone Block</span></div>
+      <div class="style-card" style="background:radial-gradient(circle at 25% 25%,rgba(236,72,153,0.28),#06090f);"><strong>Frosted Pill</strong><span>Glass Capsule</span></div>
+    </div>
+  </section>
+
   <section id="setup">
-    <h2>Locked Device Setup (Fire TV Stick &amp; Google TV)</h2>
-    <p class="sub">Install the APK via <strong>Downloader</strong> or ADB, enable <em>Override Stock Home (Accessibility)</em> in AuraTV Settings, and run the one-time command for your device.</p>
+    <h2>Locked Device Setup (Firestick &amp; Google TV)</h2>
+    <p class="sub">Install the APK via <strong>Downloader</strong> or ADB, turn on <em>Override Stock Home (Accessibility)</em> in AuraTV Settings, and run the one-time command for your device.</p>
 
     <div class="card" style="margin-bottom:16px;">
       <h3>Amazon Fire TV Stick (Fire OS 7 &amp; 8)</h3>
-      <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">Turn on <em>ADB Debugging</em> in <em>My Fire TV &rarr; Developer Options</em>, then run:</p>
       <div class="cmd-row">
         <code>adb connect &lt;FIRESTICK_IP&gt;:5555</code>
         <button class="copy" onclick="copyText(this)">Copy</button>
@@ -266,7 +313,6 @@
 
     <div class="card" style="margin-bottom:16px;">
       <h3>Google TV / Android TV 13+ ("Restricted setting")</h3>
-      <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">Unlock Accessibility for sideloaded APKs via <em>App Info &rarr; Allow restricted settings</em> or via ADB:</p>
       <div class="cmd-row">
         <code>adb shell appops set com.auratv.launcher ACCESS_RESTRICTED_SETTINGS allow</code>
         <button class="copy" onclick="copyText(this)">Copy</button>
@@ -288,7 +334,38 @@
   </footer>
 </main>
 
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="Full screenshot" />
+</div>
+
 <script>
+const SHOTS = {
+  home: {
+    src: 'screenshots/tv-home.png',
+    title: 'Clean Home with Live Clock, Weather & Fixtures',
+    desc: 'Hero and Dock rows snap to exact whole-tile widths with zero edge clipping. Live Open-Meteo weather (with 5-day forecast) and ESPN football fixtures sit cleanly alongside your clock and local Web Panel IP.'
+  },
+  allapps: {
+    src: 'screenshots/tv-allapps.png',
+    title: 'All Apps Drawer with Filters, Voice & Search',
+    desc: 'Browse all installed TV and sideloaded apps with smooth D-pad scrolling, Recent / TV Apps / Sideloaded / Unpinned / Hidden filters, voice search, and hold-OK to pin or lock with PIN.'
+  }
+};
+
+function selectShot(key, btn) {
+  document.querySelectorAll('.tour-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const s = SHOTS[key];
+  document.getElementById('tourImg').src = s.src;
+  document.getElementById('tourTitle').textContent = s.title;
+  document.getElementById('tourDesc').textContent = s.desc;
+}
+
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+
 function copyText(btn) {
   const code = btn.previousElementSibling.textContent;
   navigator.clipboard.writeText(code).then(() => {
@@ -296,6 +373,14 @@ function copyText(btn) {
     btn.textContent = 'Copied ✓';
     setTimeout(() => btn.textContent = prev, 1400);
   });
+}
+
+function sharePage() {
+  if (navigator.share) {
+    navigator.share({ title: 'AuraTV Launcher', url: location.href }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(location.href);
+  }
 }
 </script>
 </body>
