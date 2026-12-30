@@ -235,6 +235,7 @@
     <div class="tour-tabs">
       <button type="button" class="tour-tab active" onclick="selectShot('home', this)">1. Home Screen &amp; Live Widgets</button>
       <button type="button" class="tour-tab" onclick="selectShot('allapps', this)">2. All Apps Drawer &amp; Filters</button>
+      <button type="button" class="tour-tab" onclick="selectShot('webpanel', this)">3. Phone/PC Web Control Panel</button>
     </div>
 
     <div class="tour-grid">
@@ -271,6 +272,29 @@
       <div class="card">
         <h3>Full .zip Backups &amp; OTA</h3>
         <p>Download complete <code>.zip</code> backups (layout + custom banners + wallpaper) to your PC and check for GitHub or Gitea Releases directly from TV Settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="webserver">
+    <h2>Built-in LAN Web Server (<code>http://&lt;TV_IP&gt;:8080</code>)</h2>
+    <p class="sub">AuraTV runs an embedded NanoHTTPD web server directly on your TV — scan the QR code or open the URL from any phone or PC on your Wi-Fi to configure everything without typing on a TV remote.</p>
+    <div class="features">
+      <div class="card">
+        <h3>Home Layout &amp; Bulk Styling</h3>
+        <p>Create, reorder, or hide Hero/Dock/Grid rows, drag-and-drop tiles, launch apps remotely, and bulk-apply any of the 6 preset styles in 1 click.</p>
+      </div>
+      <div class="card">
+        <h3>16:9 Drawingboard</h3>
+        <p>Free-form percentage canvas to drag and resize widgets and app rows anywhere on screen across 720p, 1080p, and 4K TVs.</p>
+      </div>
+      <div class="card">
+        <h3>Theme, Wallpapers &amp; Library</h3>
+        <p>Live 16:9 TV preview, custom image/GIF wallpaper uploads, wallpaper blur, Auto Night Dim, accent color picker, and batch banner library.</p>
+      </div>
+      <div class="card">
+        <h3>Health, Backups &amp; ADB Scripts</h3>
+        <p>Live RAM/storage stats, full <code>.zip</code> backup &amp; restore, Multi-TV LAN Push, live remote keycode detector, PIN lock, and one-click <code>.ps1</code>/<code>.sh</code> ADB setup script generator.</p>
       </div>
     </div>
   </section>
@@ -349,6 +373,11 @@ const SHOTS = {
     src: 'screenshots/tv-allapps.png',
     title: 'All Apps Drawer with Filters, Voice & Search',
     desc: 'Browse all installed TV and sideloaded apps with smooth D-pad scrolling, Recent / TV Apps / Sideloaded / Unpinned / Hidden filters, voice search, and hold-OK to pin or lock with PIN.'
+  },
+  webpanel: {
+    src: 'screenshots/web-panel.png',
+    title: 'Built-in Web Control Panel (Phone & PC)',
+    desc: 'Served directly from your TV over local Wi-Fi. Reorder rows, bulk-apply tile styles, design on the 16:9 Drawingboard, manage PINs & button remaps, download .zip backups, and generate 1-click ADB scripts.'
   }
 };
 
